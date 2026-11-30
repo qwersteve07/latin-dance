@@ -137,4 +137,10 @@ export const locationTaichung = [
     city: "taichung",
     url: "https://maps.app.goo.gl/Yk1ipVNkgXbGCKTr5",
   },
+  {
+    id: "herkang-hotel",
+    name: "禾康商旅",
+    city: "taichung",
+    url: "https://maps.app.goo.gl/hah4yfoZDkEWAgYy6",
+  },
 ];
