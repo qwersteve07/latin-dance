@@ -311,4 +311,10 @@ export const locationTaipei = [
     city: "taipei",
     url: "https://maps.app.goo.gl/3pL2Zbe1Jqc7zemM9",
   },
+  {
+    id: "red-house-2f",
+    name: "西門紅樓二樓劇場",
+    city: "taipei",
+    url: "https://maps.app.goo.gl/unikrjnpPJpCWkWJ8",
+  },
 ];
