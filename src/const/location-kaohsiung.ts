@@ -96,6 +96,12 @@ export const locationKaohsiung = [
     url: "https://maps.app.goo.gl/s7XdHeEpm9e5b6HW6",
   },
   {
+    id: "black-howl",
+    name: "BLACK HOWL",
+    city: "kaohsiung",
+    url: "https://maps.app.goo.gl/rkAjBc5c44HFGPND6",
+  },
+  {
     id: "chito",
     name: "小嶼事",
     city: "pingtung",
