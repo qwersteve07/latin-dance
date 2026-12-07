@@ -1,5 +1,5 @@
 import { fetcher } from "@/utils/fetcher";
-import { ActionIcon, Button, Select, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
+import { ActionIcon, Autocomplete, Button, Select, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
 import { DatePickerInput, TimeInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useEffect, useRef, useState, } from "react";
@@ -10,10 +10,11 @@ import { useDay } from "@/use/use-day";
 import { locateList, useAppState } from "@/store/appState";
 import { eventsTemplate } from "@/const/events-template";
 import { useAppStore } from "@/store/appStore";
-import { getLocate, getLocateCity } from "@/utils/getLocate";
+import { findLocateByName, getLocate, getLocateCity } from "@/utils/getLocate";
 import { useUser } from "@/use/use-user";
 import { Event } from "@/types/event";
 import { getHost } from "@/utils/getHost";
+import { areaList } from "@/const/cities";
 
 function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean, onClose: () => void, id: string, defaultData: any }) {
     const [loading, setLoading] = useState(false)
@@ -27,12 +28,13 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
     const { userRole, isSU } = useUser()
 
     const form = useForm({
-        mode: 'uncontrolled',
+        mode: 'controlled',
         initialValues: {
             date: '',
             title: '',
             host: '',
             locate: '',
+            area: '',
             startAt: '',
             endAt: '',
             rate: '',
@@ -46,7 +48,9 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
         validate: {
             date: (value) => value ? null : 'needed',
             title: (value) => value ? null : 'needed',
-            locate: (value) => Object.entries(value).length !== 0 ? null : 'needed',
+            locate: (value) => value?.trim() ? null : 'needed',
+            // 自填地址對不到場地清單，沒有城市的話活動不會出現在任何地區
+            area: (value, values) => findLocateByName(values.locate) || value ? null : 'needed',
             startAt: (value) => value ? null : 'needed',
             endAt: (value) => value ? null : 'needed',
             types: (value) => value.length !== 0 ? null : 'needed',
@@ -61,6 +65,8 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                 form.setValues({
                     ...defaultData,
                     host: defaultData.host ? defaultData.host : userRole,
+                    locate: getLocate(defaultData.locate || '', defaultData.locateName),
+                    area: getLocateCity(defaultData.locate || '', defaultData.area),
                 })
             }
         } else {
@@ -76,9 +82,14 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
         form.setValues({
             ...data.result,
             date: dayjs(data.result.date).toDate() as any,
+            locate: getLocate(data.result.locate, data.result.locateName),
+            area: getLocateCity(data.result.locate, data.result.area),
         });
 
     }, [data])
+
+    const locateInput = form.getValues().locate || ''
+    const isCustomLocate = Boolean(locateInput.trim()) && !findLocateByName(locateInput)
 
     const filteredEventsTemplate = () => {
         const filteredTemplate = Object.entries(eventsTemplate).filter((t: any) => {
@@ -107,14 +118,18 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
 
     const handleSubmit = async (values: typeof form.values) => {
         setLoading(true)
+        // 輸入的文字對到場地清單就換回 id，對不到就當成自填地址原樣存下
+        const venue = findLocateByName(values.locate)
+        const customLocate = values.locate.trim()
+
         const confirmedValues: Event = {
             date: dayjs(values.date).format('YYYY-MM-DDT00:00:00'),
             title: values.title,
             host: values.host,
             hostName: getHost(values.host),
-            locate: values.locate,
-            locateName: getLocate(values.locate),
-            area: getLocateCity(values.locate),
+            locate: venue ? venue.id : customLocate,
+            locateName: venue ? venue.name : customLocate,
+            area: venue ? venue.city : values.area,
             startAt: values.startAt,
             endAt: values.endAt,
             rate: values.rate,
@@ -176,7 +191,11 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
             {!id && <div className="flex justify-start items-center flex-wrap gap-2 mb-6">
                 {filteredEventsTemplate().map(([templateId, data]: [string, any]) => {
                     return <div key={templateId} className="cursor-pointer transition hover:bg-background-third  hover:border-red-500 rounded-full px-3 py-1 border" onClick={() => {
-                        form.setValues(data)
+                        form.setValues({
+                            ...data,
+                            locate: getLocate(data.locate || ''),
+                            area: getLocateCity(data.locate || ''),
+                        })
                     }}>{data.title}</div>
                 })}
             </div>}
@@ -207,14 +226,24 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     key={form.key('host')}
                     {...form.getInputProps('host')}
                 />
-                <Select
+                <Autocomplete
                     withAsterisk
                     label="活動地點"
-                    data={locateList.map(item => ({ ...item, value: item.id, label: item.name }))}
+                    description="可以從場地清單挑，也可以直接打地址或場地名稱"
+                    placeholder="例如 Flow Taipei 或 台北市大安區復興南路一段 100 號"
+                    data={locateList.map(item => item.name)}
                     key={form.key('locate')}
-                    searchable
                     {...form.getInputProps('locate')}
                 />
+                {isCustomLocate && <Select
+                    withAsterisk
+                    label="城市"
+                    description="自填地址沒有對到場地清單，要選城市活動才會出現在對應地區"
+                    data={areaList.map(item => ({ value: item.id, label: item.name }))}
+                    key={form.key('area')}
+                    searchable
+                    {...form.getInputProps('area')}
+                />}
                 <TimeInput label="開始時間"
                     withAsterisk
                     ref={startAtRef}
