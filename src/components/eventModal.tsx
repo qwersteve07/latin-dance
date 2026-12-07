@@ -93,16 +93,20 @@ const EventModal = ({
               </span>
             </div>
           )}
-          <div className="flex items-center gap-3 text-gray-500">
-            <MapPin className="h-4 w-4" />
-            <span className="text-sm">
-              <OuterLink href={getLocateLink(data.locate || "")}>
-                <div className="text-text-main font-bold">
-                  {getLocate(data.locate || "")}
-                </div>
-              </OuterLink>
-            </span>
-          </div>
+          {getLocate(data.locate || "", data.locateName) && (
+            <div className="flex items-center gap-3 text-gray-500">
+              <MapPin className="h-4 w-4" />
+              <span className="text-sm">
+                <OuterLink
+                  href={getLocateLink(data.locate || "", data.locateName)}
+                >
+                  <div className="text-text-main font-bold">
+                    {getLocate(data.locate || "", data.locateName)}
+                  </div>
+                </OuterLink>
+              </span>
+            </div>
+          )}
           <div className="flex items-center gap-3 text-gray-500">
             <DollarSign className="h-4 w-4" />
             <span className="text-sm">{data.fee}</span>

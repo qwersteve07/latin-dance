@@ -1,5 +1,5 @@
 import { southTaiwanCities } from "@/const/cities";
-import { locateList } from "@/store/appState";
+import { getLocateCity } from "@/utils/getLocate";
 import { Event } from "@/types/event";
 import dayjs from "dayjs";
 import isSameOrBefore from "dayjs/plugin/isSameOrAfter"
@@ -61,11 +61,12 @@ export function getCurrentWeekEvents(events: Array<Event>) {
 
 export function getEventsFilterByCity(events: Array<Event>, city: string) {
     return events.filter((event: Event) => {
-        const eventCity = locateList.find(x => x.id === event.locate)
+        // 自填地址對不到場地清單，就用活動上存的 area
+        const eventCity = getLocateCity(event.locate, event.area)
         if (city === 'south-taiwan') {
-            return southTaiwanCities.includes(eventCity?.city || '')
+            return southTaiwanCities.includes(eventCity)
         } else {
-            return eventCity?.city === city
+            return eventCity === city
         }
     })
 }
