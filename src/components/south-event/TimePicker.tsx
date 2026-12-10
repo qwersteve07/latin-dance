@@ -22,7 +22,6 @@ export const toMinutes = (t: string) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 const fromMinutes = (mins: number) => `${pad(Math.floor((mins % 1440) / 60))}:${pad(mins % 60)}`;
-/** 結束時間比開始早就是跨過午夜 */
 export const durationMinutes = (startAt: string, endAt: string) => {
   const s = toMinutes(startAt);
   const e = toMinutes(endAt);
@@ -52,7 +51,6 @@ function HourMinuteGrid({ periods, value, onChange, defaultPeriod, tone }: {
   const [period, setPeriod] = useState(() => periodOf(periods, value, defaultPeriod));
   useEffect(() => {
     if (value) setPeriod(periodOf(periods, value, defaultPeriod));
-    // 只在外部改值（套用範本、讀到既有活動）時跟著切換時段
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 

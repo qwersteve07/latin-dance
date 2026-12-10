@@ -133,7 +133,6 @@ export default function Calendar() {
       await fetcher(`/social-dance/events/${selectEvent.id}`, {
         method: 'delete',
       })
-      // 先從畫面拿掉，不用等重抓完才消失
       const deletedId = selectEvent.id
       mutateMonth((cur: any) => cur?.result ? { ...cur, result: cur.result.filter((e: Event) => e.id !== deletedId) } : cur, { revalidate: false })
       refreshEventLists()
@@ -152,7 +151,6 @@ export default function Calendar() {
       <>
         <DeleteEventModal opened={deleteEventModalOpened} onClose={closeDeleteEventModal} onDelete={onDeleteEvent} />
         <EventModal opened={eventModalOpened} onClose={closeEventModal} data={selectEvent} onOpenEditModal={handleOpenEventEditModal} onOpenDeleteModal={openDeleteEventModal} />
-        {/* 南台灣先換成新的置中表單，其他城市維持原本的抽屜 */}
         {appStore.currentCity === 'south-taiwan'
           ? <SouthEventDialog opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />
           : <EventEditModal opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />}

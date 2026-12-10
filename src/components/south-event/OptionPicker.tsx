@@ -5,18 +5,11 @@ import { chipClass } from "./styles";
 
 export type PickerOption = { value: string; label: string; region: string };
 
-// 下拉大約的最高高度（地區膠囊＋清單），用來決定往上還是往下開
 const DROPDOWN_HEIGHT = 340;
 
-// 依地區瀏覽時的膠囊順序
 const REGIONS = ["kaohsiung", "tainan", "pingtung", "taichung", "taipei"];
 const regionName = (id: string) => areaList.find((a) => a.id === id)?.name || id;
 
-/**
- * 常用選項依地區分組直接點；其他的用一個下拉框：
- * 不打字時依地區瀏覽，打關鍵字就不分地區搜尋。
- * 下拉是浮在表單上的，不會把表單撐長。
- */
 export default function OptionPicker({
   options,
   common,
@@ -37,14 +30,13 @@ export default function OptionPicker({
   noun: string;
   defaultRegion: string;
   error?: React.ReactNode;
-  /** 有給的話，搜尋框打的字也可以直接當成值（清單裡沒有的時候用） */
   onCustom?: (text: string) => void;
   customHint?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState(defaultRegion);
-  // 打開那一刻決定方向，之後切換地區（清單變長變短）都不再翻面
+  // 只在打開時決定方向，避免切換地區時翻面
   const [side, setSide] = useState<"top" | "bottom">("bottom");
   const targetRef = useRef<HTMLDivElement>(null);
   const openDropdown = () => {
@@ -106,7 +98,6 @@ export default function OptionPicker({
         </>
       )}
 
-      {/* 下拉用 Popover 放到 portal：不會被 dialog 裁掉；下面空間不夠時往上開，打開後方向固定 */}
       <Popover
         opened={open}
         onChange={setOpen}

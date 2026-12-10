@@ -1,4 +1,3 @@
-// 新增舞會表單共用的按鈕樣式（選取時紅框淡紅底）
 export const chipClass = (on: boolean, extra = "") =>
   `min-h-11 rounded-[10px] px-4 text-[15px] outline-none transition focus-visible:ring-2 focus-visible:ring-[#c92a2a]/40 focus-visible:ring-offset-1 ${on
     ? "border-2 border-[#c92a2a] bg-[#fff5f5] font-bold text-[#a61e1e]"

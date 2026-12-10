@@ -1,10 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/**
- * 平常只顯示目前的值（或「尚未選擇」），按「選擇／編輯」才展開選單。
- * 展開時把這個欄位捲到 dialog 最上面，讓選單有最大的可見範圍。
- * 還沒填好的欄位用虛線框、灰底和紅色「選擇」按鈕標出來；填好的有綠色勾勾。
- */
 export default function EditableField({
   label,
   summary,
@@ -17,12 +12,10 @@ export default function EditableField({
 }: {
   label: string;
   summary: React.ReactNode;
-  /** 必填內容是否完整（時間只選了開始就還不算） */
   complete: boolean;
   open: boolean;
   onToggle: () => void;
   error?: React.ReactNode;
-  /** 選填欄位沒填時不用虛線和紅色按鈕催人去填 */
   optional?: boolean;
   children: React.ReactNode;
 }) {
@@ -30,7 +23,6 @@ export default function EditableField({
 
   useEffect(() => {
     if (!open) return;
-    // 等上一個欄位收起、這個展開後的版面算好再捲
     const id = requestAnimationFrame(() => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       ref.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -49,7 +41,6 @@ export default function EditableField({
         : "border border-dashed border-[#adb5bd] bg-[#f8f9fa]";
 
   return (
-    // scroll-mt 留出 dialog 固定標題列的高度
     <section ref={ref} className={`scroll-mt-28 rounded-xl transition-colors ${frame}`}>
       <div className="flex min-h-14 items-center gap-3 px-4 py-2">
         <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center">

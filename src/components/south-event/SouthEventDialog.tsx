@@ -21,7 +21,6 @@ import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
 import { chipClass, segClass } from "./styles";
 
-// 南台灣常用的放前面
 const DANCE_ORDER = ["bachata", "salsa on 2", "zouk", "salsa on 1", "hustle", "lambada", "kizomba", "cuban salsa"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
 
@@ -62,7 +61,6 @@ function Label({ children, required }: { children: React.ReactNode; required?: b
   );
 }
 
-/** 南台灣用的新增／編輯舞會表單（置中 dialog），其他城市仍用 EventEditModal */
 export default function SouthEventDialog({ opened, onClose, id, defaultData }: { opened: boolean; onClose: () => void; id: string; defaultData: any }) {
   const isMobile = useMediaQuery("(max-width: 640px)");
   const dayjs = useDay();
@@ -77,7 +75,6 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
   const [appliedTemplate, setAppliedTemplate] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  // 一次只展開一個欄位的選單
   const [openField, setOpenField] = useState<FieldKey | null>(null);
   const [showOtherCities, setShowOtherCities] = useState(false);
   const isCopy = !id && Boolean(defaultData?.title);
@@ -90,7 +87,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
       date: (v) => (v ? null : "請選日期"),
       title: (v) => (v.trim() ? null : "請填活動名稱"),
       locate: (v) => (v.trim() ? null : "請選或輸入活動地點"),
-      // 自填地址對不到場地清單，沒有城市的話活動不會出現在任何地區
+      // 自填地址沒有城市，活動不會出現在任何地區的日曆
       area: (v, values) => (findLocateByName(values.locate) || v ? null : "自填地址要選城市"),
       startAt: (v) => (v ? null : "請選開始時間"),
       endAt: (v) => (v ? null : "請選結束時間"),
@@ -99,7 +96,6 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
   });
   const values = form.getValues();
 
-  // 一般主辦只能用自己的主辦單位和範本，超級使用者可以選全部
   const su = isSU(userRole);
   const organizers = useMemo(
     () => (su ? appState.organizers : appState.organizers.filter((o) => o.id === userRole)),
@@ -137,7 +133,6 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
       setStep("form");
       mutate(`/social-dance/events/${id}`);
     } else if (isCopy) {
-      // 「複製」：直接當全新舞會，帶入原活動的內容，日期留空讓人重選
       const d = defaultData;
       form.setValues({
         ...emptyValues,
@@ -295,7 +290,6 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
       overlayProps={{ backgroundOpacity: 0.55 }}
     >
       <div className="relative text-[#212529]">
-        {/* 高度 0 的 sticky 容器：關閉按鈕跟著視窗頂端，不會被捲走 */}
         <div className="sticky top-0 z-40 h-0">
           <button type="button" aria-label="關閉" onClick={onClose} className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[#dee2e6] bg-white">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#495057" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -428,7 +422,6 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                     customHint="只用在這場活動，不會加進場地清單，也沒有地圖連結"
                     onCustom={(text) => {
                       form.setFieldValue("locate", text);
-                      // 自填地點靠城市決定出現在哪個地區的日曆，先帶最常用的高雄
                       if (!values.area || !isCustomLocate) form.setFieldValue("area", "kaohsiung");
                       setShowOtherCities(false);
                     }}
