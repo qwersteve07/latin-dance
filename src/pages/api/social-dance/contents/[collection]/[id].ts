@@ -1,8 +1,8 @@
 import { route, parseBody, param } from "@/server/http";
-import { requireSuperUser } from "@/server/auth";
+import { requireAuth } from "@/server/auth";
 import * as repo from "@/server/repo";
 import { isContentCollection } from "@/types/content";
-import { normalizeContent } from "@/server/content";
+import { normalizeContent, requireContentWriter } from "@/server/content";
 
 export default route({
     GET: async (req, res) => {
@@ -20,7 +20,7 @@ export default route({
     },
 
     PUT: async (req, res) => {
-        if (!requireSuperUser(req, res)) return;
+        if (!requireAuth(req, res)) return;
 
         const collection = param(req.query.collection);
         if (!isContentCollection(collection)) {
@@ -29,16 +29,21 @@ export default route({
         }
 
         const id = param(req.query.id);
-        const found = await repo.replaceContent(collection, id, normalizeContent({ ...parseBody(req), id }));
-        if (!found) {
+        const existing = await repo.findContentById(collection, id);
+        if (!existing) {
             res.status(404).json({ error: "not found" });
             return;
         }
+
+        const body = parseBody(req);
+        if (!requireContentWriter(req, res, collection, existing, body)) return;
+
+        await repo.replaceContent(collection, id, normalizeContent({ ...body, id }));
         res.status(200).json({ result: await repo.findContents(collection) });
     },
 
     DELETE: async (req, res) => {
-        if (!requireSuperUser(req, res)) return;
+        if (!requireAuth(req, res)) return;
 
         const collection = param(req.query.collection);
         if (!isContentCollection(collection)) {
@@ -46,7 +51,11 @@ export default route({
             return;
         }
 
-        await repo.deleteContent(collection, param(req.query.id));
+        const id = param(req.query.id);
+        const existing = await repo.findContentById(collection, id);
+        if (existing && !requireContentWriter(req, res, collection, existing)) return;
+
+        await repo.deleteContent(collection, id);
         res.status(200).json({ result: await repo.findContents(collection) });
     },
 });

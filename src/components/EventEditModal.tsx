@@ -1,5 +1,6 @@
 import { fetcher } from "@/utils/fetcher";
-import { ActionIcon, Button, Select, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
+import { ActionIcon, Button, Select, Text, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
+import { X } from "lucide-react";
 import { DatePickerInput, TimeInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useEffect, useRef, useState, } from "react";
@@ -8,13 +9,18 @@ import Image from "next/image";
 import { danceTypes } from "@/const/dance";
 import { useDay } from "@/use/use-day";
 import { useAppState } from "@/store/appState";
-import { eventsTemplate } from "@/const/events-template";
 import { useAppStore } from "@/store/appStore";
 import { findLocate, getLocate, getLocateCity } from "@/utils/getLocate";
 import { useUser } from "@/use/use-user";
 import { Event } from "@/types/event";
 import { getHost } from "@/utils/getHost";
 import { locationDescription, locationOptions } from "@/const/content-fields";
+import { contentsKey, useContents } from "@/use/use-contents";
+import { matchesCity } from "@/const/cities";
+import { EventTemplateContent } from "@/types/content";
+
+// 模板會帶入的欄位（日期、取消狀態每次不同，不存進模板）
+const TEMPLATE_FIELDS = ['title', 'host', 'locate', 'startAt', 'endAt', 'rate', 'types', 'fee', 'content', 'note', 'eventUrl'] as const
 
 function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean, onClose: () => void, id: string, defaultData: any }) {
     const [loading, setLoading] = useState(false)
@@ -28,6 +34,9 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
     const appStore = useAppStore()
     const appState = useAppState()
     const { userRole, isSU } = useUser()
+    const { items: templates } = useContents('event-templates')
+    const [templateSaving, setTemplateSaving] = useState(false)
+    const [templateMessage, setTemplateMessage] = useState('')
 
     const form = useForm({
         mode: 'controlled',
@@ -58,6 +67,7 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
     });
 
     useEffect(() => {
+        setTemplateMessage('')
         if (opened) {
             if (id) {
                 mutate(`/social-dance/events/${id}`)
@@ -90,21 +100,76 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
 
     }, [data])
 
+    // 只列出目前地區的模板（依場地所在城市）；主辦方帳號只看得到自己的模板
     const filteredEventsTemplate = () => {
-        const filteredTemplate = Object.entries(eventsTemplate).filter((t: any) => {
-            const city = getLocateCity(t[1].locate)
-            if (appStore.currentCity === 'south-taiwan') {
-                return city === 'tainan' || city === 'kaohsiung' || city === 'pingtung'
-            }
-            return city === appStore.currentCity
+        return templates.filter(t => {
+            if (!matchesCity(getLocateCity(t.locate, t.city), appStore.currentCity)) return false
+            return isSU(userRole) || t.host === userRole
         })
+    }
 
-        if (isSU(userRole)) return filteredTemplate
+    const canManageTemplate = (template: EventTemplateContent) => isSU(userRole) || template.host === userRole
 
-        return filteredTemplate
-            .filter((t: any) => {
-                return t[1].host === userRole
-            })
+    // 帶入模板：只覆蓋模板的欄位，已選的日期保留
+    const applyTemplate = (template: EventTemplateContent) => {
+        setTemplateMessage('')
+        const values: Record<string, any> = {}
+        TEMPLATE_FIELDS.forEach(key => { values[key] = template[key] ?? (key === 'types' ? [] : '') })
+        values.locate = findLocate(template.locate) ? template.locate : ''
+        form.setValues(values)
+    }
+
+    async function templateRequest(url: string, options: RequestInit) {
+        const result = await fetcher(url, options)
+        if (!result || result.error) throw new Error(result?.error || '模板儲存失敗')
+        await mutate(contentsKey('event-templates'), { result: result.result }, { revalidate: false })
+    }
+
+    // 把目前表單存成模板；同一個主辦單位已有同名模板時詢問是否覆蓋
+    const handleSaveTemplate = async () => {
+        setTemplateMessage('')
+        const { hasError: titleError } = form.validateField('title')
+        const { hasError: locateError } = form.validateField('locate')
+        if (titleError || locateError) {
+            setTemplateMessage('存為模板需要先填活動名稱並選擇場地')
+            return
+        }
+
+        const values = form.getValues()
+        const venue = findLocate(values.locate)!
+        const template: Record<string, any> = { city: venue.city }
+        TEMPLATE_FIELDS.forEach(key => { template[key] = values[key] ?? (key === 'types' ? [] : '') })
+        template.title = values.title.trim()
+
+        const existing = templates.find(t => t.host === template.host && t.title.trim() === template.title)
+        if (existing && !window.confirm(`已經有模板「${existing.title}」，要用目前的內容覆蓋嗎？`)) return
+
+        setTemplateSaving(true)
+        try {
+            if (existing) {
+                await templateRequest(`${contentsKey('event-templates')}/${encodeURIComponent(existing.id)}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ ...existing, ...template }),
+                })
+            } else {
+                await templateRequest(contentsKey('event-templates'), { method: 'POST', body: JSON.stringify(template) })
+            }
+            setTemplateMessage(`已存為模板「${template.title}」`)
+        } catch (e) {
+            setTemplateMessage(e instanceof Error ? e.message : '模板儲存失敗')
+        } finally {
+            setTemplateSaving(false)
+        }
+    }
+
+    const handleDeleteTemplate = async (template: EventTemplateContent) => {
+        if (!window.confirm(`確定刪除模板「${template.title}」？`)) return
+        try {
+            await templateRequest(`${contentsKey('event-templates')}/${encodeURIComponent(template.id)}`, { method: 'DELETE' })
+            setTemplateMessage(`已刪除模板「${template.title}」`)
+        } catch (e) {
+            setTemplateMessage(e instanceof Error ? e.message : '模板刪除失敗')
+        }
     }
 
     const filteredOrganizer = () => {
@@ -188,15 +253,24 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
 
     return (
         <Drawer position="right" opened={opened} onClose={onClose}>
-            {!id && <div className="flex justify-start items-center flex-wrap gap-2 mb-6">
-                {filteredEventsTemplate().map(([templateId, data]: [string, any]) => {
-                    return <div key={templateId} className="cursor-pointer transition hover:bg-background-third  hover:border-red-500 rounded-full px-3 py-1 border" onClick={() => {
-                        form.setValues({
-                            ...data,
-                            locate: findLocate(data.locate || '') ? data.locate : '',
-                        })
-                    }}>{data.title}</div>
-                })}
+            {!id && <div className="mb-6">
+                <p className="text-sm font-bold mb-2">活動模板 <span className="font-normal text-xs text-gray-500">點一下帶入內容（日期不變）</span></p>
+                {filteredEventsTemplate().length === 0 && <p className="text-xs text-gray-500">這個地區還沒有模板，填好表單後可以按「存為模板」</p>}
+                <div className="flex justify-start items-center flex-wrap gap-2">
+                    {filteredEventsTemplate().map(template => (
+                        <div key={template.id} className="group flex items-center gap-1 cursor-pointer transition hover:bg-background-third hover:border-red-500 rounded-full pl-3 pr-2 py-1 border text-sm"
+                            onClick={() => applyTemplate(template)}>
+                            {template.title}
+                            {canManageTemplate(template) && (
+                                <button type="button" aria-label={`刪除模板 ${template.title}`}
+                                    className="rounded-full p-0.5 text-gray-400 hover:text-red-500 hover:bg-background-sub"
+                                    onClick={(e) => { e.stopPropagation(); handleDeleteTemplate(template) }}>
+                                    <X className="h-3 w-3" />
+                                </button>
+                            )}
+                        </div>
+                    ))}
+                </div>
             </div>}
             <form className="flex flex-col gap-4" onSubmit={form.onSubmit(handleSubmit)} >
                 <div className="flex justify-start items-center">
@@ -279,7 +353,11 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     key={form.key('eventUrl')}
                     {...form.getInputProps('eventUrl')}
                 />
-                <Button type="submit" className="col-span-2" loading={loading}>儲存</Button>
+                {templateMessage && <Text size="sm" c="dimmed">{templateMessage}</Text>}
+                <div className="flex gap-2">
+                    {!id && <Button variant="outline" className="flex-1" loading={templateSaving} onClick={handleSaveTemplate}>存為模板</Button>}
+                    <Button type="submit" className="flex-1" loading={loading}>儲存</Button>
+                </div>
             </form>
         </Drawer >
     );

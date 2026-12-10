@@ -70,6 +70,24 @@ export type LocationContent = ContentBase & {
     url: string;
 };
 
+/**
+ * 活動模板：新增活動時一鍵帶入常用的內容（不含日期）。
+ * city 是場地所在城市，用來依地區篩選；host 的主辦方帳號可以自己新增 / 刪除
+ */
+export type EventTemplateContent = ContentBase & {
+    title: string;
+    host: string;
+    locate: string;
+    startAt: string;
+    endAt: string;
+    rate: string;
+    types: string[];
+    fee: string;
+    content?: string;
+    note?: string;
+    eventUrl?: string;
+};
+
 export type ContentMap = {
     workshops: WorkshopContent;
     "article-categories": ArticleCategoryContent;
@@ -77,6 +95,7 @@ export type ContentMap = {
     guides: GuideContent;
     others: OtherContent;
     locations: LocationContent;
+    "event-templates": EventTemplateContent;
 };
 
 export type ContentCollection = keyof ContentMap;
@@ -88,6 +107,7 @@ export const contentCollections: ContentCollection[] = [
     "guides",
     "others",
     "locations",
+    "event-templates",
 ];
 
 export const isContentCollection = (value: unknown): value is ContentCollection =>
