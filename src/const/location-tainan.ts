@@ -35,7 +35,6 @@ export const locationTainan = [
     name: "茉莉工坊",
     city: "tainan",
     url: "https://maps.app.goo.gl/nsBhUw1Cmtz6yrsx8",
-    common: true,
   },
   {
     id: "10.4tnn",
