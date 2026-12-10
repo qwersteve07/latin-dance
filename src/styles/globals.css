@@ -286,3 +286,13 @@ body {
   background: var(--background-main) !important;
   color: var(--text-main);
 }
+
+/* 新增舞會表單：欄位展開時內容淡入、微微往下滑 */
+@keyframes field-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.field-open { animation: field-open 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .field-open { animation: none; }
+}

@@ -4,6 +4,7 @@ export const locationKaohsiung = [
     name: "MLD 台鋁小劇場",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/oitnDoTHdvN1hNaB6",
+    common: true,
   },
   {
     id: "jayHsuAlinaTsai-latin-standard-dance-studio",
@@ -16,12 +17,14 @@ export const locationKaohsiung = [
     name: "凱撒藝術廣場 6 F",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/AD2mKpkpUnzDNCa76",
+    common: true,
   },
   {
     id: "social-hub",
     name: "Social Hub",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/Yut7ULQfNVWgEwdU7",
+    common: true,
   },
   {
     id: "banana-music",
@@ -64,12 +67,14 @@ export const locationKaohsiung = [
     name: "Dance Passion L. Studio ",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/Ct6SRABmmz43nuSf6",
+    common: true,
   },
   {
     id: "leaploom",
     name: "艾萊家",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/eULb39mKCSAyEJ787",
+    common: true,
   },
   {
     id: "moon-cafe",
@@ -100,6 +105,13 @@ export const locationKaohsiung = [
     name: "BLACK HOWL",
     city: "kaohsiung",
     url: "https://maps.app.goo.gl/rkAjBc5c44HFGPND6",
+    common: true,
+  },
+  {
+    id: "former-patriotic-women-association",
+    name: "原愛國婦人會館 2F",
+    city: "kaohsiung",
+    url: "https://maps.app.goo.gl/92uo698Ls1f4xhVy6",
   },
   {
     id: "chito",

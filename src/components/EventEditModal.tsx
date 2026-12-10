@@ -4,6 +4,7 @@ import { DatePickerInput, TimeInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useEffect, useRef, useState, } from "react";
 import useSWR, { useSWRConfig } from "swr";
+import { refreshEventLists } from '@/utils/refreshEvents'
 import Image from "next/image";
 import { danceTypes } from "@/const/dance";
 import { useDay } from "@/use/use-day";
@@ -153,6 +154,7 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     body: JSON.stringify(confirmedValues)
                 })
             }
+            refreshEventLists()
             onClose()
             setLoading(false)
         } catch (e) {
