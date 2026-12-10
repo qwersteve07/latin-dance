@@ -1,5 +1,5 @@
 import { fetcher } from "@/utils/fetcher";
-import { ActionIcon, Autocomplete, Button, Select, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
+import { ActionIcon, Button, Select, Textarea, TextInput, MultiSelect, Checkbox, Drawer } from "@mantine/core";
 import { DatePickerInput, TimeInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { useEffect, useRef, useState, } from "react";
@@ -10,14 +10,16 @@ import { useDay } from "@/use/use-day";
 import { useAppState } from "@/store/appState";
 import { eventsTemplate } from "@/const/events-template";
 import { useAppStore } from "@/store/appStore";
-import { findLocateByName, getLocate, getLocateCity } from "@/utils/getLocate";
+import { findLocate, getLocate, getLocateCity } from "@/utils/getLocate";
 import { useUser } from "@/use/use-user";
 import { Event } from "@/types/event";
 import { getHost } from "@/utils/getHost";
-import { areaList } from "@/const/cities";
+import { locationOptions } from "@/const/content-fields";
 
 function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean, onClose: () => void, id: string, defaultData: any }) {
     const [loading, setLoading] = useState(false)
+    // 舊活動自填的地址（不在場地清單裡），編輯時提示使用者改選場地
+    const [unlistedLocate, setUnlistedLocate] = useState('')
     const startAtRef = useRef<HTMLInputElement>(null);
     const endAtRef = useRef<HTMLInputElement>(null);
     const { data, error, isLoading } = useSWR(id ? `/social-dance/events/${id}` : null, fetcher);
@@ -34,7 +36,6 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
             title: '',
             host: '',
             locate: '',
-            area: '',
             startAt: '',
             endAt: '',
             rate: '',
@@ -48,9 +49,8 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
         validate: {
             date: (value) => value ? null : 'needed',
             title: (value) => value ? null : 'needed',
-            locate: (value) => value?.trim() ? null : 'needed',
-            // 自填地址對不到場地清單，沒有城市的話活動不會出現在任何地區
-            area: (value, values) => findLocateByName(values.locate) || value ? null : 'needed',
+            // 只能選場地清單裡的場地；清單沒有的請先到「場地管理」新增
+            locate: (value) => findLocate(value) ? null : '請選擇場地',
             startAt: (value) => value ? null : 'needed',
             endAt: (value) => value ? null : 'needed',
             types: (value) => value.length !== 0 ? null : 'needed',
@@ -62,14 +62,15 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
             if (id) {
                 mutate(`/social-dance/events/${id}`)
             } else {
+                setUnlistedLocate('')
                 form.setValues({
                     ...defaultData,
                     host: defaultData.host ? defaultData.host : userRole,
-                    locate: getLocate(defaultData.locate || '', defaultData.locateName),
-                    area: getLocateCity(defaultData.locate || '', defaultData.area),
+                    locate: findLocate(defaultData.locate || '') ? defaultData.locate : '',
                 })
             }
         } else {
+            setUnlistedLocate('')
             form.reset();
         }
     }, [opened, id, defaultData])
@@ -79,17 +80,15 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
 
         if (Object.keys(data).length === 0) return
 
+        const listed = Boolean(findLocate(data.result.locate))
+        setUnlistedLocate(listed ? '' : getLocate(data.result.locate, data.result.locateName))
         form.setValues({
             ...data.result,
             date: dayjs(data.result.date).toDate() as any,
-            locate: getLocate(data.result.locate, data.result.locateName),
-            area: getLocateCity(data.result.locate, data.result.area),
+            locate: listed ? data.result.locate : '',
         });
 
     }, [data])
-
-    const locateInput = form.getValues().locate || ''
-    const isCustomLocate = Boolean(locateInput.trim()) && !findLocateByName(locateInput)
 
     const filteredEventsTemplate = () => {
         const filteredTemplate = Object.entries(eventsTemplate).filter((t: any) => {
@@ -118,18 +117,17 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
 
     const handleSubmit = async (values: typeof form.values) => {
         setLoading(true)
-        // 輸入的文字對到場地清單就換回 id，對不到就當成自填地址原樣存下
-        const venue = findLocateByName(values.locate)
-        const customLocate = values.locate.trim()
+        // 驗證已確保是場地清單裡的場地
+        const venue = findLocate(values.locate)!
 
         const confirmedValues: Event = {
             date: dayjs(values.date).format('YYYY-MM-DDT00:00:00'),
             title: values.title,
             host: values.host,
             hostName: getHost(values.host),
-            locate: venue ? venue.id : customLocate,
-            locateName: venue ? venue.name : customLocate,
-            area: venue ? venue.city : values.area,
+            locate: venue.id,
+            locateName: venue.name,
+            area: venue.city,
             startAt: values.startAt,
             endAt: values.endAt,
             rate: values.rate,
@@ -195,8 +193,7 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     return <div key={templateId} className="cursor-pointer transition hover:bg-background-third  hover:border-red-500 rounded-full px-3 py-1 border" onClick={() => {
                         form.setValues({
                             ...data,
-                            locate: getLocate(data.locate || ''),
-                            area: getLocateCity(data.locate || ''),
+                            locate: findLocate(data.locate || '') ? data.locate : '',
                         })
                     }}>{data.title}</div>
                 })}
@@ -228,24 +225,19 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     key={form.key('host')}
                     {...form.getInputProps('host')}
                 />
-                <Autocomplete
+                <Select
                     withAsterisk
                     label="活動地點"
-                    description="可以從場地清單挑，也可以直接打地址或場地名稱"
-                    placeholder="例如 Flow Taipei 或 台北市大安區復興南路一段 100 號"
-                    data={[...new Set(appState.locations.map(item => item.name))]}
+                    description={unlistedLocate
+                        ? `原本的地點「${unlistedLocate}」不在場地清單，請改選場地（清單沒有的請先新增場地）`
+                        : '清單沒有的場地，請先到「場地管理」新增'}
+                    placeholder="搜尋場地名稱"
+                    data={locationOptions(appState.locations)}
+                    searchable
+                    nothingFoundMessage="找不到這個場地"
                     key={form.key('locate')}
                     {...form.getInputProps('locate')}
                 />
-                {isCustomLocate && <Select
-                    withAsterisk
-                    label="城市"
-                    description="自填地址沒有對到場地清單，要選城市活動才會出現在對應地區"
-                    data={areaList.map(item => ({ value: item.id, label: item.name }))}
-                    key={form.key('area')}
-                    searchable
-                    {...form.getInputProps('area')}
-                />}
                 <TimeInput label="開始時間"
                     withAsterisk
                     ref={startAtRef}
