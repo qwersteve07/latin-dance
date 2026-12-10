@@ -14,7 +14,7 @@ import { findLocate, getLocate, getLocateCity } from "@/utils/getLocate";
 import { useUser } from "@/use/use-user";
 import { Event } from "@/types/event";
 import { getHost } from "@/utils/getHost";
-import { locationOptions } from "@/const/content-fields";
+import { locationDescription, locationOptions } from "@/const/content-fields";
 
 function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean, onClose: () => void, id: string, defaultData: any }) {
     const [loading, setLoading] = useState(false)
@@ -230,9 +230,9 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     label="活動地點"
                     description={unlistedLocate
                         ? `原本的地點「${unlistedLocate}」不在場地清單，請改選場地（清單沒有的請先新增場地）`
-                        : '清單沒有的場地，請先到「場地管理」新增'}
+                        : locationDescription(appStore.currentCity)}
                     placeholder="搜尋場地名稱"
-                    data={locationOptions(appState.locations)}
+                    data={locationOptions(appState.locations, appStore.currentCity, form.values.locate)}
                     searchable
                     nothingFoundMessage="找不到這個場地"
                     key={form.key('locate')}

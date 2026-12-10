@@ -1,7 +1,7 @@
 import { danceLevel, danceTypes, simpleDanceTypes } from "@/const/dance";
 import { ArticleCategoryContent, ContentCollection, ContentMap } from "@/types/content";
 import { Location } from "@/types/locate";
-import { areaList } from "@/const/cities";
+import { areaList, citiesList, matchesCity } from "@/const/cities";
 
 export type FieldOption = { value: string; label: string };
 
@@ -24,11 +24,23 @@ const i18nEmpty = () => ({ tw: "", en: "" });
 
 const cityLabel = (id: string) => areaList.find(a => a.id === id)?.name ?? id;
 
-/** 場地下拉選單：顯示「名稱（城市）」，值是場地 id */
-export const locationOptions = (locations: Location[]): FieldOption[] =>
-    locations.map(l => ({ value: l.id, label: `${l.name}（${cityLabel(l.city)}）` }));
+/**
+ * 場地下拉選單：顯示「名稱（城市）」，值是場地 id。
+ * 只列出目前選擇地區（currentCity，南台灣含台南 / 高雄 / 屏東）的場地；
+ * keepId 是正在編輯的資料原本的場地，即使在其他地區也保留，才不會顯示成空白。
+ */
+export const locationOptions = (locations: Location[], currentCity: string, keepId?: string): FieldOption[] =>
+    locations
+        .filter(l => matchesCity(l.city, currentCity) || l.id === keepId)
+        .map(l => ({ value: l.id, label: `${l.name}（${cityLabel(l.city)}）` }));
 
-export const workshopFields = (locations: Location[]): ContentField[] => [
+/** 場地欄位的說明：提示目前只列出哪個地區 */
+export const locationDescription = (currentCity: string) => {
+    const region = citiesList.find(c => c.id === currentCity)?.name ?? currentCity;
+    return `只列出目前地區（${region}）的場地，要選其他地區請先切換右上角的地區；清單沒有的場地請先到「場地管理」新增`;
+};
+
+export const workshopFields = (locations: Location[], currentCity: string, keepId?: string): ContentField[] => [
     { key: "name", label: "名稱", type: "i18n", required: true },
     { key: "type", label: "舞種", type: "select", options: toOptions([...new Set([...simpleDanceTypes, ...danceTypes])]), required: true },
     { key: "level", label: "程度", type: "select", options: toOptions(danceLevel), required: true },
@@ -36,7 +48,7 @@ export const workshopFields = (locations: Location[]): ContentField[] => [
     { key: "endDate", label: "結束日期", type: "date", description: "多天的 workshop 填最後一天；過了這天才會從上方列表消失" },
     { key: "startAt", label: "開始時間", type: "time" },
     { key: "endAt", label: "結束時間", type: "time" },
-    { key: "locate", label: "地點", type: "select", options: locationOptions(locations), description: "清單裡沒有的場地，請先到「場地管理」新增" },
+    { key: "locate", label: "地點", type: "select", options: locationOptions(locations, currentCity, keepId), description: locationDescription(currentCity) },
     { key: "price", label: "費用", type: "i18n" },
     { key: "details", label: "課程說明", type: "i18n", multiline: true },
     { key: "url", label: "報名連結", type: "url", description: "沒填會顯示「活動籌備中」" },
