@@ -1364,12 +1364,12 @@
       "locate": "flow-taipei",
       "startAt": "21:00",
       "endAt": "00:30",
-      "rate": "Salsa:Bachata 2:6 + 100% Salsa Room",
+      "rate": "Bachata main room + zouk Room",
       "types": [
-        "salsa on 2",
-        "bachata"
+        "bachata",
+        "zouk"
       ],
-      "fee": "450 TWD or 1 flow point",
+      "fee": "450TWD or 1 flow point",
       "content": "Buddy Pass, 2 person $600 before 10pm",
       "note": "",
       "eventUrl": "",
@@ -1400,13 +1400,12 @@
       "host": "copa-taiwan",
       "locate": "ba-basement",
       "startAt": "21:30",
-      "endAt": "00:30",
-      "rate": "100% Salsa Room + 100% Bachata Room",
+      "endAt": "00:40",
+      "rate": "100% Salsa ",
       "types": [
-        "salsa on 2",
-        "bachata"
+        "salsa on 2"
       ],
-      "fee": "300 TWD",
+      "fee": "350TWD",
       "content": "",
       "note": "",
       "eventUrl": "",
@@ -1496,10 +1495,9 @@
       "locate": "bailalo-dance-studio",
       "startAt": "18:30",
       "endAt": "21:00",
-      "rate": "Salsa:Bachata 4:2",
+      "rate": "Salsa 100%",
       "types": [
-        "salsa on 2",
-        "bachata"
+        "salsa on 2"
       ],
       "fee": "300 TWD",
       "content": "",
@@ -1588,12 +1586,12 @@
       "host": "hustlehustletw",
       "locate": "skyco-nanjing-fuxing-6f",
       "startAt": "20:00",
-      "endAt": "22:00",
+      "endAt": "00:00",
       "rate": "hustle 100%",
       "types": [
         "hustle"
       ],
-      "fee": "200",
+      "fee": "250",
       "content": "",
       "note": "20:30-21:00 新手教學\n21:00-24:00 Party Time",
       "eventUrl": "",
@@ -1609,6 +1607,7 @@
       "endAt": "22:00",
       "rate": "Salsa、Bachata、Kizomba",
       "types": [
+        "salsa on 1",
         "salsa on 2",
         "bachata",
         "kizomba"
@@ -1641,84 +1640,6 @@
       "order": null
     },
     {
-      "id": "latinos-fiesta",
-      "title": "Latinos Fiesta",
-      "host": "dj-cola",
-      "locate": "babylon-taipei",
-      "startAt": "22:00",
-      "endAt": "02:00",
-      "rate": "Salsa / Bachata",
-      "types": [
-        "salsa on 1",
-        "salsa on 2",
-        "bachata"
-      ],
-      "fee": "依現場為主",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "latina-ladies-night",
-      "title": "Latina Ladies Night",
-      "host": "dj-cola",
-      "locate": "lets-go-123-taipei",
-      "startAt": "21:00",
-      "endAt": "00:00",
-      "rate": "100% Bachata",
-      "types": [
-        "bachata"
-      ],
-      "fee": "free",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "daos-pa-saturday",
-      "title": "【Dao's Pa: ZBK Social, Lady's Night】淑女之夜",
-      "host": "camilaYe",
-      "locate": "dao",
-      "startAt": "20:00",
-      "endAt": "23:00",
-      "rate": "Zouk: Bachata: Kizomba = 2: 2: 2",
-      "types": [
-        "zouk",
-        "bachata",
-        "kizomba"
-      ],
-      "fee": "男 300 TWD / 女 250 TWD，早鳥優惠折 50 TWD",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "daos-pa-monday",
-      "title": "【Dao's Pa: Latin Social, Monday Chill】週一《祖巴基》迷你派對",
-      "host": "camilaYe",
-      "locate": "dao",
-      "startAt": "20:00",
-      "endAt": "22:30",
-      "rate": "Zouk: Bachata: Kizomba = 2: 2: 2",
-      "types": [
-        "zouk",
-        "bachata",
-        "kizomba"
-      ],
-      "fee": "150 TWD",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
       "id": "barcade-bachata-night",
       "title": "Barcade Bachata Night",
       "host": "bachata-taiwan",
@@ -1732,25 +1653,6 @@
       "fee": "300 TWD (含一杯飲料)",
       "content": "",
       "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "el-colmado-social",
-      "title": "El Colmado Social",
-      "host": "el-colmado-social-taiwan",
-      "locate": "la-salsa-taipei",
-      "startAt": "20:00",
-      "endAt": "00:00",
-      "rate": "Bachata 4 : Salsa 2",
-      "types": [
-        "bachata",
-        "salsa on 2"
-      ],
-      "fee": "400 TWD",
-      "content": "Bachata Free lesson at 8:00pm",
-      "note": "兩人同行 一人250NTD",
       "eventUrl": "",
       "city": "taipei",
       "order": null
@@ -1813,46 +1715,6 @@
       "order": null
     },
     {
-      "id": "suave",
-      "title": "Suave Latin Social",
-      "host": "rams",
-      "locate": "here-taipei",
-      "startAt": "21:00",
-      "endAt": "00:00",
-      "rate": "Salsa:Bachata:Kizomba 1:2:1",
-      "types": [
-        "salsa on 1",
-        "salsa on 2",
-        "bachata",
-        "kizomba"
-      ],
-      "fee": "300 TWD",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "la-calle",
-      "title": "La Calle",
-      "host": "leo",
-      "locate": "the-venue",
-      "startAt": "21:30",
-      "endAt": "00:30",
-      "rate": "70% Salsa, 30% Chacha, Merengue, Reggaeton, Hiphop, R&B, Bachata",
-      "types": [
-        "salsa on 2",
-        "bachata"
-      ],
-      "fee": "250 TWD",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
       "id": "izouk",
       "title": "iZouk",
       "host": "finn",
@@ -1906,45 +1768,6 @@
       "fee": "250 TWD",
       "content": "",
       "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "taipei-bkk-night",
-      "title": "Taipei BKK Night",
-      "host": "meet-kiz-taiwan",
-      "locate": "here-taipei",
-      "startAt": "20:00",
-      "endAt": "23:30",
-      "rate": "Bachata / Kizomba / Konpa",
-      "types": [
-        "bachata",
-        "kizomba"
-      ],
-      "fee": "",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "taipei",
-      "order": null
-    },
-    {
-      "id": "cigar-vie-latin-night",
-      "title": "Cigar Vie Latin Night",
-      "host": "cigar-vie",
-      "locate": "cigar-vie",
-      "startAt": "21:00",
-      "endAt": "00:00",
-      "rate": "Salsa / Bachata",
-      "types": [
-        "salsa on 1",
-        "salsa on 2",
-        "bachata"
-      ],
-      "fee": "300 TWD",
-      "content": "",
-      "note": "入場費含軟性飲料 1 杯",
       "eventUrl": "",
       "city": "taipei",
       "order": null
