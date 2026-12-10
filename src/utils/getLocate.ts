@@ -1,14 +1,17 @@
-import { locateList } from "@/store/appState"
+import { useAppState } from "@/store/appState"
+
+/** 場地清單（資料庫的 locations，_app 啟動時載入到 store） */
+const locateList = () => useAppState.getState().locations
 
 /**
  * event / workshop 的 locate 可能是兩種東西：
- * 1. src/const/location-*.ts 裡的場地 id（例如 flow-taipei）
+ * 1. 場地清單裡的場地 id（例如 flow-taipei）
  * 2. 建立活動時自填的地址或場地名稱（沒有登錄在場地清單裡）
- * 所以查不到 mapping 時，就直接拿 API 回傳的文字來顯示。
+ * 所以查不到 mapping 時（包含場地已被刪除），就直接拿 API 回傳的文字來顯示。
  */
 export const findLocate = (locate: string) => {
     if (!locate) return undefined
-    return locateList.find(l => l.id === locate)
+    return locateList().find(l => l.id === locate)
 }
 
 export const isMappedLocate = (locate: string) => Boolean(findLocate(locate))
@@ -17,7 +20,7 @@ export const isMappedLocate = (locate: string) => Boolean(findLocate(locate))
 export const findLocateByName = (name: string) => {
     const needle = (name || '').trim().toLowerCase()
     if (!needle) return undefined
-    return locateList.find(l => l.name.trim().toLowerCase() === needle)
+    return locateList().find(l => l.name.trim().toLowerCase() === needle)
 }
 
 /** 有 mapping 到就顯示場地名稱，沒有就顯示 API 回傳的文字 */

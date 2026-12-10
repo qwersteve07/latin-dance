@@ -6,6 +6,7 @@
 //
 // 預設只新增資料庫裡沒有的 id，不會覆蓋網頁上改過的內容。
 // 要用來源資料整個覆蓋，加上 --force：pnpm db:seed --force
+// 只匯入 contents.json（不抓活動 / 主辦方 / 帳號）：pnpm db:seed --contents-only
 import { readFile, access } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,6 +18,7 @@ if (!process.env.DATABASE_URL) {
 }
 
 const force = process.argv.includes("--force");
+const contentsOnly = process.argv.includes("--contents-only");
 const onConflict = (updateSql) => (force ? `ON CONFLICT ${updateSql}` : "ON CONFLICT DO NOTHING");
 const LIVE_API = process.env.SEED_API || "https://api.qs07-lee.com";
 
@@ -73,8 +75,8 @@ async function loadUsers() {
 const contents = JSON.parse(
   await readFile(new URL("../db/seed/contents.json", import.meta.url), "utf8"),
 );
-const { events, organizers } = await loadEventsAndOrganizers();
-const users = await loadUsers();
+const { events, organizers } = contentsOnly ? { events: [], organizers: [] } : await loadEventsAndOrganizers();
+const users = contentsOnly ? [] : await loadUsers();
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 const client = await pool.connect();

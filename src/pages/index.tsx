@@ -10,6 +10,7 @@ import { getCurrentWeekEvents, getEventsFilterByCity } from "@/utils/getEvents";
 import EventModal from "@/components/eventModal";
 import Loading from "@/components/loading";
 import { useAppStore } from "@/store/appStore";
+import { useAppState } from "@/store/appState";
 import { useDay } from "@/use/use-day";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
@@ -36,6 +37,8 @@ export default function Home() {
   const router = useRouter();
   const appStore = useAppStore()
   const { t } = useTranslation('common')
+  // 場地清單載入後重新依地區篩選
+  const locations = useAppState(state => state.locations)
 
   const vlogIGList: Array<VlogIGItem> = [
     {
@@ -76,7 +79,7 @@ export default function Home() {
     const result = getCurrentWeekEvents(filteredData)
     setCurrentWeekEvents(result)
 
-  }, [data, appStore.currentCity]);
+  }, [data, appStore.currentCity, locations]);
 
 
 

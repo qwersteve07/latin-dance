@@ -7,7 +7,7 @@ import useSWR, { useSWRConfig } from "swr";
 import Image from "next/image";
 import { danceTypes } from "@/const/dance";
 import { useDay } from "@/use/use-day";
-import { locateList, useAppState } from "@/store/appState";
+import { useAppState } from "@/store/appState";
 import { eventsTemplate } from "@/const/events-template";
 import { useAppStore } from "@/store/appStore";
 import { findLocateByName, getLocate, getLocateCity } from "@/utils/getLocate";
@@ -233,7 +233,7 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
                     label="活動地點"
                     description="可以從場地清單挑，也可以直接打地址或場地名稱"
                     placeholder="例如 Flow Taipei 或 台北市大安區復興南路一段 100 號"
-                    data={locateList.map(item => item.name)}
+                    data={[...new Set(appState.locations.map(item => item.name))]}
                     key={form.key('locate')}
                     {...form.getInputProps('locate')}
                 />

@@ -6,6 +6,7 @@ import { citiesList, cityPages, isCityId } from "@/const/cities";
 import { useAppStore } from "@/store/appStore";
 import { useCookies } from "react-cookie";
 import { useTranslation } from "next-i18next";
+import { useUser } from "@/use/use-user";
 
 type Locale = 'tw' | 'en'
 type RouteItem = { id: string; name: string }
@@ -19,6 +20,7 @@ const LOCALE_OPTIONS: { value: Locale; label: string; lang: string }[] = [
 
 export default function Navigator() {
   const { t } = useTranslation('common')
+  const { isLogin, isSU, userRole } = useUser()
 
   // 三個群組：找活動 / 新手必讀 / 其他資料。群組之間以分隔線區隔。
   const routeGroups: RouteItem[][] = [
@@ -35,6 +37,8 @@ export default function Navigator() {
       // { id: "/shop", name: t("shop.title") },
       // { id: "/food-map", name: t("food_map.title") },
       { id: "/others", name: t("others.title") },
+      // 只有管理者看得到
+      ...(isLogin && isSU(userRole) ? [{ id: "/locations", name: "場地管理" }] : []),
     ],
   ];
 

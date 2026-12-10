@@ -19,18 +19,22 @@ type Props = {
     defaults?: Record<string, any>;
     fields: ContentField[];
     title: string;
+    /** 刪除前顯示的提醒 */
+    deleteHint?: string;
 };
 
 const get = (obj: Record<string, any>, path: string) =>
     path.split(".").reduce((acc, key) => (acc == null ? acc : acc[key]), obj as any);
 
 /** 依欄位設定產生的新增 / 編輯表單，存檔後直接更新 SWR 快取 */
-export default function ContentEditDrawer({ collection, opened, onClose, item, defaults, fields, title }: Props) {
+export default function ContentEditDrawer({ collection, opened, onClose, item, defaults, fields, title, deleteHint }: Props) {
     const { mutate } = useSWRConfig();
     const [saving, setSaving] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [error, setError] = useState("");
     const isNew = !item;
+    // 欄位設定自己有 city（例如場地只能選實際城市）就不再加「地區」
+    const hasOwnCity = fields.some(field => field.key === "city");
 
     const form = useForm<Record<string, any>>({
         mode: "controlled",
@@ -155,10 +159,11 @@ export default function ContentEditDrawer({ collection, opened, onClose, item, d
             title={<span className="font-bold">{isNew ? "新增" : "編輯"}{title}</span>}>
             <form className="flex flex-col gap-4" onSubmit={form.onSubmit(handleSubmit)}>
                 {fields.map(renderField)}
-                <Select label="地區" description="選「全部地區」會在每個地區都顯示" data={contentCityList.map(c => ({ value: c.id, label: c.name }))}
-                    allowDeselect={false} {...form.getInputProps("city")} />
+                {!hasOwnCity && <Select label="地區" description="選「全部地區」會在每個地區都顯示" data={contentCityList.map(c => ({ value: c.id, label: c.name }))}
+                    allowDeselect={false} {...form.getInputProps("city")} />}
                 <NumberInput label="排序" description="數字越小越前面；沒填的依建立順序排在後面" allowDecimal={false}
                     {...form.getInputProps("order")} value={form.values.order ?? ""} />
+                {confirmDelete && deleteHint && <Text c="dimmed" size="sm">{deleteHint}</Text>}
                 {error && <Text c="red" size="sm">{error}</Text>}
                 <Group justify="space-between" mt="md">
                     {!isNew ? (

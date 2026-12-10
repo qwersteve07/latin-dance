@@ -63,12 +63,20 @@ export type OtherContent = ContentBase & {
     link: string;
 };
 
+/** 活動 / workshop 的場地。city 必須是實際城市（不能是 'all'） */
+export type LocationContent = ContentBase & {
+    name: string;
+    /** Google Maps 連結 */
+    url: string;
+};
+
 export type ContentMap = {
     workshops: WorkshopContent;
     "article-categories": ArticleCategoryContent;
     articles: ArticleContent;
     guides: GuideContent;
     others: OtherContent;
+    locations: LocationContent;
 };
 
 export type ContentCollection = keyof ContentMap;
@@ -79,6 +87,7 @@ export const contentCollections: ContentCollection[] = [
     "articles",
     "guides",
     "others",
+    "locations",
 ];
 
 export const isContentCollection = (value: unknown): value is ContentCollection =>

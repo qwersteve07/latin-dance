@@ -17,6 +17,7 @@ import { useLocalized } from "@/use/use-localized";
 import { workshopFields } from "@/const/content-fields";
 import ContentEditDrawer from "./ContentEditDrawer";
 import AdminButton from "./AdminButton";
+import { useAppState } from "@/store/appState";
 
 // 過了結束日（沒填就是開始日）才從列表消失
 const isUpcoming = (ws: WorkshopContent) =>
@@ -31,6 +32,7 @@ export function WorkshopBanner() {
     const { t } = useTranslation('common')
     const { cityItems } = useContents('workshops')
     const editor = useContentEditor<WorkshopContent>()
+    const locations = useAppState(state => state.locations)
 
     const workshops = cityItems
         .filter(isUpcoming)
@@ -55,7 +57,7 @@ export function WorkshopBanner() {
                 opened={workshopModalOpened}
                 onClose={closeWorkshopModal}
             />
-            {editor.canEdit && <ContentEditDrawer collection="workshops" fields={workshopFields} title=" Workshop" {...editor.drawerProps} />}
+            {editor.canEdit && <ContentEditDrawer collection="workshops" fields={workshopFields(locations)} title=" Workshop" {...editor.drawerProps} />}
             <div
                 className="backdrop-blur-xl relative z-10 cursor-pointer py-3
             border-b border-b-border-main hover:bg-background-fourth transition"

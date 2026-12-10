@@ -17,6 +17,7 @@ import useSWR from "swr";
 import { useAppState } from "@/store/appState";
 import { useEffect } from "react";
 import { cityPages, isCityId } from "@/const/cities";
+import { contentsKey } from "@/use/use-contents";
 
 
 function App({ Component, pageProps }: AppProps) {
@@ -33,6 +34,17 @@ function App({ Component, pageProps }: AppProps) {
 			appState.setOrganizerLoaded()
 		}
 	}, [data])
+
+	// 場地清單（活動 / workshop 的地點）。編輯場地後 SWR 快取更新，這裡會跟著同步到 store
+	const { data: locationsData } = useSWR(contentsKey('locations'), fetcher, {
+		revalidateOnFocus: false,
+	})
+
+	useEffect(() => {
+		if (Array.isArray(locationsData?.result)) {
+			appState.setLocations(locationsData.result)
+		}
+	}, [locationsData])
 
 	// 城市與網址同步：網址的 ?city= 優先（別人分享的連結），否則用使用者上次選的城市，
 	// 並把目前城市寫回依城市顯示內容的頁面網址，方便直接複製分享

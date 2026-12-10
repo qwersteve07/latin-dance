@@ -1,18 +1,7 @@
 import { create } from "zustand";
 import { createRef } from "react";
-import { locationTaipei } from "@/const/location-taipei";
-import { locationTaichung } from "@/const/location-taichung";
-import { locationTainan } from "@/const/location-tainan";
-import { locationKaohsiung } from "@/const/location-kaohsiung";
 import { Location } from "@/types/locate";
 import { Organizer } from "@/types/organizer";
-
-export const locateList: Array<Location> = [
-  ...locationTaipei,
-  ...locationTaichung,
-  ...locationTainan,
-  ...locationKaohsiung,
-]
 
 export interface AppState {
   domLoaded: boolean;
@@ -23,6 +12,9 @@ export interface AppState {
   setOrganizers: (organizer: Organizer[]) => void
   organizerLoaded: boolean,
   setOrganizerLoaded: () => void;
+  /** 場地清單：從資料庫（contents / locations）載入，_app 啟動時抓一次 */
+  locations: Location[],
+  setLocations: (locations: Location[]) => void
 }
 
 export const useAppState = create<AppState>(set => ({
@@ -34,4 +26,6 @@ export const useAppState = create<AppState>(set => ({
   setOrganizers: (organizers: Organizer[]) => set(() => ({ organizers })),
   organizerLoaded: false,
   setOrganizerLoaded: () => set(() => ({ organizerLoaded: true })),
+  locations: [],
+  setLocations: (locations: Location[]) => set(() => ({ locations })),
 }));
