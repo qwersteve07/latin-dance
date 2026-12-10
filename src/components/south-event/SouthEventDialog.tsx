@@ -325,7 +325,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
         )}
 
         {step === "template" && (
-          <div className="flex flex-col">
+          <div className="flex h-[90dvh] flex-col max-sm:h-[100dvh]">
             <div className="px-8 pb-4 pt-7 pr-20 max-sm:px-5">{header("從範本匯入", "選一個範本，套用後還可以修改任何欄位。", () => setStep("choose"))}</div>
             <div className="flex flex-col gap-2 px-8 pb-4 max-sm:px-5">
               <TextInput
@@ -339,7 +339,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
               />
               <div className="text-[13px] text-[#5c636a]">{q ? `找到 ${shownTemplates.length} 個範本` : `南台灣 · ${templates.length} 個範本`}</div>
             </div>
-            <div className="flex max-h-[420px] flex-col gap-3 overflow-y-auto px-8 max-sm:max-h-none max-sm:px-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-8 max-sm:px-5">
               {shownTemplates.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-[#ced4da] p-8 text-center text-[15px] text-[#5c636a]">
                   找不到符合的範本，<button type="button" className="text-[#c92a2a] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</button>
@@ -362,7 +362,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                 );
               })}
             </div>
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#f1f3f5] px-8 py-4 max-sm:px-5">
+            <div className="mt-6 flex shrink-0 items-center justify-between gap-4 border-t border-[#f1f3f5] px-8 py-4 max-sm:px-5">
               <button type="button" className="text-sm text-[#495057] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
               <button type="button" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)} className="h-12 rounded-xl bg-[#c92a2a] px-6 text-base font-medium text-white disabled:opacity-50">
                 套用範本
