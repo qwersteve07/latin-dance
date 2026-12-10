@@ -33,29 +33,29 @@ export default function EditableField({
   const empty = !summary;
   const relaxed = optional && empty;
   const frame = open
-    ? "border-2 border-[#c92a2a] bg-white shadow-[0_4px_16px_rgba(201,42,42,0.10)]"
+    ? "border-2 border-[var(--se-accent)] bg-[var(--se-surface)] shadow-[0_4px_16px_rgba(201,42,42,0.10)]"
     : error
-      ? "border-2 border-dashed border-[#e03131] bg-[#fff5f5]"
+      ? "border-2 border-dashed border-[var(--se-danger)] bg-[var(--se-accent-soft)]"
       : complete || relaxed
-        ? "border border-[#dee2e6] bg-white"
-        : "border border-dashed border-[#adb5bd] bg-[#f8f9fa]";
+        ? "border border-[var(--se-line)] bg-[var(--se-surface)]"
+        : "border border-dashed border-[var(--se-line-dashed)] bg-[var(--se-subtle)]";
 
   return (
     <section ref={ref} className={`scroll-mt-28 rounded-xl transition-colors ${frame}`}>
       <div className="flex min-h-14 items-center gap-3 px-4 py-2">
         <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center">
           {complete ? (
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2b8a3e]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--se-success)]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
             </span>
           ) : (
-            <span className={`h-5 w-5 rounded-full border-2 ${relaxed ? "border-[#dee2e6]" : `border-dashed ${error ? "border-[#e03131]" : "border-[#adb5bd]"}`}`} />
+            <span className={`h-5 w-5 rounded-full border-2 ${relaxed ? "border-[var(--se-line)]" : `border-dashed ${error ? "border-[var(--se-danger)]" : "border-[var(--se-line-dashed)]"}`}`} />
           )}
         </span>
         <div className="w-[72px] shrink-0 text-[15px] font-medium">
-          {label} {optional ? <span className="text-xs font-normal text-[#868e96]">選填</span> : <span className="text-[#c92a2a]">*</span>}
+          {label} {optional ? <span className="text-xs font-normal text-[var(--se-text-4)]">選填</span> : <span className="text-[var(--se-accent)]">*</span>}
         </div>
-        <div className={`min-w-0 flex-1 text-[15px] ${empty ? "text-[#868e96]" : complete ? "font-bold text-[#212529]" : "font-medium text-[#495057]"}`}>
+        <div className={`min-w-0 flex-1 text-[15px] ${empty ? "text-[var(--se-text-4)]" : complete ? "font-bold text-[var(--se-text)]" : "font-medium text-[var(--se-text-2)]"}`}>
           {empty ? (optional ? "未指定" : "尚未選擇") : summary}
           <span className="sr-only">{complete ? "（已填）" : optional ? "（選填，未指定）" : "（未完成）"}</span>
         </div>
@@ -63,17 +63,17 @@ export default function EditableField({
           type="button"
           onClick={onToggle}
           aria-expanded={open}
-          className={`h-10 shrink-0 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#c92a2a]/40 focus-visible:ring-offset-1 ${open
-            ? "bg-[#f1f3f5] text-[#495057] hover:bg-[#e9ecef]"
+          className={`h-10 shrink-0 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] focus-visible:ring-offset-1 ${open
+            ? "bg-[var(--se-muted)] text-[var(--se-text-2)] hover:bg-[var(--se-muted-2)]"
             : complete || relaxed
-              ? "border border-[#ced4da] bg-white text-[#495057] hover:bg-[#f8f9fa]"
-              : "bg-[#c92a2a] text-white hover:bg-[#a61e1e]"}`}
+              ? "border border-[var(--se-line-strong)] bg-[var(--se-surface)] text-[var(--se-text-2)] hover:bg-[var(--se-subtle)]"
+              : "bg-[var(--se-accent)] text-white hover:bg-[var(--se-accent-strong)]"}`}
         >
           {open ? "收起" : complete ? "編輯" : empty ? "選擇" : "繼續選"}
         </button>
       </div>
-      {error && !open && <div className="px-4 pb-3 pl-[52px] text-sm text-[#c92a2a]">{error}</div>}
-      {open && <div className="field-open flex flex-col gap-3 border-t border-[#f1f3f5] p-4">{children}</div>}
+      {error && !open && <div className="px-4 pb-3 pl-[52px] text-sm text-[var(--se-accent)]">{error}</div>}
+      {open && <div className="field-open flex flex-col gap-3 border-t border-[var(--se-muted)] p-4">{children}</div>}
     </section>
   );
 }

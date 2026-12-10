@@ -295,3 +295,75 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .field-open { animation: none; }
 }
+
+:root {
+  --se-surface: #ffffff;
+  --se-subtle: #f8f9fa;
+  --se-muted: #f1f3f5;
+  --se-muted-2: #e9ecef;
+  --se-line: #dee2e6;
+  --se-line-strong: #ced4da;
+  --se-line-dashed: #adb5bd;
+  --se-text: #212529;
+  --se-text-2: #495057;
+  --se-text-3: #5c636a;
+  --se-text-4: #868e96;
+  --se-accent: #c92a2a;
+  --se-accent-strong: #a61e1e;
+  --se-accent-soft: #fff5f5;
+  --se-accent-soft-2: #ffe3e3;
+  --se-accent-disabled: #e8a3a3;
+  --se-danger: #e03131;
+  --se-success: #2b8a3e;
+  --se-ring: rgba(201, 42, 42, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --se-surface: theme("colors.stone.950");
+    --se-subtle: theme("colors.stone.900");
+    --se-muted: theme("colors.stone.800");
+    --se-muted-2: theme("colors.stone.700");
+    --se-line: theme("colors.stone.700");
+    --se-line-strong: theme("colors.stone.600");
+    --se-line-dashed: theme("colors.stone.500");
+    --se-text: theme("colors.gray.200");
+    --se-text-2: theme("colors.stone.300");
+    --se-text-3: theme("colors.stone.400");
+    --se-text-4: theme("colors.stone.500");
+    --se-accent: theme("colors.red.600");
+    --se-accent-strong: theme("colors.red.300");
+    --se-accent-soft: rgba(220, 38, 38, 0.14);
+    --se-accent-soft-2: rgba(220, 38, 38, 0.24);
+    --se-accent-disabled: theme("colors.red.900");
+    --se-danger: theme("colors.red.400");
+    --se-success: theme("colors.green.600");
+    --se-ring: rgba(248, 113, 113, 0.5);
+  }
+
+  .south-event,
+  .south-event-pop {
+    --mantine-color-body: var(--se-surface);
+    --mantine-color-text: var(--se-text);
+    --mantine-color-dimmed: var(--se-text-3);
+    --mantine-color-placeholder: var(--se-text-4);
+    --mantine-color-default-border: var(--se-line-strong);
+    --mantine-color-default-hover: var(--se-muted);
+    --input-bd: var(--se-line-strong);
+  }
+
+  .south-event .mantine-Input-input,
+  .south-event-pop {
+    background: var(--se-surface);
+    color: var(--se-text);
+  }
+
+  .south-event-pop {
+    border-color: var(--se-line-strong) !important;
+  }
+
+  .south-event .mantine-Checkbox-input:not(:checked) {
+    background: var(--se-surface);
+    border-color: var(--se-line-strong);
+  }
+}

@@ -61,7 +61,7 @@ function HourMinuteGrid({ periods, value, onChange, defaultPeriod, tone }: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className={`flex gap-1 self-start rounded-[10px] p-1 ${tone === "light" ? "bg-[#f1f3f5]" : "bg-[#e9ecef]"}`}>
+      <div className={`flex gap-1 self-start rounded-[10px] p-1 ${tone === "light" ? "bg-[var(--se-muted)]" : "bg-[var(--se-muted-2)]"}`}>
         {periods.map((p) => (
           <button type="button" key={p.id} className={segClass(period === p.id)} onClick={() => setPeriod(p.id)}>{p.name}</button>
         ))}
@@ -96,7 +96,7 @@ export function EndTimePicker({ startAt, value, onChange }: { startAt: string; v
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex gap-1 self-start rounded-[10px] bg-[#f1f3f5] p-1">
+      <div className="flex gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
         <button type="button" className={segClass(mode === "duration")} onClick={() => setMode("duration")}>選長度</button>
         <button type="button" className={segClass(mode === "custom")} onClick={() => setMode("custom")}>自訂結束時間</button>
       </div>
@@ -119,12 +119,12 @@ export function EndTimePicker({ startAt, value, onChange }: { startAt: string; v
               );
             })}
           </div>
-          <div className="text-[13px] text-[#5c636a]">{start === null ? "先選開始時間，結束時間會依長度算好。" : "依開始時間算好結束時間，過午夜會標「隔天」。"}</div>
+          <div className="text-[13px] text-[var(--se-text-3)]">{start === null ? "先選開始時間，結束時間會依長度算好。" : "依開始時間算好結束時間，過午夜會標「隔天」。"}</div>
         </div>
       ) : (
-        <div className="flex flex-col gap-2.5 rounded-xl bg-[#f8f9fa] p-3.5">
+        <div className="flex flex-col gap-2.5 rounded-xl bg-[var(--se-subtle)] p-3.5">
           <HourMinuteGrid periods={END_PERIODS} value={value} onChange={onChange} defaultPeriod="evening" tone="dark" />
-          <div className="text-[13px] text-[#5c636a]">「深夜」是隔天凌晨 0–5 點，給跳到很晚的場次用。</div>
+          <div className="text-[13px] text-[var(--se-text-3)]">「深夜」是隔天凌晨 0–5 點，給跳到很晚的場次用。</div>
         </div>
       )}
     </div>

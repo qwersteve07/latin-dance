@@ -82,10 +82,10 @@ export default function OptionPicker({
     <div className="flex flex-col gap-3">
       {commonGroups.length > 0 && (
         <>
-          <div className="text-xs font-bold tracking-wider text-[#5c636a]">常用</div>
+          <div className="text-xs font-bold tracking-wider text-[var(--se-text-3)]">常用</div>
           {commonGroups.map((g) => (
             <div key={g.region} className="grid grid-cols-[56px_minmax(0,1fr)] items-start gap-3">
-              <div className="flex h-11 items-center text-[13px] text-[#868e96]">{regionName(g.region)}</div>
+              <div className="flex h-11 items-center text-[13px] text-[var(--se-text-4)]">{regionName(g.region)}</div>
               <div className="flex flex-wrap gap-2">
                 {g.items.map((o) => (
                   <button type="button" key={o.value} className={chipClass(value === o.value)} onClick={() => pick(o.value)}>
@@ -124,36 +124,36 @@ export default function OptionPicker({
           <div ref={targetRef} className="relative">
             <label className="relative block">
               <span className="sr-only">{placeholder}</span>
-              <svg className="absolute left-3.5 top-[15px]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c636a" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+              <svg className="absolute left-3.5 top-[15px] text-[var(--se-text-3)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
               <input
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); openDropdown(); }}
                 onFocus={openDropdown}
                 onClick={openDropdown}
                 placeholder={showSelectedHint ? `已選：${selected.label}` : placeholder}
-                className={`h-12 w-full rounded-[10px] bg-white pl-[42px] pr-12 text-[15px] outline-none ${open ? "border-2 border-[#c92a2a]" : "border border-[#ced4da]"} ${showSelectedHint ? "placeholder:font-bold placeholder:text-[#a61e1e]" : "placeholder:text-[#868e96]"}`}
+                className={`h-12 w-full rounded-[10px] bg-[var(--se-surface)] pl-[42px] pr-12 text-[15px] outline-none ${open ? "border-2 border-[var(--se-accent)]" : "border border-[var(--se-line-strong)]"} ${showSelectedHint ? "placeholder:font-bold placeholder:text-[var(--se-accent-strong)]" : "placeholder:text-[var(--se-text-4)]"}`}
               />
             </label>
-            <button type="button" aria-label="展開清單" onClick={() => (open ? setOpen(false) : openDropdown())} className="outline-none focus-visible:ring-2 focus-visible:ring-[#c92a2a]/40 rounded-lg absolute right-1 top-0.5 flex h-11 w-11 items-center justify-center">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#495057" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg>
+            <button type="button" aria-label="展開清單" onClick={() => (open ? setOpen(false) : openDropdown())} className="outline-none focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] rounded-lg absolute right-1 top-0.5 flex h-11 w-11 items-center justify-center">
+              <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg>
             </button>
           </div>
         </Popover.Target>
 
-        <Popover.Dropdown p={0} className="overflow-hidden rounded-xl !border !border-[#adb5bd] shadow-[0_20px_48px_rgba(0,0,0,0.28),0_4px_12px_rgba(0,0,0,0.12)]">
+        <Popover.Dropdown p={0} className="south-event-pop overflow-hidden bg-[var(--se-surface)] rounded-xl !border !border-[var(--se-line-dashed)] shadow-[0_20px_48px_rgba(0,0,0,0.28),0_4px_12px_rgba(0,0,0,0.12)]">
           <div className="flex max-h-[var(--picker-available)] flex-col">
             {q ? (
-              <div className="shrink-0 border-b border-[#e9ecef] bg-[#f8f9fa] px-4 py-2.5 text-[13px] text-[#5c636a]">
+              <div className="shrink-0 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] px-4 py-2.5 text-[13px] text-[var(--se-text-3)]">
                 {rows.length ? `搜尋「${query}」，不分地區，共 ${rows.length} 個` : `${noun}清單裡找不到「${query}」`}
               </div>
             ) : (
-              <div className="flex shrink-0 flex-wrap gap-2 border-b border-[#e9ecef] bg-[#f8f9fa] p-3">
+              <div className="flex shrink-0 flex-wrap gap-2 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] p-3">
                 {REGIONS.map((r) => (
                   <button
                     type="button"
                     key={r}
                     onClick={() => setRegion(r)}
-                    className={`h-9 rounded-full px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#c92a2a]/40 focus-visible:ring-offset-1 ${region === r ? "border border-[#c92a2a] bg-[#c92a2a] font-bold text-white" : "border border-[#ced4da] bg-white text-[#212529]"}`}
+                    className={`h-9 rounded-full px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] focus-visible:ring-offset-1 ${region === r ? "border border-[var(--se-accent)] bg-[var(--se-accent)] font-bold text-white" : "border border-[var(--se-line-strong)] bg-[var(--se-surface)] text-[var(--se-text)]"}`}
                   >
                     {regionName(r)} <span className="text-xs opacity-75">{options.filter((o) => o.region === r).length}</span>
                   </button>
@@ -166,35 +166,35 @@ export default function OptionPicker({
                   type="button"
                   key={o.value}
                   onClick={() => pick(o.value)}
-                  className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c92a2a]/40 ${value === o.value ? "bg-[#fff5f5] font-bold text-[#a61e1e]" : "text-[#212529] hover:bg-[#f8f9fa]"}`}
+                  className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)] ${value === o.value ? "bg-[var(--se-accent-soft)] font-bold text-[var(--se-accent-strong)]" : "text-[var(--se-text)] hover:bg-[var(--se-subtle)]"}`}
                 >
                   <span>{o.label}</span>
-                  {q && <span className="shrink-0 text-xs font-normal text-[#5c636a]">{regionName(o.region)}</span>}
+                  {q && <span className="shrink-0 text-xs font-normal text-[var(--se-text-3)]">{regionName(o.region)}</span>}
                 </button>
               ))}
               {rows.length === 0 && !canCustom && (
-                <div className="p-4 text-sm text-[#5c636a]">{q ? `找不到「${query}」` : `${regionName(region)}目前沒有登記的${noun}`}</div>
+                <div className="p-4 text-sm text-[var(--se-text-3)]">{q ? `找不到「${query}」` : `${regionName(region)}目前沒有登記的${noun}`}</div>
               )}
               {canCustom && rows.length === 0 && (
-                <button type="button" onClick={useCustom} className="flex w-full items-start gap-3 rounded-lg bg-[#fff5f5] p-3 text-left outline-none hover:bg-[#ffe3e3] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c92a2a]/40">
-                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#c92a2a] text-lg leading-none text-white">+</span>
+                <button type="button" onClick={useCustom} className="flex w-full items-start gap-3 rounded-lg bg-[var(--se-accent-soft)] p-3 text-left outline-none hover:bg-[var(--se-accent-soft-2)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
+                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--se-accent)] text-lg leading-none text-white">+</span>
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-[15px] font-bold text-[#212529]">使用「{query.trim()}」</span>
-                    {customHint && <span className="text-[13px] text-[#5c636a]">{customHint}</span>}
+                    <span className="text-[15px] font-bold text-[var(--se-text)]">使用「{query.trim()}」</span>
+                    {customHint && <span className="text-[13px] text-[var(--se-text-3)]">{customHint}</span>}
                   </span>
                 </button>
               )}
             </div>
             {canCustom && rows.length > 0 && (
-              <button type="button" onClick={useCustom} className="flex shrink-0 items-center justify-between gap-3 border-t border-[#e9ecef] px-4 py-3 text-left text-sm text-[#5c636a] outline-none hover:bg-[#f8f9fa] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c92a2a]/40">
+              <button type="button" onClick={useCustom} className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--se-muted-2)] px-4 py-3 text-left text-sm text-[var(--se-text-3)] outline-none hover:bg-[var(--se-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
                 <span>+ 直接使用「{query.trim()}」當作{noun}</span>
-                <span className="shrink-0 text-xs text-[#868e96]">不在清單</span>
+                <span className="shrink-0 text-xs text-[var(--se-text-4)]">不在清單</span>
               </button>
             )}
           </div>
         </Popover.Dropdown>
       </Popover>
-      {error && <div className="text-sm text-[#c92a2a]">{error}</div>}
+      {error && <div className="text-sm text-[var(--se-accent)]">{error}</div>}
     </div>
   );
 }
