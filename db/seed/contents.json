@@ -1,0 +1,580 @@
+{
+  "workshops": [
+    {
+      "id": "ws-bachata-sensual-weekender-2026",
+      "name": {
+        "tw": "Bachata Sensual Weekender ft. Korke & Judith",
+        "en": "Bachata Sensual Weekender ft. Korke & Judith"
+      },
+      "type": "bachata",
+      "level": "open-lv",
+      "date": "2026-12-04",
+      "endDate": "",
+      "startAt": "",
+      "endAt": "",
+      "locate": "red-house-2f",
+      "city": "taipei",
+      "price": {
+        "tw": "NT$1,500 起",
+        "en": ""
+      },
+      "details": {
+        "tw": "12/4（五）–12/6（日）三天，Bachata Sensual 創始者 Korke y Judith 首次來台。\n場地：12/5 Flow Taipei、12/6 西門紅樓二樓劇場。\n師資：Korke y Judith、Emily y Tonnam、B-Mac、Adrian y Sheri、Yoni y Juan、Cam y Kanae、Shawn y Vivi。\n票種：Workshop Pass $5,000（7hr workshops＋2 場派對）、Day 1（12/5）$3,500、Day 2（12/6）$3,000、2-Day Party Pass $1,500、單日 Party $1,000（僅限現場購買）。\nFull Pass $8,500 與 K&J Masterclass Pass $6,000 已售完。\n主辦：IG @emilyandtonnam、@taiwanbachatasensual",
+        "en": ""
+      },
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdbCeoF_t4pm-KYw29doQDtfTio9XHGlLRqtm4-Die9qg1cuQ/viewform",
+      "order": 1
+    },
+    {
+      "id": "ws-kkfefewfk",
+      "name": {
+        "tw": "Salsa Workshop with Ahtoy & Edwin",
+        "en": "Salsa Workshop with Ahtoy & Edwin"
+      },
+      "type": "salsa",
+      "level": "open-lv",
+      "date": "2026-12-12",
+      "endDate": "",
+      "startAt": "",
+      "endAt": "",
+      "locate": "",
+      "city": "all",
+      "price": {
+        "tw": "",
+        "en": ""
+      },
+      "details": {
+        "tw": "",
+        "en": ""
+      },
+      "url": "https://www.facebook.com/events/2555852248254399?locale=zh_TW",
+      "order": 2
+    }
+  ],
+  "article-categories": [
+    {
+      "id": "newcomer",
+      "name": {
+        "tw": "💬 新手入圈心得",
+        "en": "💬 Notes from Newcomers"
+      },
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "etiquette",
+      "name": {
+        "tw": "🚧 雙人舞中的距離",
+        "en": "🚧 Etiquette and Boundaries in Partner Dance"
+      },
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "social",
+      "name": {
+        "tw": "🪩 舞會的必要知識",
+        "en": "🪩 What You Need to Know at a Social"
+      },
+      "city": "all",
+      "order": 3
+    }
+  ],
+  "articles": [
+    {
+      "id": "newcomer-1",
+      "categoryId": "newcomer",
+      "title": {
+        "tw": "bachata 入圈一年心得",
+        "en": ""
+      },
+      "link": "https://www.threads.com/share/BAS-agPffo/",
+      "platform": "threads",
+      "recommended": true,
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "newcomer-2",
+      "categoryId": "newcomer",
+      "title": {
+        "tw": "大家都說你好跳，所以你真的跳得好嗎？",
+        "en": ""
+      },
+      "link": "https://www.threads.com/share/BATJCtBleS/",
+      "platform": "threads",
+      "recommended": false,
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "etiquette-1",
+      "categoryId": "etiquette",
+      "title": {
+        "tw": "彼此知道界線，也尊重彼此的界線",
+        "en": ""
+      },
+      "link": "https://www.threads.com/share/BARSHGNddq/",
+      "platform": "medium",
+      "recommended": true,
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "etiquette-2",
+      "categoryId": "etiquette",
+      "title": {
+        "tw": "社交舞蹈近距離動作適當身體界線的11條基本原則（ig 圖文版）",
+        "en": ""
+      },
+      "link": "https://www.instagram.com/p/DGC66CKT6oK/?igsh=MTQzZHV0bG83b20wMQ==",
+      "platform": "instagram",
+      "recommended": false,
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "etiquette-3",
+      "categoryId": "etiquette",
+      "title": {
+        "tw": "社交舞蹈近距離動作適當身體界線的11條基本原則（文字版）",
+        "en": ""
+      },
+      "link": "https://latiifahtsai.medium.com/%E7%A4%BE%E4%BA%A4%E8%88%9E%E8%B9%88%E8%BF%91%E8%B7%9D%E9%9B%A2%E5%8B%95%E4%BD%9C%E9%81%A9%E7%95%B6%E8%BA%AB%E9%AB%94%E7%95%8C%E7%B7%9A%E7%9A%8411%E6%A2%9D%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87-11-basic-principles-for-maintaining-appropriate-physical-boundaries-in-39776d05d645",
+      "platform": "instagram",
+      "recommended": false,
+      "city": "all",
+      "order": 3
+    },
+    {
+      "id": "etiquette-4",
+      "categoryId": "etiquette",
+      "title": {
+        "tw": "在社交舞活動中遇到可能的騷擾行為怎麼辦？",
+        "en": ""
+      },
+      "link": "https://latiifahtsai.medium.com/%E5%9C%A8%E7%A4%BE%E4%BA%A4%E8%88%9E%E6%B4%BB%E5%8B%95%E4%B8%AD%E9%81%87%E5%88%B0%E5%8F%AF%E8%83%BD%E7%9A%84%E9%A8%B7%E6%93%BE%E8%A1%8C%E7%82%BA%E6%80%8E%E9%BA%BC%E8%BE%A6-108ed2798c47",
+      "platform": "medium",
+      "recommended": false,
+      "city": "all",
+      "order": 4
+    },
+    {
+      "id": "social-1",
+      "categoryId": "social",
+      "title": {
+        "tw": "We dance, We don't teach in social",
+        "en": ""
+      },
+      "link": "https://www.instagram.com/p/DN2IxIz5Hgq/?igsh=ajIzcmNpOG83OG12",
+      "platform": "instagram",
+      "recommended": true,
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "social-2",
+      "categoryId": "social",
+      "title": {
+        "tw": "不要教不是你的學生的人",
+        "en": ""
+      },
+      "link": "https://flowtaipei.com/%e7%a4%be%e4%ba%a4%e8%88%9e%e8%b9%88%e9%a0%98%e8%a2%96%e6%8f%90%e7%a4%ba1-%e4%b8%8d%e8%a6%81%e6%95%99%e4%b8%8d%e6%98%af%e4%bd%a0%e7%9a%84%e5%ad%b8%e7%94%9f%e7%9a%84%e4%ba%ba/",
+      "platform": "other",
+      "recommended": false,
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "social-3",
+      "categoryId": "social",
+      "title": {
+        "tw": "舞會禮儀知多少？",
+        "en": ""
+      },
+      "link": "https://www.instagram.com/p/DF8SdNGTvBq/?igsh=MTZkZzJkNmg0N3QyYg%3D%3D",
+      "platform": "instagram",
+      "recommended": false,
+      "city": "all",
+      "order": 3
+    },
+    {
+      "id": "social-4",
+      "categoryId": "social",
+      "title": {
+        "tw": "社交禮儀 到底有哪些事不能做？",
+        "en": ""
+      },
+      "link": "https://www.instagram.com/p/Db8Rog9GL1j/?igsh=MXhibnc1ZG5tYXQ0NQ==&igsi=MXhibnc1ZG5tYXQ0NQ==",
+      "platform": "instagram",
+      "recommended": false,
+      "city": "all",
+      "order": 4
+    }
+  ],
+  "guides": [
+    {
+      "id": "guide-1",
+      "title": {
+        "tw": "🎟️ 入場規範",
+        "en": "🎟️ Entry Rules"
+      },
+      "content": {
+        "tw": "進入舞池前，請先至櫃檯完成繳費，遵守入場流程，讓活動順利進行。請勿直接進入舞池，以免造成工作人員的困擾。",
+        "en": "Please make sure to check in and complete payment at the front desk before entering the party."
+      },
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "guide-2",
+      "title": {
+        "tw": "✨ 維持身體與口腔清潔",
+        "en": "✨ Personal Hygiene & Freshness"
+      },
+      "content": {
+        "tw": "請保持身體清潔與口氣清新，可使用香水、體香劑、毛巾，並定時更換衣物，讓你的舞伴有個舒適的體驗。",
+        "en": "Keep your body clean and your breath fresh to ensure a pleasant experience for your partner. You may use perfume, deodorant, a towel, and change clothes regularly."
+      },
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "guide-3",
+      "title": {
+        "tw": "👞 穿著合適舞鞋",
+        "en": "👞 Wear Appropriate Dance Shoes"
+      },
+      "content": {
+        "tw": "舞鞋能保護雙腳與舞池安全，避免受傷或滑倒。",
+        "en": "Dance shoes can protect your feet and the dance floor, avoid injury or slipping."
+      },
+      "city": "all",
+      "order": 3
+    },
+    {
+      "id": "guide-4",
+      "title": {
+        "tw": "🙏 有禮貌的邀舞",
+        "en": "🙏 Polite Invitation"
+      },
+      "content": {
+        "tw": "邀請舞伴時，請先詢問「可以一起跳舞嗎？」尊重對方的意願，勿直接以拉手、或高姿態的方式將舞伴帶進舞池。",
+        "en": "Before inviting your partner to dance, please ask them if they would like to dance together. Do not pull your partner into the dance floor by hand."
+      },
+      "city": "all",
+      "order": 4
+    },
+    {
+      "id": "guide-5",
+      "title": {
+        "tw": "🚫 拒絕不當帶舞",
+        "en": "🚫 Avoid Improper Leading"
+      },
+      "content": {
+        "tw": "社交舞的傷害和意外碰觸遠比你想的還要多。\n請避免使用過度強硬或不洽當的領舞方式，若觀察到對方的不自在，請勿忽略，並關心你的舞伴",
+        "en": "Do not use excessive force or inappropriate leading techniques that may cause discomfort or injury to your partner."
+      },
+      "city": "all",
+      "order": 5
+    },
+    {
+      "id": "guide-6",
+      "title": {
+        "tw": "💃 維持舒適的跳舞體驗",
+        "en": "💃 Maintain a Comfortable Dancing Experience"
+      },
+      "content": {
+        "tw": "保持適當舞蹈空間，避免推擠、拉扯或碰觸臉、胸、臀等敏感部位。\n若在舞池中遇到讓人不舒服的情況，請立即告知老師或主辦方協助處理。",
+        "en": "Keep an appropriate dancing space, avoid pushing, pulling, or touching sensitive areas such as the face, chest, or hips.\nIf you encounter something uncomfortable in the dance floor, please immediately inform the teacher or organizer for assistance."
+      },
+      "city": "all",
+      "order": 6
+    },
+    {
+      "id": "guide-7",
+      "title": {
+        "tw": "🚷 舞池行走規則",
+        "en": "🚷 Dance Floor Walking Rules"
+      },
+      "content": {
+        "tw": "不要隨意穿越舞池，更不要從舞者中間穿越。請從場邊繞行，以避免影響舞者安全。",
+        "en": "Do not cut across the dance floor. Please walk around the edges to avoid disturbing other dancers."
+      },
+      "city": "all",
+      "order": 7
+    },
+    {
+      "id": "guide-8",
+      "title": {
+        "tw": "📸 錄影與使用影片",
+        "en": "📸 Filming & Video Usage"
+      },
+      "content": {
+        "tw": "錄影時請保持距離，避免干擾舞者。\n若欲使用影片，務必先徵得對方同意。若對方拒絕，也請理解與尊重。",
+        "en": "Keep a safe distance from dancers when recording.\nAlways ask for permission before using or sharing videos of others. If someone refuses, please respect their choice."
+      },
+      "city": "all",
+      "order": 8
+    },
+    {
+      "id": "guide-9",
+      "title": {
+        "tw": "🎧 靠近 DJ 區域",
+        "en": "🎧 DJ Area"
+      },
+      "content": {
+        "tw": "DJ 台周圍有許多設備，請避免靠得太近或碰觸，以免影響音樂播放。\n若想詢問歌曲，也請禮貌的詢問 DJ 。",
+        "en": "Be careful around the DJ booth, as equipment is sensitive. Avoid getting too close or touching anything."
+      },
+      "city": "all",
+      "order": 9
+    },
+    {
+      "id": "guide-10",
+      "title": {
+        "tw": "🥳 專注於享受",
+        "en": "🥳 Focus on Enjoyment"
+      },
+      "content": {
+        "tw": "舞會是舞者放鬆與交流的地方，只要專注於享受舞蹈的樂趣即可。請勿在舞池中進行教學或評論對方舞蹈，保持輕鬆愉快的氛圍。",
+        "en": "Social dancing is a place for dancers to relax and socialize. Please focus on enjoying the dance.\nAvoid teaching or excessively commenting on your partner's dance in the dance floor, keep a light and happy atmosphere."
+      },
+      "city": "all",
+      "order": 10
+    }
+  ],
+  "others": [
+    {
+      "id": "rental-paid-1",
+      "group": "rental-paid",
+      "name": {
+        "tw": "藝能館",
+        "en": ""
+      },
+      "link": "https://pocastar.booknow.com.tw/toolbooking/XE2UNgvC7GtjDnJti_RDGjkhkfz_xBEO6WdyNfON9so",
+      "city": "taipei",
+      "order": 1
+    },
+    {
+      "id": "rental-paid-2",
+      "group": "rental-paid",
+      "name": {
+        "tw": "DFD蜻蜓舞蹈教室",
+        "en": ""
+      },
+      "link": "http://dfddancestudio.com.tw/txt.php?t_id=3",
+      "city": "taipei",
+      "order": 2
+    },
+    {
+      "id": "rental-paid-3",
+      "group": "rental-paid",
+      "name": {
+        "tw": "Practice Everything",
+        "en": ""
+      },
+      "link": "https://www.practice-everything-dm.com/",
+      "city": "taipei",
+      "order": 3
+    },
+    {
+      "id": "rental-paid-4",
+      "group": "rental-paid",
+      "name": {
+        "tw": "Flow Taipei",
+        "en": ""
+      },
+      "link": "https://flowtaipei.com/rental/",
+      "city": "taipei",
+      "order": 4
+    },
+    {
+      "id": "rental-paid-5",
+      "group": "rental-paid",
+      "name": {
+        "tw": "自由室",
+        "en": ""
+      },
+      "link": "https://freestylestudiotw.com/freestyle/freestylestudio.html",
+      "city": "taipei",
+      "order": 5
+    },
+    {
+      "id": "rental-paid-6",
+      "group": "rental-paid",
+      "name": {
+        "tw": "傳承排練場",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/TPDdance",
+      "city": "taipei",
+      "order": 6
+    },
+    {
+      "id": "rental-paid-7",
+      "group": "rental-paid",
+      "name": {
+        "tw": "Latinesa Studio安達亞拉丁",
+        "en": ""
+      },
+      "link": "https://www.fit-book.com.tw/latinesa/",
+      "city": "taipei",
+      "order": 7
+    },
+    {
+      "id": "rental-paid-8",
+      "group": "rental-paid",
+      "name": {
+        "tw": "E1 Studio",
+        "en": ""
+      },
+      "link": "https://e1studio.booknow.com.tw/",
+      "city": "taipei",
+      "order": 8
+    },
+    {
+      "id": "rental-paid-9",
+      "group": "rental-paid",
+      "name": {
+        "tw": "La Salsa",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/LaSalsaTaipei",
+      "city": "taipei",
+      "order": 9
+    },
+    {
+      "id": "rental-paid-10",
+      "group": "rental-paid",
+      "name": {
+        "tw": "Sunny Side",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/profile.php?id=100092845381100#",
+      "city": "taipei",
+      "order": 10
+    },
+    {
+      "id": "rental-paid-11",
+      "group": "rental-paid",
+      "name": {
+        "tw": "Thousand Dance Studio",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/ThousandDanceStudio/",
+      "city": "taipei",
+      "order": 11
+    },
+    {
+      "id": "rental-paid-12",
+      "group": "rental-paid",
+      "name": {
+        "tw": "拼舞室",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/p/%E6%8B%BC%E8%88%9E%E5%AE%A4-PIN-Dance-Studio-100083991949406",
+      "city": "taipei",
+      "order": 12
+    },
+    {
+      "id": "rental-free-1",
+      "group": "rental-free",
+      "name": {
+        "tw": "中山地下街 | 爵士廣場",
+        "en": ""
+      },
+      "link": "https://service.gov.taipei/rental/VenueDetail/6f0602120655",
+      "city": "taipei",
+      "order": 1
+    },
+    {
+      "id": "rental-free-2",
+      "group": "rental-free",
+      "name": {
+        "tw": "西門地下街 | 第3廣場",
+        "en": ""
+      },
+      "link": "https://service.gov.taipei/rental/VenueDetail/619e8c1b0c4f",
+      "city": "taipei",
+      "order": 2
+    },
+    {
+      "id": "rental-free-3",
+      "group": "rental-free",
+      "name": {
+        "tw": "東區地下街 | 10號出口廊道",
+        "en": ""
+      },
+      "link": "https://service.gov.taipei/rental/VenueDetail/65805e424596",
+      "city": "taipei",
+      "order": 3
+    },
+    {
+      "id": "rental-free-4",
+      "group": "rental-free",
+      "name": {
+        "tw": "松山地下街 | 跳舞區",
+        "en": ""
+      },
+      "link": "https://service.gov.taipei/rental/VenueDetail/e0f783c64e35",
+      "city": "taipei",
+      "order": 4
+    },
+    {
+      "id": "rental-free-5",
+      "group": "rental-free",
+      "name": {
+        "tw": "K區地下街 | 東森廣場",
+        "en": ""
+      },
+      "link": "https://service.gov.taipei/rental/VenueDetail/70b6b4819a89",
+      "city": "taipei",
+      "order": 5
+    },
+    {
+      "id": "shoes-1",
+      "group": "shoes",
+      "name": {
+        "tw": "美佳莉舞鞋",
+        "en": ""
+      },
+      "link": "https://www.dpassion.net/",
+      "city": "all",
+      "order": 1
+    },
+    {
+      "id": "shoes-2",
+      "group": "shoes",
+      "name": {
+        "tw": "女王舞鞋",
+        "en": ""
+      },
+      "link": "https://www.facebook.com/queensdancingheels",
+      "city": "all",
+      "order": 2
+    },
+    {
+      "id": "shoes-3",
+      "group": "shoes",
+      "name": {
+        "tw": "安法舞鞋",
+        "en": ""
+      },
+      "link": "https://www.afadanceshoes.com/",
+      "city": "all",
+      "order": 3
+    },
+    {
+      "id": "shoes-4",
+      "group": "shoes",
+      "name": {
+        "tw": "寶琦華舞蹈生活用品館",
+        "en": ""
+      },
+      "link": "https://www.bourdance.com.tw/",
+      "city": "all",
+      "order": 4
+    }
+  ]
+}

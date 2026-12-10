@@ -1,4 +1,4 @@
-import { Workshop } from "@/types/workshop";
+import { WorkshopContent } from "@/types/content";
 import dayjs from "dayjs";
 import { Calendar, Clock, MapPin, Sparkles, X } from "lucide-react";
 import DanceTypeBadge from "./danceTypeBadge";
@@ -8,17 +8,25 @@ import OuterLink from "./outerLink";
 import { getLocate, getLocateLink } from "@/utils/getLocate";
 import { Modal } from "@mantine/core";
 import React from "react";
+import { useTranslation } from "next-i18next";
+import { useLocalized } from "@/use/use-localized";
 
 const WorkshopModal = ({
   data,
   opened,
   onClose,
 }: {
-  data: Workshop | null;
+  data: WorkshopContent | null;
   opened: boolean,
   onClose: () => void,
 }) => {
+  const { t } = useTranslation("common");
+  const { tx } = useLocalized();
+
   if (!data) return null;
+
+  const details = tx(data.details);
+  const price = tx(data.price);
 
   const danceTypeColor = (type: DanceType) => {
     switch (type) {
@@ -67,7 +75,7 @@ const WorkshopModal = ({
             <ClassLevelBadge level={data.level} />
           </div>
           <div className="text-xl font-bold text-balance whitespace-nowrap">
-            {data.name}
+            {tx(data.name)}
           </div>
         </div>
       </div>
@@ -77,6 +85,7 @@ const WorkshopModal = ({
             <Calendar className="h-4 w-4" />
             <span className="text-sm">
               {dayjs(data.date).format("YYYY-MM-DD")}
+              {data.endDate && data.endDate !== data.date && ` ~ ${dayjs(data.endDate).format("YYYY-MM-DD")}`}
             </span>
           </div>
           {data.startAt && <div className="flex items-center gap-3 text-gray-500">
@@ -96,13 +105,13 @@ const WorkshopModal = ({
             </span>
           </div>}
         </div>
-        {data.details && <div className="rounded-lg border border-border-main p-4">
+        {details && <div className="rounded-lg border border-border-main p-4">
           <p className="mb-1 text-xs font-medium text-gray-500">
-            課程說明
+            {t("workshop.details")}
           </p>
           <p className="text-sm leading-relaxed ">
-            {data.details.split("\n").map((x: string) => (
-              <div key={x}>
+            {details.split("\n").map((x: string, i: number) => (
+              <div key={i}>
                 {x}
                 <br />
               </div>
@@ -112,11 +121,11 @@ const WorkshopModal = ({
       </div>
       <div className="flex items-center  justify-between border-t border-border-main py-4 mx-4 ">
         <div>
-          {data.price && (
+          {price && (
             <>
-            <p className="text-xs text-gray-500">費用</p>
+            <p className="text-xs text-gray-500">{t("workshop.price")}</p>
             <p className="text-lg font-bold">
-              {data.price}
+              {price}
             </p>
             </>
           )}
@@ -124,9 +133,9 @@ const WorkshopModal = ({
         {data.url ? (
           <a href={data.url} target="_blank" rel="noopener noreferrer" className={`rounded-lg h-10 px-4 ${danceTypeColorBg(data.type)} flex justify-center items-center`}>
             <Sparkles className="mr-1.5 size-4" />
-            立即報名
+            {t("workshop.register")}
           </a>
-        ): <div className="rounded-lg h-10 px-4 border border-gray-500 text-gray-500 flex justify-center items-center">活動籌備中</div>}
+        ): <div className="rounded-lg h-10 px-4 border border-gray-500 text-gray-500 flex justify-center items-center">{t("workshop.preparing")}</div>}
       </div>
     </Modal >
   );

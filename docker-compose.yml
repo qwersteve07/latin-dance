@@ -1,0 +1,20 @@
+# 本機測試用資料庫：docker compose up -d
+# 用 5433，避免跟 qs_server 的資料庫（5432）互相覆蓋
+name: latin-dance
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: latin_dance
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localdev}
+    # 只綁 127.0.0.1，資料庫不對外開放
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

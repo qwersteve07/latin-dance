@@ -5,6 +5,8 @@ export interface Organizer {
   name: string;
   thumbnail: string;
   content: string;
+  /** 英文描述，沒填時英文版顯示 content */
+  contentEn?: string;
   links: Link[];
   classes: DanceClass[]
   solo: boolean;

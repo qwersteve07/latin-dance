@@ -142,22 +142,24 @@ function EventEditModal({ opened, onClose, id, defaultData }: { opened: boolean,
         }
 
         try {
-            if (!id) {
-                await fetcher(`/social-dance/events/`, {
+            const result = !id
+                ? await fetcher(`/social-dance/events`, {
                     method: 'POST',
                     body: JSON.stringify(confirmedValues)
                 })
-            } else {
-                await fetcher(`/social-dance/events/${id}`, {
+                : await fetcher(`/social-dance/events/${id}`, {
                     method: 'PUT',
                     body: JSON.stringify(confirmedValues)
                 })
-            }
+            if (result?.error) throw new Error(result.error)
+            // 更新日曆畫面（各月份的 SWR key 都重新抓）
+            mutate((key) => typeof key === 'string' && key.startsWith('/social-dance/events'))
             onClose()
-            setLoading(false)
         } catch (e) {
             console.log(e)
+            alert(e instanceof Error ? e.message : '儲存失敗')
         } finally {
+            setLoading(false)
         }
     };
 

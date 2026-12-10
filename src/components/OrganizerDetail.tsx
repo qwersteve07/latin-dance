@@ -8,6 +8,7 @@ import { DanceType } from "@/types/danceTypes"
 import { Button } from "@mantine/core"
 import { useUser } from "@/use/use-user"
 import ThumbNail from "./thumbnail"
+import { useLocalized } from "@/use/use-localized"
 
 const weekdayDays: Weekday[] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
@@ -49,12 +50,16 @@ export function LinkIcon({ type, className }: { type: LinkType, className?: stri
 
 export function OrganizerDetail({ organizer, onEdit }: OrganizerDetailProps) {
     const { isSU, userRole, isLogin } = useUser()
+    const { locale } = useLocalized()
     const isUserEvent = () => {
         if (isSU(userRole)) return true
         return userRole === organizer?.id
     }
 
     if (!organizer || Object.entries(organizer).length === 0) return
+
+    // 英文版優先顯示英文描述，沒填就顯示中文
+    const description = (locale === 'en' && organizer.contentEn?.trim()) || organizer.content
 
     return (
         <div className="space-y-6">
@@ -95,10 +100,10 @@ export function OrganizerDetail({ organizer, onEdit }: OrganizerDetailProps) {
                             編輯
                         </Button>)}
                 </div>
-                {organizer.content && (
+                {description && (
                     <div className="text-text-main leading-relaxed text-sm">
-                        {organizer.content.split("\n").map(x => (
-                            <p key={x} className="mb-2">
+                        {description.split("\n").map((x, i) => (
+                            <p key={i} className="mb-2">
                                 {x}
                                 <br />
                             </p>

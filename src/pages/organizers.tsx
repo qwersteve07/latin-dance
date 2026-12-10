@@ -17,6 +17,8 @@ import EditOrganizerInfoModal from '@/components/EditOrganizerInfoModal'
 import EditOrganizerClassesModal from '@/components/EditOrganizerClassesModal'
 import EditOrganizerRelatedModal from '@/components/EditOrganizerRelatedModal'
 import { fetcher } from "@/utils/fetcher";
+import { useUser } from "@/use/use-user";
+import AdminButton from "@/components/AdminButton";
 
 export default function Organizers() {
   const appStore = useAppStore()
@@ -28,6 +30,8 @@ export default function Organizers() {
   const [selectedOrganizer, setSelectedOrganizer] = useState<Organizer | null>(null);
   const [editingOrganizer, setEditingOrganizer] = useState<Organizer>({} as any);
   const [editingRelatedId, setEditingRelatedId] = useState<string>()
+  const [isCreating, setIsCreating] = useState(false)
+  const { isLogin, isSU, userRole } = useUser()
   const { t } = useTranslation('common')
   const appState = useAppState()
 
@@ -72,6 +76,7 @@ export default function Organizers() {
     }
     switch (editType) {
       case 'info':
+        setIsCreating(false)
         return openEditInfoModal()
       case 'classes':
         return openEditClassesModal()
@@ -81,12 +86,27 @@ export default function Organizers() {
     }
   }
 
-  const handleEditModalSave = async (formData: Organizer) => {
-    const result = await fetcher(`/social-dance/organizers/${formData.id}`, {
-      method: 'PUT',
-      body: JSON.stringify(formData)
+  const handleCreate = () => {
+    setIsCreating(true)
+    setEditingOrganizer({
+      id: '', name: '', thumbnail: '', content: '', links: [], classes: [], related: [],
+      solo: false, hide: false,
+      city: appStore.currentCity === 'south-taiwan' ? 'kaohsiung' : appStore.currentCity,
     })
+    openEditInfoModal()
+  }
+
+  const handleEditModalSave = async (formData: Organizer) => {
+    const result = isCreating
+      ? await fetcher(`/social-dance/organizers`, { method: 'POST', body: JSON.stringify(formData) })
+      : await fetcher(`/social-dance/organizers/${formData.id}`, { method: 'PUT', body: JSON.stringify(formData) })
+    if (!result || result.error) throw new Error(result?.error || '儲存失敗')
     appState.setOrganizers(result.result)
+    if (isCreating) {
+      setIsCreating(false)
+      const created = result.result.find((o: Organizer) => o.id === formData.id)
+      if (created) setSelectedOrganizer(created)
+    }
   }
 
   if (!appState.domLoaded) {
@@ -105,7 +125,10 @@ export default function Organizers() {
           description: t("organizers.description"),
         }}
       />
-      <Title>{t('organizers.page_title')}</Title>
+      <div className="flex justify-between items-center gap-4">
+        <Title>{t('organizers.page_title')}</Title>
+        {isLogin && isSU(userRole) && <AdminButton kind="add" onClick={handleCreate}>新增主辦單位</AdminButton>}
+      </div>
       <Modal
         opened={organizerModalOpened}
         onClose={closeOrganizerModal}
@@ -118,6 +141,7 @@ export default function Organizers() {
       </Modal>
       <EditOrganizerInfoModal
         organizer={editingOrganizer}
+        isNew={isCreating}
         opened={editInfoModalOpened}
         onClose={closeEditInfoModal}
         onSave={handleEditModalSave}

@@ -31,26 +31,6 @@
     "title": "Guides",
     "page_title": "Social Guides for Dancers",
     "description": "The culture your need to know before attend socials",
-    "item1_title": "🎟️ Entry Rules",
-    "item1_content": "Please make sure to check in and complete payment at the front desk before entering the party.",
-    "item2_title": "✨ Personal Hygiene & Freshness",
-    "item2_content": "Keep your body clean and your breath fresh to ensure a pleasant experience for your partner. You may use perfume, deodorant, a towel, and change clothes regularly.",
-    "item3_title": "👞 Wear Appropriate Dance Shoes",
-    "item3_content": "Dance shoes can protect your feet and the dance floor, avoid injury or slipping. ",
-    "item4_title": "🙏 Polite Invitation",
-    "item4_content": "Before inviting your partner to dance, please ask them if they would like to dance together. Do not pull your partner into the dance floor by hand.",
-    "item5_title": "🚫 Avoid Improper Leading",
-    "item5_content": "Do not use excessive force or inappropriate leading techniques that may cause discomfort or injury to your partner.",
-    "item6_title": "💃 Maintain a Comfortable Dancing Experience",
-    "item6_content": "Keep an appropriate dancing space, avoid pushing, pulling, or touching sensitive areas such as the face, chest, or hips.\nIf you encounter something uncomfortable in the dance floor, please immediately inform the teacher or organizer for assistance.",
-    "item7_title": "🚷 Dance Floor Walking Rules",
-    "item7_content": "Do not cut across the dance floor. Please walk around the edges to avoid disturbing other dancers.",
-    "item8_title": "📸 Filming & Video Usage",
-    "item8_content": "Keep a safe distance from dancers when recording.\nAlways ask for permission before using or sharing videos of others. If someone refuses, please respect their choice.",
-    "item9_title": "🎧 DJ Area",
-    "item9_content": "Be careful around the DJ booth, as equipment is sensitive. Avoid getting too close or touching anything.",
-    "item10_title": "🥳 Focus on Enjoyment",
-    "item10_content": "Social dancing is a place for dancers to relax and socialize. Please focus on enjoying the dance.\nAvoid teaching or excessively commenting on your partner's dance in the dance floor, keep a light and happy atmosphere.",
     "read": "Recommend List"
   },
   "beginner": {
@@ -87,7 +67,8 @@
     },
     "shoes": {
       "title": "Shoes"
-    }
+    },
+    "empty": "Nothing listed for this area yet"
   },
   "about": {
     "title": "About",
@@ -113,5 +94,13 @@
     "title": "Shop",
     "page_title": "Shop",
     "description": "Design by ordinary person"
+  },
+  "workshop": {
+    "banner": "Upcoming Workshop",
+    "details": "Details",
+    "price": "Price",
+    "register": "Register",
+    "preparing": "Coming soon",
+    "empty": "No workshops in this area yet"
   }
 }

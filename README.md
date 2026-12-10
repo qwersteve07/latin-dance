@@ -1,5 +1,23 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
 
+## 本機資料庫（Next.js API route + Postgres）
+
+網站內容（活動、主辦方、workshop、新手導讀文章、舞會指引、其他資訊）都存在資料庫，
+由 `src/pages/api/social-dance/*` 直接存取；登入後（superUser / user）可以直接在網站上新增、編輯、刪除。
+
+```bash
+cp .env.example .env.local   # 填入 ACCESS_TOKEN_SECRET / REFRESH_TOKEN_SECRET
+pnpm db:up                   # 啟動 docker 裡的 Postgres（127.0.0.1:5433）
+pnpm db:migrate              # 建立資料表
+pnpm db:seed                 # 匯入資料：活動 / 主辦方從線上 API，其餘從 db/seed/contents.json，帳號從 ../qs_server/social-dance-user.js
+pnpm db:user <帳號> <密碼> <role>   # 另外建立帳號（role：superUser / user / 主辦方 id）
+pnpm dev
+```
+
+- `db:seed` 只新增資料庫沒有的 id，不會覆蓋網頁上的修改；要整個覆蓋用 `pnpm db:seed --force`
+- 內容的文字欄位存成 `{ tw, en }`（英文沒填時顯示中文），地區欄位 `city` 為 `all` 或城市 id
+- 想暫時改回舊的 qs_server API：在 `.env.local` 設 `NEXT_PUBLIC_API_BASE_URL=https://api.qs07-lee.com`
+
 ## Getting Started
 
 First, run the development server:

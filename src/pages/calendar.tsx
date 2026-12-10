@@ -34,7 +34,7 @@ export default function Calendar() {
   const [eventEditModalOpened, { open: openEventEditModal, close: closeEventEditModal }] = useDisclosure(false);
   const [deleteEventModalOpened, { open: openDeleteEventModal, close: closeDeleteEventModal }] = useDisclosure(false);
   const [selectEvent, setSelectEvent] = useState<Partial<EventWithEventDate>>({});
-  const { data, error, isLoading } = useSWR(`/social-dance/events?year=${currentYear}&month=${currentMonth}`, fetcher);
+  const { data, error, isLoading, mutate } = useSWR(`/social-dance/events?year=${currentYear}&month=${currentMonth}`, fetcher);
   const [currentData, setCurrentData] = useState<Array<Event>>([])
   const [selectTypes, setSelectTypes] = useState<string[]>([]);
   const appStore = useAppStore()
@@ -128,9 +128,11 @@ export default function Calendar() {
 
   async function onDeleteEvent() {
     try {
-      await fetcher(`/social-dance/events/${selectEvent.id}`, {
+      const result = await fetcher(`/social-dance/events/${selectEvent.id}`, {
         method: 'delete',
       })
+      if (result?.error) throw new Error(result.error)
+      mutate()
       closeDeleteEventModal()
       closeEventModal()
     } catch (e) {
