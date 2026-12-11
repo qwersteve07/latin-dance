@@ -22,7 +22,7 @@ import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
 import { chipClass, segClass } from "./styles";
 
-const DANCE_ORDER = ["bachata", "salsa on 2", "zouk", "salsa on 1", "hustle", "lambada", "kizomba", "cuban salsa"];
+const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
 
 type Step = "choose" | "template" | "form";
