@@ -8,9 +8,10 @@ import { refreshEventLists } from "@/utils/refreshEvents";
 import { fetcher } from "@/utils/fetcher";
 import { danceTypes } from "@/const/dance";
 import { eventsTemplate } from "@/const/events-template";
-import { areaList, southTaiwanCities } from "@/const/cities";
+import { areaList, citiesList, southTaiwanCities } from "@/const/cities";
 import { commonOrganizers } from "@/const/common-organizers";
 import { locateList, useAppState } from "@/store/appState";
+import { useAppStore } from "@/store/appStore";
 import { findLocateByName, getLocate, getLocateCity } from "@/utils/getLocate";
 import { getHost } from "@/utils/getHost";
 import { useDay } from "@/use/use-day";
@@ -61,10 +62,18 @@ function Label({ children, required }: { children: React.ReactNode; required?: b
   );
 }
 
-export default function SouthEventDialog({ opened, onClose, id, defaultData }: { opened: boolean; onClose: () => void; id: string; defaultData: any }) {
+// 頁面上的地區 → 場地實際所在的城市（南台灣包含三個）
+const areasOf = (city: string) => (city === "south-taiwan" ? southTaiwanCities : [city]);
+const areaName = (id: string) => areaList.find((a) => a.id === id)?.name || id;
+
+export default function EventDialog({ opened, onClose, id, defaultData }: { opened: boolean; onClose: () => void; id: string; defaultData: any }) {
   const isMobile = useMediaQuery("(max-width: 640px)");
   const dayjs = useDay();
   const appState = useAppState();
+  const currentCity = useAppStore((s) => s.currentCity) || "taipei";
+  const areas = useMemo(() => areasOf(currentCity), [currentCity]);
+  const cityName = citiesList.find((c) => c.id === currentCity)?.name || areaName(currentCity);
+  const cityEyebrow = areas.length > 1 ? `${cityName} · ${areas.map(areaName).join(" ")}` : cityName;
   const { userRole, isSU } = useUser();
   const { mutate } = useSWRConfig();
   const { data } = useSWR(opened && id ? `/social-dance/events/${id}` : null, fetcher);
@@ -105,9 +114,9 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
   const templates = useMemo(
     () =>
       (Object.entries(eventsTemplate) as [string, Template][]).filter(
-        ([, t]) => southTaiwanCities.includes(getLocateCity(t.locate)) && (su || t.host === userRole),
+        ([, t]) => areas.includes(getLocateCity(t.locate)) && (su || t.host === userRole),
       ),
-    [su, userRole],
+    [areas, su, userRole],
   );
 
   const resetToBlank = (keepDate: boolean) => {
@@ -199,9 +208,9 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
 
   const hostOptions: PickerOption[] = organizers.map((o) => ({ value: o.id, label: o.name, region: o.city }));
   const venueOptions: PickerOption[] = locateList.map((l) => ({ value: l.name, label: l.name, region: l.city }));
-  const venueCommon = southTaiwanCities.map((c) => ({ region: c, values: locateList.filter((l) => l.city === c && l.common).map((l) => l.name) }));
+  const venueCommon = areas.map((c) => ({ region: c, values: locateList.filter((l) => l.city === c && l.common).map((l) => l.name) }));
   const hostCommon = su
-    ? Object.entries(commonOrganizers).map(([region, ids]) => ({ region, values: ids }))
+    ? areas.map((c) => ({ region: c, values: commonOrganizers[c] || [] }))
     : organizers.map((o) => ({ region: o.city, values: [o.id] }));
 
   const isCustomLocate = Boolean(values.locate.trim()) && !findLocateByName(values.locate);
@@ -252,7 +261,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
   const hostSummary = values.host ? getHost(values.host) || values.host : "";
   const venueSummary = values.locate.trim()
     ? isCustomLocate
-      ? `${values.locate.trim()}${values.area ? `（${areaList.find((a) => a.id === values.area)?.name}）` : "（還沒選城市）"}`
+      ? `${values.locate.trim()}${values.area ? `（${areaName(values.area)}）` : "（還沒選城市）"}`
       : values.locate
     : "";
   const timeSummary = values.startAt && values.endAt && duration !== null
@@ -287,7 +296,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
       radius={20}
       padding={0}
       withCloseButton={false}
-      classNames={{ content: "south-event" }}
+      classNames={{ content: "event-dialog" }}
       overlayProps={{ backgroundOpacity: 0.55 }}
     >
       <div className="relative text-[var(--se-text)]">
@@ -300,7 +309,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
         {step === "choose" && (
           <div className="flex flex-col gap-6 p-8 max-sm:p-5">
             <div className="flex flex-col gap-1.5 pr-14">
-              <div className="text-[13px] font-medium tracking-wide text-[var(--se-accent)]">南台灣 · 高雄 台南 屏東</div>
+              <div className="text-[13px] font-medium tracking-wide text-[var(--se-accent)]">{cityEyebrow}</div>
               {header("新增舞會", "要從既有的範本開始，還是填一個全新的？")}
             </div>
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
@@ -345,9 +354,9 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                 radius={10}
                 leftSection={<svg className="text-[var(--se-text-3)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>}
               />
-              <div className="text-[13px] text-[var(--se-text-3)]">{q ? `找到 ${shownTemplates.length} 個範本` : `南台灣 · ${templates.length} 個範本`}</div>
+              <div className="text-[13px] text-[var(--se-text-3)]">{q ? `找到 ${shownTemplates.length} 個範本` : `${cityName} · ${templates.length} 個範本`}</div>
             </div>
-            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-8 max-sm:px-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-t border-[var(--se-muted-2)] bg-[var(--se-subtle)] px-8 py-4 max-sm:px-5">
               {shownTemplates.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-[var(--se-line-strong)] p-8 text-center text-[15px] text-[var(--se-text-3)]">
                   找不到符合的範本，<button type="button" className="text-[var(--se-accent)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</button>
@@ -370,7 +379,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                 );
               })}
             </div>
-            <div className="mt-6 flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted)] px-8 py-4 max-sm:px-5">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
               <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
               <button type="button" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)} className="h-12 rounded-xl bg-[var(--se-accent)] px-6 text-base font-medium text-white disabled:opacity-50">
                 套用範本
@@ -400,12 +409,13 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
             )}
 
             <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">
-              <div className="flex min-h-12 items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
-                <Checkbox color="red" label={<span className="font-medium">本次取消</span>} {...form.getInputProps("canceled", { type: "checkbox" })} />
+              <label className="flex min-h-12 cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
+                <Checkbox color="red" {...form.getInputProps("canceled", { type: "checkbox" })} />
+                <span className="font-medium">本次取消</span>
                 <span className="text-[13px] text-[var(--se-text-3)]">勾選後日曆上會標示這場取消</span>
-              </div>
+              </label>
               <div className="grid grid-cols-[260px_minmax(0,1fr)] gap-4 max-sm:grid-cols-1">
-                <DatePickerInput popoverProps={{ classNames: { dropdown: "south-event-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
+                <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
                 <TextInput label={<Label required>活動名稱</Label>} placeholder="例如 Social Night Fever" size="lg" radius={10} {...form.getInputProps("title")} error={err("title")} />
               </div>
 
@@ -418,7 +428,7 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                     onChange={(v) => { form.setFieldValue("host", v); setOpenField(null); }}
                     placeholder="搜尋或選擇其他主辦單位"
                     noun="主辦單位"
-                    defaultRegion="kaohsiung"
+                    defaultRegion={areas[0]}
                   />
                 </EditableField>
 
@@ -430,11 +440,11 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                     onChange={(v) => { form.setFieldValue("locate", v); form.setFieldValue("area", ""); setOpenField(null); }}
                     placeholder="搜尋其他場地，或直接輸入地址"
                     noun="場地"
-                    defaultRegion="kaohsiung"
+                    defaultRegion={areas[0]}
                     customHint="只用在這場活動，不會加進場地清單，也沒有地圖連結"
                     onCustom={(text) => {
                       form.setFieldValue("locate", text);
-                      if (!values.area || !isCustomLocate) form.setFieldValue("area", "kaohsiung");
+                      if (!values.area || !isCustomLocate) form.setFieldValue("area", areas[0]);
                       setShowOtherCities(false);
                     }}
                   />
@@ -452,15 +462,15 @@ export default function SouthEventDialog({ opened, onClose, id, defaultData }: {
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="text-sm font-medium">出現在哪個地區的日曆？</span>
                         <div className="flex flex-wrap gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                          {(showOtherCities || !southTaiwanCities.includes(values.area)
-                            ? [...southTaiwanCities, "taichung", "taipei"]
-                            : southTaiwanCities
+                          {(showOtherCities || !areas.includes(values.area)
+                            ? [...areas, ...areaList.map((a) => a.id).filter((a) => !areas.includes(a))]
+                            : areas
                           ).map((c) => (
                             <button type="button" key={c} className={segClass(values.area === c)} onClick={() => form.setFieldValue("area", c)}>
-                              {areaList.find((a) => a.id === c)?.name}
+                              {areaName(c)}
                             </button>
                           ))}
-                          {!showOtherCities && southTaiwanCities.includes(values.area) && (
+                          {!showOtherCities && areas.includes(values.area) && (
                             <button type="button" className={segClass(false)} onClick={() => setShowOtherCities(true)}>其他</button>
                           )}
                         </div>

@@ -341,8 +341,8 @@ body {
     --se-ring: rgba(248, 113, 113, 0.5);
   }
 
-  .south-event,
-  .south-event-pop {
+  .event-dialog,
+  .event-dialog-pop {
     --mantine-color-body: var(--se-surface);
     --mantine-color-text: var(--se-text);
     --mantine-color-dimmed: var(--se-text-3);
@@ -352,17 +352,17 @@ body {
     --input-bd: var(--se-line-strong);
   }
 
-  .south-event .mantine-Input-input,
-  .south-event-pop {
+  .event-dialog .mantine-Input-input,
+  .event-dialog-pop {
     background: var(--se-surface);
     color: var(--se-text);
   }
 
-  .south-event-pop {
+  .event-dialog-pop {
     border-color: var(--se-line-strong) !important;
   }
 
-  .south-event .mantine-Checkbox-input:not(:checked) {
+  .event-dialog .mantine-Checkbox-input:not(:checked) {
     background: var(--se-surface);
     border-color: var(--se-line-strong);
   }

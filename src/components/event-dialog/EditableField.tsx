@@ -42,7 +42,8 @@ export default function EditableField({
 
   return (
     <section ref={ref} className={`scroll-mt-28 rounded-xl transition-colors ${frame}`}>
-      <div className="flex min-h-14 items-center gap-3 px-4 py-2">
+      {/* 整列都能點開；鍵盤操作走右邊的按鈕 */}
+      <div onClick={onToggle} className="flex min-h-14 cursor-pointer select-none items-center gap-3 px-4 py-2">
         <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center">
           {complete ? (
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--se-success)]">
@@ -61,7 +62,7 @@ export default function EditableField({
         </div>
         <button
           type="button"
-          onClick={onToggle}
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}
           aria-expanded={open}
           className={`h-10 shrink-0 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] focus-visible:ring-offset-1 ${open
             ? "bg-[var(--se-muted)] text-[var(--se-text-2)] hover:bg-[var(--se-muted-2)]"

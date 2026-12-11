@@ -33,6 +33,7 @@ export default function OptionPicker({
   onCustom?: (text: string) => void;
   customHint?: string;
 }) {
+  const regions = [defaultRegion, ...REGIONS.filter((r) => r !== defaultRegion)];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState(defaultRegion);
@@ -140,7 +141,7 @@ export default function OptionPicker({
           </div>
         </Popover.Target>
 
-        <Popover.Dropdown p={0} className="south-event-pop overflow-hidden bg-[var(--se-surface)] rounded-xl !border !border-[var(--se-line-dashed)] shadow-[0_20px_48px_rgba(0,0,0,0.28),0_4px_12px_rgba(0,0,0,0.12)]">
+        <Popover.Dropdown p={0} className="event-dialog-pop overflow-hidden bg-[var(--se-surface)] rounded-xl !border !border-[var(--se-line-dashed)] shadow-[0_20px_48px_rgba(0,0,0,0.28),0_4px_12px_rgba(0,0,0,0.12)]">
           <div className="flex max-h-[var(--picker-available)] flex-col">
             {q ? (
               <div className="shrink-0 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] px-4 py-2.5 text-[13px] text-[var(--se-text-3)]">
@@ -148,7 +149,7 @@ export default function OptionPicker({
               </div>
             ) : (
               <div className="flex shrink-0 flex-wrap gap-2 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] p-3">
-                {REGIONS.map((r) => (
+                {regions.map((r) => (
                   <button
                     type="button"
                     key={r}
