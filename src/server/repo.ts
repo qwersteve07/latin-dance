@@ -146,6 +146,45 @@ export async function findUserByUsername(username: string) {
     return rows[0] as { id: number; username: string; password_hash: string; role: string } | undefined;
 }
 
+export type UserRow = { id: number; username: string; role: string };
+
+/** 帳號列表（不含密碼） */
+export async function findUsers() {
+    const { rows } = await query("SELECT id, username, role FROM users ORDER BY id");
+    return rows as UserRow[];
+}
+
+export async function findUserById(id: number) {
+    const { rows } = await query("SELECT id, username, role FROM users WHERE id = $1", [id]);
+    return rows[0] as UserRow | undefined;
+}
+
+/** 帳號已存在時回傳 undefined */
+export async function insertUser(username: string, passwordHash: string, role: string) {
+    const { rows } = await query(
+        `INSERT INTO users (id, username, password_hash, role)
+         VALUES ((SELECT COALESCE(MAX(id), 0) + 1 FROM users), $1, $2, $3)
+         ON CONFLICT (username) DO NOTHING
+         RETURNING id, username, role`,
+        [username, passwordHash, role],
+    );
+    return rows[0] as UserRow | undefined;
+}
+
+export async function updateUser(id: number, changes: { role?: string; passwordHash?: string }) {
+    const { rows } = await query(
+        `UPDATE users SET role = COALESCE($2, role), password_hash = COALESCE($3, password_hash)
+         WHERE id = $1 RETURNING id, username, role`,
+        [id, changes.role ?? null, changes.passwordHash ?? null],
+    );
+    return rows[0] as UserRow | undefined;
+}
+
+export async function deleteUser(id: number) {
+    const { rowCount } = await query("DELETE FROM users WHERE id = $1", [id]);
+    return (rowCount ?? 0) > 0;
+}
+
 export async function saveRefreshToken(token: string, expiresAt: Date) {
     await query(
         "INSERT INTO refresh_tokens (token, expires_at) VALUES ($1, $2) ON CONFLICT DO NOTHING",

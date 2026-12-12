@@ -14,7 +14,7 @@ pnpm db:user <帳號> <密碼> <role>   # 另外建立帳號（role：superUser 
 pnpm dev
 ```
 
-- 場地清單也在資料庫，管理者登入後到 `/locations`（選單「場地管理」）新增 / 編輯 / 刪除
+- 管理者登入後到 `/admin`（選單「權限管理」）：「用戶」分頁管理登入帳號（新增、改角色、重設密碼、刪除），「場地管理」分頁新增 / 編輯 / 刪除場地
 - `db:seed` 只新增資料庫沒有的 id，不會覆蓋網頁上的修改；要整個覆蓋用 `pnpm db:seed --force`
 - 內容的文字欄位存成 `{ tw, en }`（英文沒填時顯示中文），地區欄位 `city` 為 `all` 或城市 id
 - 想暫時改回舊的 qs_server API：在 `.env.local` 設 `NEXT_PUBLIC_API_BASE_URL=https://api.qs07-lee.com`

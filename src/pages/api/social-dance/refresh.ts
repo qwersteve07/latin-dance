@@ -11,11 +11,19 @@ export default route({
             return;
         }
 
-        let user;
+        let payload;
         try {
-            user = verifyRefreshToken(refreshToken);
+            payload = verifyRefreshToken(refreshToken);
         } catch {
             res.status(403).json({ error: "Invalid refresh token" });
+            return;
+        }
+
+        // 以資料庫目前的帳號為準：權限管理頁改過角色會在這裡生效，被刪除的帳號不能再換發
+        const user = await repo.findUserById(payload.id);
+        if (!user) {
+            await repo.deleteRefreshToken(refreshToken);
+            res.status(403).json({ error: "User no longer exists" });
             return;
         }
 

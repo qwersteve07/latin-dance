@@ -38,7 +38,7 @@ export default function Navigator() {
       // { id: "/food-map", name: t("food_map.title") },
       { id: "/others", name: t("others.title") },
       // 只有管理者看得到
-      ...(isLogin && isSU(userRole) ? [{ id: "/locations", name: "場地管理" }] : []),
+      ...(isLogin && isSU(userRole) ? [{ id: "/admin", name: "權限管理" }] : []),
     ],
   ];
 
