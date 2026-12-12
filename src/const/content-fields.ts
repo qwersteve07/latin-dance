@@ -89,6 +89,7 @@ export const locationFields: ContentField[] = [
     { key: "name", label: "場地名稱", type: "text", required: true },
     { key: "city", label: "城市", type: "select", required: true, options: areaList.map(a => ({ value: a.id, label: a.name })) },
     { key: "url", label: "Google Maps 連結", type: "url", required: true },
+    { key: "common", label: "常用場地", type: "checkbox", description: "新增活動選場地時，會列在最上面的「常用」捷徑" },
 ];
 
 /** 新增時的預設值 */

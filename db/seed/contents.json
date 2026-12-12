@@ -950,6 +950,13 @@
       "order": null
     },
     {
+      "id": "social-dance-community-dance-hall-taipei",
+      "url": "https://maps.app.goo.gl/Ue9zDRQzLDRYMgEG7",
+      "city": "taipei",
+      "name": "Social Dance Community Dance Hall Taipei",
+      "order": null
+    },
+    {
       "id": "w-social",
       "name": "利百代辦公大樓 8F",
       "city": "taichung",
@@ -1118,11 +1125,19 @@
       "order": null
     },
     {
+      "id": "taichung-zhonghua-night-market-b1",
+      "url": "https://maps.app.goo.gl/U4fNobmGjxiM4bmc9",
+      "city": "taichung",
+      "name": "台中市中區中華路一段 99 號 B1（中華路夜市）",
+      "order": null
+    },
+    {
       "id": "b16-tainan",
       "name": "臺南文化創意產業園區",
       "city": "tainan",
       "url": "https://maps.app.goo.gl/yZCr4wAYrxdm3Pjb8",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "mex-cafe",
@@ -1171,7 +1186,8 @@
       "name": "MLD 台鋁小劇場",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/oitnDoTHdvN1hNaB6",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "jayHsuAlinaTsai-latin-standard-dance-studio",
@@ -1185,14 +1201,16 @@
       "name": "凱撒藝術廣場 6 F",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/AD2mKpkpUnzDNCa76",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "social-hub",
       "name": "Social Hub",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/Yut7ULQfNVWgEwdU7",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "banana-music",
@@ -1241,14 +1259,16 @@
       "name": "Dance Passion L. Studio ",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/Ct6SRABmmz43nuSf6",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "leaploom",
       "name": "艾萊家",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/eULb39mKCSAyEJ787",
-      "order": null
+      "order": null,
+      "common": true
     },
     {
       "id": "moon-cafe",
@@ -1283,7 +1303,14 @@
       "name": "BLACK HOWL",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/rkAjBc5c44HFGPND6",
-      "order": null
+      "order": null,
+      "common": true
+    },
+    {
+      "id": "former-patriotic-women-association",
+      "name": "原愛國婦人會館 2F",
+      "city": "kaohsiung",
+      "url": "https://maps.app.goo.gl/92uo698Ls1f4xhVy6"
     },
     {
       "id": "chito",
@@ -1899,44 +1926,6 @@
         "bachata"
       ],
       "fee": "400 TWD",
-      "content": "",
-      "note": "",
-      "eventUrl": "",
-      "city": "kaohsiung",
-      "order": null
-    },
-    {
-      "id": "banana-salsa",
-      "title": "駁二 Banana 騷莎舞會",
-      "host": "salsaton",
-      "locate": "banana-music",
-      "startAt": "20:00",
-      "endAt": "01:00",
-      "rate": "Salsa / Bachata",
-      "types": [
-        "salsa on 2",
-        "bachata"
-      ],
-      "fee": "400 TWD",
-      "content": "",
-      "note": "20:00 - 21:00 Free Lesson",
-      "eventUrl": "",
-      "city": "kaohsiung",
-      "order": null
-    },
-    {
-      "id": "cafe-party",
-      "title": "咖啡館 party",
-      "host": "salsa_pier",
-      "locate": "moon-cafe",
-      "startAt": "18:00",
-      "endAt": "22:00",
-      "rate": "Salsa 2 : Bachata 4",
-      "types": [
-        "salsa on 2",
-        "bachata"
-      ],
-      "fee": "任一飲料即可",
       "content": "",
       "note": "",
       "eventUrl": "",

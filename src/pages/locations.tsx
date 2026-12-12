@@ -53,6 +53,7 @@ export default function Locations() {
                                 <li key={location.id} className="flex items-center justify-between gap-2">
                                     <div className="min-w-0">
                                         <OuterLink href={location.url}>{location.name}</OuterLink>
+                                        {location.common && <span className="ml-2 rounded-full border border-red-400 px-2 text-xs text-red-500">常用</span>}
                                         <div className="text-xs text-gray-500 truncate">{location.id}</div>
                                     </div>
                                     {editor.canEdit && <AdminButton onClick={() => editor.openEdit(location)} />}
