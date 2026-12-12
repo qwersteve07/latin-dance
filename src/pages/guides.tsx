@@ -9,7 +9,7 @@ import { useLocalized } from "@/use/use-localized";
 import { useContentEditor } from "@/use/use-content-editor";
 import { GuideContent } from "@/types/content";
 import { guideFields } from "@/const/content-fields";
-import ContentEditDrawer from "@/components/ContentEditDrawer";
+import ContentEditDialog from "@/components/ContentEditDialog";
 import AdminButton from "@/components/AdminButton";
 import Loading from "@/components/loading";
 
@@ -32,7 +32,7 @@ export default function Guides() {
           description: t('guides.description'),
         }}
       />
-      <ContentEditDrawer collection="guides" fields={guideFields} title="舞會指引" {...editor.drawerProps} />
+      <ContentEditDialog collection="guides" fields={guideFields} title="舞會指引" {...editor.drawerProps} />
       <div className="flex justify-between items-center flex-col justify-items-center min-h-screen container mx-auto">
         <div className="w-full">
           <Title>{t('guides.page_title')}</Title>

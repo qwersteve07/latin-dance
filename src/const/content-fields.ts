@@ -3,7 +3,7 @@ import { ArticleCategoryContent, ContentCollection, ContentMap } from "@/types/c
 export type FieldOption = { value: string; label: string };
 
 /**
- * 後台編輯表單的欄位設定，ContentEditDrawer 依這份設定產生表單。
+ * 後台編輯表單的欄位設定，ContentEditDialog 依這份設定產生表單。
  * - i18n：同時顯示中文 / English 兩個輸入框，存成 { tw, en }；中文必填，英文沒填前台會顯示中文
  * - id：只有新增時可以填（留空自動產生），之後不能改
  * 每個表單最後都會自動加上「地區」與「排序」兩個欄位（欄位設定裡已經有 city 的話就不再自動加地區）

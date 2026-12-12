@@ -1,7 +1,7 @@
 import OuterLink from "@/components/outerLink";
 import Title from "@/components/title";
 import Loading from "@/components/loading";
-import ContentEditDrawer from "@/components/ContentEditDrawer";
+import ContentEditDialog from "@/components/ContentEditDialog";
 import AdminButton from "@/components/AdminButton";
 import { otherFields } from "@/const/content-fields";
 import { OtherContent, OtherGroup } from "@/types/content";
@@ -56,7 +56,7 @@ export default function Others() {
                     description: t('others.description'),
                 }}
             />
-            <ContentEditDrawer collection="others" fields={otherFields} title="其他資訊" {...editor.drawerProps} />
+            <ContentEditDialog collection="others" fields={otherFields} title="其他資訊" {...editor.drawerProps} />
             <Title>{t('others.page_title')}</Title>
             {error && <p className="mb-8">{t('load_data_failed')}</p>}
             {isLoading && <div className="flex justify-center my-12"><Loading /></div>}

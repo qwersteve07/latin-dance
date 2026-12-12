@@ -2,7 +2,7 @@ import OuterLink from "@/components/outerLink";
 import PlatformIcon from "@/components/platformIcon";
 import Title from "@/components/title";
 import Loading from "@/components/loading";
-import ContentEditDrawer from "@/components/ContentEditDrawer";
+import ContentEditDialog from "@/components/ContentEditDialog";
 import AdminButton from "@/components/AdminButton";
 import { articleCategoryFields, articleFields } from "@/const/content-fields";
 import { ArticleCategoryContent, ArticleContent } from "@/types/content";
@@ -36,9 +36,9 @@ export default function Beginner() {
                     description: t('beginner.description'),
                 }}
             />
-            <ContentEditDrawer collection="article-categories" fields={articleCategoryFields} title="文章分類" {...categoryEditor.drawerProps} />
+            <ContentEditDialog collection="article-categories" fields={articleCategoryFields} title="文章分類" {...categoryEditor.drawerProps} />
             {/* 分類選單要列出全部分類（不分地區），才能把文章放進其他地區的分類 */}
-            <ContentEditDrawer collection="articles" fields={articleFields(categories.items)} title="文章" {...articleEditor.drawerProps} />
+            <ContentEditDialog collection="articles" fields={articleFields(categories.items)} title="文章" {...articleEditor.drawerProps} />
             <Title>{t('beginner.page_title')}</Title>
             <p className="-mt-4 mb-12">{t('beginner.description')}</p>
             {(categories.error || articles.error) && <p>{t('load_data_failed')}</p>}
