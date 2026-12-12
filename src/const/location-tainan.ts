@@ -4,6 +4,7 @@ export const locationTainan = [
     name: "臺南文化創意產業園區",
     city: "tainan",
     url: "https://maps.app.goo.gl/yZCr4wAYrxdm3Pjb8",
+    common: true,
   },
   {
     id: "mex-cafe",

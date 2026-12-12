@@ -8,6 +8,7 @@ import { Button } from "@mantine/core"
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
+import { refreshEventLists } from "@/utils/refreshEvents";
 import { Event, EventWithEventDate } from "@/types/event";
 import EventModal from "@/components/eventModal";
 import Title from "@/components/title";
@@ -20,7 +21,7 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
 import Announcement from "@/components/announce";
 import DeleteEventModal from "@/components/deleteModal";
-import EventEditModal from "@/components/EventEditModal";
+import EventDialog from "@/components/event-dialog/EventDialog";
 import { useUser } from "@/use/use-user";
 import DanceTypeCube from "@/components/danceTypeCube";
 import DanceTypeBadge from "@/components/danceTypeBadge";
@@ -34,7 +35,7 @@ export default function Calendar() {
   const [eventEditModalOpened, { open: openEventEditModal, close: closeEventEditModal }] = useDisclosure(false);
   const [deleteEventModalOpened, { open: openDeleteEventModal, close: closeDeleteEventModal }] = useDisclosure(false);
   const [selectEvent, setSelectEvent] = useState<Partial<EventWithEventDate>>({});
-  const { data, error, isLoading } = useSWR(`/social-dance/events?year=${currentYear}&month=${currentMonth}`, fetcher);
+  const { data, error, isLoading, mutate: mutateMonth } = useSWR(`/social-dance/events?year=${currentYear}&month=${currentMonth}`, fetcher);
   const [currentData, setCurrentData] = useState<Array<Event>>([])
   const [selectTypes, setSelectTypes] = useState<string[]>([]);
   const appStore = useAppStore()
@@ -131,6 +132,9 @@ export default function Calendar() {
       await fetcher(`/social-dance/events/${selectEvent.id}`, {
         method: 'delete',
       })
+      const deletedId = selectEvent.id
+      mutateMonth((cur: any) => cur?.result ? { ...cur, result: cur.result.filter((e: Event) => e.id !== deletedId) } : cur, { revalidate: false })
+      refreshEventLists()
       closeDeleteEventModal()
       closeEventModal()
     } catch (e) {
@@ -146,7 +150,7 @@ export default function Calendar() {
       <>
         <DeleteEventModal opened={deleteEventModalOpened} onClose={closeDeleteEventModal} onDelete={onDeleteEvent} />
         <EventModal opened={eventModalOpened} onClose={closeEventModal} data={selectEvent} onOpenEditModal={handleOpenEventEditModal} onOpenDeleteModal={openDeleteEventModal} />
-        <EventEditModal opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />
+        <EventDialog opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />
         <div className="flex flex-wrap gap-x-2 gap-y-2 mb-6 text-sm">
           {danceTypes.map(t => {
             return (
