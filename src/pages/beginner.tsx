@@ -39,10 +39,7 @@ export default function Beginner() {
             <ContentEditDrawer collection="article-categories" fields={articleCategoryFields} title="文章分類" {...categoryEditor.drawerProps} />
             {/* 分類選單要列出全部分類（不分地區），才能把文章放進其他地區的分類 */}
             <ContentEditDrawer collection="articles" fields={articleFields(categories.items)} title="文章" {...articleEditor.drawerProps} />
-            <div className="flex justify-between items-center gap-4">
-                <Title>{t('beginner.page_title')}</Title>
-                {canEdit && <AdminButton kind="add" onClick={() => categoryEditor.openCreate()}>新增分類</AdminButton>}
-            </div>
+            <Title>{t('beginner.page_title')}</Title>
             <p className="-mt-4 mb-12">{t('beginner.description')}</p>
             {(categories.error || articles.error) && <p>{t('load_data_failed')}</p>}
             {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
