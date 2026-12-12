@@ -87,7 +87,7 @@ function App({ Component, pageProps }: AppProps) {
 		        `}
 			</Script>
 			<DefaultSeo
-				canonical="http://social-dance.tw"
+				canonical="https://social-dance.tw"
 				additionalMetaTags={
 					[
 						{

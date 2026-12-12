@@ -120,7 +120,7 @@ export default function Organizers() {
         description={t("organizers.description")}
         openGraph={{
           type: "website",
-          url: "http://social-dance.tw/organizers",
+          url: "https://social-dance.tw/organizers",
           siteName: `${t("title")} | ${t("organizers.title")}`,
           description: t("organizers.description"),
         }}

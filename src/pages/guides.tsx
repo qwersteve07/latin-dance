@@ -27,7 +27,7 @@ export default function Guides() {
         description={t('guides.description')}
         openGraph={{
           type: 'website',
-          url: 'http://social-dance.tw/guides',
+          url: 'https://social-dance.tw/guides',
           siteName: `${t('title')} | ${t('guides.title')}`,
           description: t('guides.description'),
         }}

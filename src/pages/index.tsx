@@ -103,7 +103,7 @@ export default function Home() {
           description={t('description')}
           openGraph={{
             type: 'website',
-            url: 'http://social-dance.tw',
+            url: 'https://social-dance.tw',
             siteName: t('title'),
             description: t('description'),
           }}

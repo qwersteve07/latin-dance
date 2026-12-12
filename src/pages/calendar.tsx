@@ -191,7 +191,7 @@ export default function Calendar() {
         description={t("calendar.description")}
         openGraph={{
           type: "website",
-          url: "http://social-dance.tw/calendar",
+          url: "https://social-dance.tw/calendar",
           siteName: `${t("title")} | ${t("calendar.title")}`,
           description: t("calendar.description"),
         }}

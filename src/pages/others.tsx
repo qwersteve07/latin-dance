@@ -51,7 +51,7 @@ export default function Others() {
                 description={t('others.description')}
                 openGraph={{
                     type: 'website',
-                    url: 'http://social-dance.tw/others',
+                    url: 'https://social-dance.tw/others',
                     siteName: `${t('title')} | ${t('others.title')}`,
                     description: t('others.description'),
                 }}

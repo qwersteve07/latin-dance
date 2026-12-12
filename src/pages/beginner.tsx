@@ -31,7 +31,7 @@ export default function Beginner() {
                 description={t('beginner.description')}
                 openGraph={{
                     type: 'website',
-                    url: 'http://social-dance.tw/beginner',
+                    url: 'https://social-dance.tw/beginner',
                     siteName: `${t('title')} | ${t('beginner.title')}`,
                     description: t('beginner.description'),
                 }}
