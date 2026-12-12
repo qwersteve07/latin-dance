@@ -274,7 +274,6 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   const venueOptions: PickerOption[] = appState.locations
     .filter((l) => areas.includes(l.city) || l.id === values.locate)
     .map((l) => ({ value: l.id, label: l.name, region: l.city }));
-  const venueCommon = areas.map((c) => ({ region: c, values: appState.locations.filter((l) => l.city === c && l.common).map((l) => l.id) }));
   const venue = findLocate(values.locate);
   const hostCommon = su
     ? areas.map((c) => ({ region: c, values: commonOrganizers[c] || [] }))
@@ -505,7 +504,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                 <EditableField label="活動地點" summary={venueSummary} complete={Boolean(venue)} open={openField === "venue"} onToggle={() => toggleField("venue")} error={err("locate")}>
                   <OptionPicker
                     options={venueOptions}
-                    common={venueCommon}
+                    common={[]}
                     value={values.locate}
                     onChange={(v) => { form.setFieldValue("locate", v); setUnlistedLocate(""); setOpenField(null); }}
                     placeholder={`搜尋${cityName}的場地`}

@@ -1136,8 +1136,7 @@
       "name": "臺南文化創意產業園區",
       "city": "tainan",
       "url": "https://maps.app.goo.gl/yZCr4wAYrxdm3Pjb8",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "mex-cafe",
@@ -1186,8 +1185,7 @@
       "name": "MLD 台鋁小劇場",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/oitnDoTHdvN1hNaB6",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "jayHsuAlinaTsai-latin-standard-dance-studio",
@@ -1201,16 +1199,14 @@
       "name": "凱撒藝術廣場 6 F",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/AD2mKpkpUnzDNCa76",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "social-hub",
       "name": "Social Hub",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/Yut7ULQfNVWgEwdU7",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "banana-music",
@@ -1259,16 +1255,14 @@
       "name": "Dance Passion L. Studio ",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/Ct6SRABmmz43nuSf6",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "leaploom",
       "name": "艾萊家",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/eULb39mKCSAyEJ787",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "moon-cafe",
@@ -1303,8 +1297,7 @@
       "name": "BLACK HOWL",
       "city": "kaohsiung",
       "url": "https://maps.app.goo.gl/rkAjBc5c44HFGPND6",
-      "order": null,
-      "common": true
+      "order": null
     },
     {
       "id": "former-patriotic-women-association",

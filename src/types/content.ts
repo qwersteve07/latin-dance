@@ -68,8 +68,6 @@ export type LocationContent = ContentBase & {
     name: string;
     /** Google Maps 連結 */
     url: string;
-    /** 新增活動時列在「常用」捷徑 */
-    common?: boolean;
 };
 
 /**
