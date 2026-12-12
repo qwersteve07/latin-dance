@@ -3,9 +3,8 @@ import { TextInput } from "@mantine/core";
 import Loading from "@/components/loading";
 import OuterLink from "@/components/outerLink";
 import AdminButton from "@/components/AdminButton";
-import ContentEditDrawer from "@/components/ContentEditDrawer";
+import LocationDialog from "./LocationDialog";
 import { areaList } from "@/const/cities";
-import { locationFields } from "@/const/content-fields";
 import { LocationContent } from "@/types/content";
 import { useContents } from "@/use/use-contents";
 import { useContentEditor } from "@/use/use-content-editor";
@@ -23,13 +22,7 @@ export default function LocationsPanel() {
 
     return (
         <>
-            <ContentEditDrawer
-                collection="locations"
-                fields={locationFields}
-                title="場地"
-                deleteHint="刪除後選單裡就不會出現這個場地；已經使用這個場地的活動會保留原本的名稱與城市，不受影響。"
-                {...editor.drawerProps}
-            />
+            <LocationDialog opened={editor.drawerProps.opened} onClose={editor.drawerProps.onClose} item={editor.drawerProps.item} />
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm text-gray-500">活動與 workshop 的地點選單都來自這份清單，共 {items.length} 個場地。</p>
                 {editor.canEdit && <AdminButton kind="add" onClick={() => editor.openCreate()}>新增場地</AdminButton>}

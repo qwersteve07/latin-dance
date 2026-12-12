@@ -12,14 +12,8 @@ import { useDisclosure } from "@mantine/hooks";
 import DanceTypeCube from "./danceTypeCube";
 import { DanceType } from "@/types/danceTypes";
 import { useContents } from "@/use/use-contents";
-import { useContentEditor } from "@/use/use-content-editor";
 import { useLocalized } from "@/use/use-localized";
-import WorkshopDialog from "./workshop-dialog/WorkshopDialog";
-import AdminButton from "./AdminButton";
-
-// 過了結束日（沒填就是開始日）才從列表消失
-const isUpcoming = (ws: WorkshopContent) =>
-    !dayjs(ws.endDate || ws.date).isBefore(dayjs(), "day");
+import { isUpcomingWorkshop, workshopDateRange } from "@/utils/workshop";
 
 export function WorkshopBanner() {
     const [selectedWorkshop, setSelectedWorkshop] = useState<WorkshopContent | null>(
@@ -29,10 +23,9 @@ export function WorkshopBanner() {
     const [workshopModalOpened, { open: openWorkshopModal, close: closeWorkshopModal }] = useDisclosure(false);
     const { t } = useTranslation('common')
     const { cityItems } = useContents('workshops')
-    const editor = useContentEditor<WorkshopContent>()
 
     const workshops = cityItems
-        .filter(isUpcoming)
+        .filter(isUpcomingWorkshop)
         .sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf())
     const total = workshops.length;
 
@@ -44,8 +37,8 @@ export function WorkshopBanner() {
         }
     })
 
-    // 沒有 workshop 時一般使用者看不到 banner；管理者仍要看得到才能新增
-    if (total === 0 && !editor.canEdit) return <></>;
+    // 新增 / 編輯在「權限管理 › Workshop」；沒有即將舉行的 workshop 時不顯示 banner
+    if (total === 0) return <></>;
 
     return (
         <>
@@ -54,7 +47,6 @@ export function WorkshopBanner() {
                 opened={workshopModalOpened}
                 onClose={closeWorkshopModal}
             />
-            {editor.canEdit && <WorkshopDialog opened={editor.drawerProps.opened} onClose={editor.drawerProps.onClose} item={editor.drawerProps.item} />}
             <div
                 className="backdrop-blur-xl relative z-10 cursor-pointer py-3
             border-b border-b-border-main hover:bg-background-fourth transition"
@@ -90,15 +82,10 @@ export function WorkshopBanner() {
                             fixed top-[49px] left-0 w-full max-md:h-[calc(100dvh-49px)]
                              overflow-scroll border-b border-b-border-main duration-200 bg-background-main z-11">
                                 <div className="mx-auto grid max-w-6xl container gap-2 px-4 py-3 sm:grid-cols-2 lg:grid-cols-3">
-                                    {total === 0 && <p className="text-sm text-gray-500 py-2">{t('workshop.empty')}</p>}
                                     {workshops.map((ws) => (
                                         <DropdownWorkshopCard
                                             key={ws.id}
                                             workshop={ws}
-                                            onEdit={editor.canEdit ? () => {
-                                                setExpanded(false);
-                                                editor.openEdit(ws);
-                                            } : undefined}
                                             onClick={(e) => {
                                                 e.stopPropagation()
                                                 setSelectedWorkshop(ws);
@@ -107,14 +94,6 @@ export function WorkshopBanner() {
                                             }}
                                         />
                                     ))}
-                                    {editor.canEdit && (
-                                        <div className="flex items-center">
-                                            <AdminButton kind="add" onClick={() => {
-                                                setExpanded(false);
-                                                editor.openCreate();
-                                            }}>新增 Workshop</AdminButton>
-                                        </div>
-                                    )}
                                 </div>
                             </div>
                         )
@@ -128,16 +107,13 @@ export function WorkshopBanner() {
 function DropdownWorkshopCard({
     workshop,
     onClick,
-    onEdit,
 }: {
     workshop: WorkshopContent;
     onClick: (e: any) => void;
-    onEdit?: () => void;
 }) {
     const { tx } = useLocalized()
 
     return (
-        // 用 div 而不是 button：裡面還有編輯按鈕，button 不能包 button
         <div
             role="button"
             tabIndex={0}
@@ -151,11 +127,10 @@ function DropdownWorkshopCard({
                 </span>
                 <span className="flex items-center gap-2 text-xs text-gray-500">
                     <DanceTypeBadge type={workshop.type} />
-                    {workshop.date && <div>{workshop.date}{workshop.endDate && workshop.endDate !== workshop.date ? ` ~ ${workshop.endDate}` : ''}</div>}
+                    {workshop.date && <div>{workshopDateRange(workshop)}</div>}
                     {workshop.startAt && <div>{workshop.startAt} - {workshop.endAt}</div>}
                 </span>
             </div>
-            {onEdit && <AdminButton onClick={onEdit} />}
             <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </div>
     );

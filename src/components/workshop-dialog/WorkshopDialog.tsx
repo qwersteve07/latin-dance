@@ -1,7 +1,6 @@
-import { Modal, NumberInput, Textarea, TextInput } from "@mantine/core";
+import { NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
-import { useMediaQuery } from "@mantine/hooks";
 import { useEffect, useMemo, useState } from "react";
 import { useSWRConfig } from "swr";
 import { fetcher } from "@/utils/fetcher";
@@ -18,6 +17,7 @@ import OptionPicker, { PickerOption } from "@/components/event-dialog/OptionPick
 import EditableField from "@/components/event-dialog/EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "@/components/event-dialog/TimePicker";
 import { chipClass, segClass } from "@/components/event-dialog/styles";
+import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type FieldKey = "type" | "level" | "venue" | "time";
 
@@ -54,17 +54,8 @@ function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boo
   );
 }
 
-function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
-  return (
-    <span className="text-[15px] font-medium text-[var(--se-text)]">
-      {children} {required && <span className="text-[var(--se-accent)]">*</span>}
-    </span>
-  );
-}
-
 /** Workshop 新增 / 編輯視窗，樣式與新增舞會（EventDialog）一致 */
 export default function WorkshopDialog({ opened, onClose, item }: { opened: boolean; onClose: () => void; item: WorkshopContent | null }) {
-  const isMobile = useMediaQuery("(max-width: 640px)");
   const dayjs = useDay();
   const { mutate } = useSWRConfig();
   const locations = useAppState((s) => s.locations);
@@ -76,7 +67,6 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
   const [openField, setOpenField] = useState<FieldKey | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState("");
   const toggleField = (k: FieldKey) => setOpenField((cur) => (cur === k ? null : k));
 
@@ -117,7 +107,6 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
     form.resetDirty();
     setOpenField(null);
     setSubmitted(false);
-    setConfirmDelete(false);
     setError("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened, item]);
@@ -175,7 +164,6 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
 
   const handleDelete = async () => {
     if (!item) return;
-    if (!confirmDelete) return setConfirmDelete(true);
     setSaving(true);
     try {
       await request(`${contentsKey("workshops")}/${encodeURIComponent(item.id)}`, { method: "DELETE" });
@@ -188,34 +176,19 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
   };
 
   return (
-    <Modal
+    <DialogFrame
       opened={opened}
       onClose={onClose}
-      centered
-      fullScreen={isMobile}
-      size={760}
-      radius={20}
-      padding={0}
-      withCloseButton={false}
-      classNames={{ content: "event-dialog" }}
-      overlayProps={{ backgroundOpacity: 0.55 }}
+      title={isNew ? "新增 Workshop" : "編輯 Workshop"}
+      onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
+      footer={<>
+        <FooterStatus missing={missing} error={error} />
+        <FooterActions onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing} submitLabel={isNew ? "新增 Workshop" : "儲存"} />
+      </>}
     >
-      <div className="relative text-[var(--se-text)]">
-        <div className="sticky top-0 z-40 h-0">
-          <button type="button" aria-label="關閉" onClick={onClose} className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)]">
-            <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-        </div>
-
-        <form onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }} className="flex flex-col">
-          <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:rounded-none max-sm:px-5">
-            <h2 className="m-0 text-2xl font-bold">{isNew ? "新增 Workshop" : "編輯 Workshop"}</h2>
-          </div>
-
-          <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
               <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
-              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label>結束日期</Label>} description="多天的 workshop 填最後一天；過了這天才會從列表消失" valueFormat="YYYY/MM/DD" placeholder="單日活動不用填" size="lg" radius={10} clearable minDate={values.date ?? undefined} {...form.getInputProps("endDate")} error={err("endDate")} />
+              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label>結束日期</Label>} description="多天的 workshop 填最後一天；過了這天才會從列表消失" {...hintBelow} valueFormat="YYYY/MM/DD" placeholder="單日活動不用填" size="lg" radius={10} clearable minDate={values.date ?? undefined} {...form.getInputProps("endDate")} error={err("endDate")} />
             </div>
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
               <TextInput label={<Label required>名稱（中文）</Label>} placeholder="例如 Bachata Sensual Weekender" size="lg" radius={10} {...form.getInputProps("name.tw")} error={err("name.tw")} />
@@ -279,7 +252,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
             </div>
 
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
-              <div className="text-[13px] font-bold tracking-wider text-[var(--se-text-3)]">其他資訊</div>
+              <SectionTitle>其他資訊</SectionTitle>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
                 <TextInput label={<Label>費用（中文）</Label>} placeholder="例如 早鳥 3,000 TWD" size="lg" radius={10} {...form.getInputProps("price.tw")} />
                 <TextInput label={<Label>費用（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" radius={10} {...form.getInputProps("price.en")} />
@@ -290,7 +263,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
             </div>
 
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
-              <div className="text-[13px] font-bold tracking-wider text-[var(--se-text-3)]">顯示設定</div>
+              <SectionTitle>顯示設定</SectionTitle>
               <div className="flex flex-col gap-2">
                 <Label>顯示在哪個地區</Label>
                 <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
@@ -298,33 +271,12 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                     <button type="button" key={c.id} className={segClass(values.city === c.id)} onClick={() => form.setFieldValue("city", c.id)}>{c.name}</button>
                   ))}
                 </div>
-                <span className="text-[13px] text-[var(--se-text-3)]">選「全部地區」會在每個地區都顯示</span>
+                <Hint>選「全部地區」會在每個地區都顯示</Hint>
               </div>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" allowDecimal={false} size="lg" radius={10} {...form.getInputProps("order")} />
+                <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow} allowDecimal={false} size="lg" radius={10} {...form.getInputProps("order")} />
               </div>
             </div>
-          </div>
-
-          <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
-            <div className="flex min-w-0 flex-col gap-0.5 text-sm font-medium">
-              <span className={missing ? "text-[var(--se-text-3)]" : "text-[var(--se-success)]"}>{missing ? `必填還差 ${missing} 項` : "必填都填好了"}</span>
-              {error && <span className="text-[var(--se-accent)]">{error}</span>}
-            </div>
-            <div className="flex shrink-0 gap-3 max-sm:flex-wrap max-sm:justify-end">
-              {!isNew && (
-                <button type="button" onClick={handleDelete} disabled={saving} className={`h-12 rounded-xl px-5 text-base disabled:opacity-60 ${confirmDelete ? "bg-[var(--se-accent)] text-white" : "border border-[var(--se-line)] bg-[var(--se-surface)] text-[var(--se-accent)]"}`}>
-                  {confirmDelete ? "確定刪除？" : "刪除"}
-                </button>
-              )}
-              <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
-              <button type="submit" disabled={saving} className={`h-12 rounded-xl px-7 text-base font-medium text-white ${missing ? "bg-[var(--se-accent-disabled)]" : "bg-[var(--se-accent)]"} disabled:opacity-60`}>
-                {saving && !confirmDelete ? "儲存中…" : isNew ? "新增 Workshop" : "儲存"}
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </Modal>
+    </DialogFrame>
   );
 }

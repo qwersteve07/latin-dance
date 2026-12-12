@@ -1,5 +1,4 @@
 import { ArticleCategoryContent, ContentCollection, ContentMap } from "@/types/content";
-import { areaList } from "@/const/cities";
 
 export type FieldOption = { value: string; label: string };
 
@@ -48,13 +47,6 @@ export const otherFields: ContentField[] = [
     { key: "group", label: "類別", type: "select", options: otherGroupOptions, required: true },
     { key: "name", label: "名稱", type: "i18n", required: true },
     { key: "link", label: "連結", type: "url", required: true },
-];
-
-export const locationFields: ContentField[] = [
-    { key: "id", label: "場地代號", type: "id", description: "英數與 -，例如 flow-taipei；留空會自動產生，建立後不能修改" },
-    { key: "name", label: "場地名稱", type: "text", required: true },
-    { key: "city", label: "城市", type: "select", required: true, options: areaList.map(a => ({ value: a.id, label: a.name })) },
-    { key: "url", label: "Google Maps 連結", type: "url", required: true },
 ];
 
 /** 新增時的預設值 */
