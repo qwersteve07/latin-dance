@@ -80,7 +80,7 @@ export default function Classes() {
                 description={t('classes.description')}
                 openGraph={{
                     type: 'website',
-                    url: 'http://social-dance.tw/classes',
+                    url: 'https://social-dance.tw/classes',
                     siteName: `${t('title')} | ${t('classes.title')}`,
                     description: t('classes.description'),
                 }}

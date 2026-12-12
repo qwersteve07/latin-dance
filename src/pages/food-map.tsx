@@ -12,7 +12,7 @@ export default function FoodMap() {
                 description={t('food_map.description')}
                 openGraph={{
                     type: 'website',
-                    url: 'http://social-dance.tw/food-map',
+                    url: 'https://social-dance.tw/food-map',
                     siteName: `${t('title')} | ${t('food_map.title')}`,
                     description: t('food_map.description'),
                 }}
