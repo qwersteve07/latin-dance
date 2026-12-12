@@ -4,54 +4,21 @@ import { NextSeo } from "next-seo";
 import { Button } from "@mantine/core";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import { useContents } from "@/use/use-contents";
+import { useLocalized } from "@/use/use-localized";
+import { useContentEditor } from "@/use/use-content-editor";
+import { GuideContent } from "@/types/content";
+import { guideFields } from "@/const/content-fields";
+import ContentEditDialog from "@/components/ContentEditDialog";
+import AdminButton from "@/components/AdminButton";
+import Loading from "@/components/loading";
 
 export default function Guides() {
   const router = useRouter();
   const { t } = useTranslation('common')
-
-  const groundRules = [
-    {
-      title: t('guides.item1_title'),
-      content: t('guides.item1_content'),
-    },
-    {
-      title: t('guides.item2_title'),
-      content: t('guides.item2_content'),
-    },
-    {
-      title: t('guides.item3_title'),
-      content: t('guides.item3_content'),
-    },
-    {
-      title: t('guides.item4_title'),
-      content: t('guides.item4_content'),
-    },
-    {
-      title: t('guides.item5_title'),
-      content: t('guides.item5_content'),
-    },
-    {
-      title: t('guides.item6_title'),
-      content: t('guides.item6_content'),
-    },
-    {
-      title: t('guides.item7_title'),
-      content: t('guides.item7_content'),
-    },
-    {
-      title: t('guides.item8_title'),
-      content: t('guides.item8_content'),
-    },
-    {
-      title: t('guides.item9_title'),
-      content: t('guides.item9_content'),
-    },
-    {
-      title: t('guides.item10_title'),
-      content: t('guides.item10_content'),
-    },
-
-  ];
+  const { tx } = useLocalized()
+  const { cityItems: guides, isLoading, error } = useContents('guides')
+  const editor = useContentEditor<GuideContent>()
 
   return (
     <>
@@ -65,16 +32,22 @@ export default function Guides() {
           description: t('guides.description'),
         }}
       />
+      <ContentEditDialog collection="guides" fields={guideFields} title="舞會指引" {...editor.drawerProps} />
       <div className="flex justify-between items-center flex-col justify-items-center min-h-screen container mx-auto">
-        <div>
+        <div className="w-full">
           <Title>{t('guides.page_title')}</Title>
           <p className="-mt-4 mb-12 font-bold">Written by Eric Chen / Kiki</p>
+          {error && <p className="mb-12">{t('load_data_failed')}</p>}
+          {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
           <ul className="list-disc pl-4 mb-12">
-            {groundRules.map(r => (
-              <li key={r.title} className="mb-7">
-                <div className="text-lg font-bold">{r.title}</div>
-                <div>{r.content?.split("\n").map(x => (
-                  <p key={x} className="">
+            {guides.map(r => (
+              <li key={r.id} className="mb-7">
+                <div className="text-lg font-bold flex items-center gap-2">
+                  {tx(r.title)}
+                  {editor.canEdit && <AdminButton onClick={() => editor.openEdit(r)} />}
+                </div>
+                <div>{tx(r.content).split("\n").map((x, i) => (
+                  <p key={i}>
                     {x}
                     <br />
                   </p>

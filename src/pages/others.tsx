@@ -1,89 +1,49 @@
 import OuterLink from "@/components/outerLink";
 import Title from "@/components/title";
+import Loading from "@/components/loading";
+import ContentEditDialog from "@/components/ContentEditDialog";
+import AdminButton from "@/components/AdminButton";
+import { otherFields } from "@/const/content-fields";
+import { OtherContent, OtherGroup } from "@/types/content";
+import { useContents } from "@/use/use-contents";
+import { useContentEditor } from "@/use/use-content-editor";
+import { useLocalized } from "@/use/use-localized";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { NextSeo } from 'next-seo';
 
 export default function Others() {
     const { t } = useTranslation('common')
+    const { tx } = useLocalized()
+    const { cityItems, isLoading, error } = useContents('others')
+    const editor = useContentEditor<OtherContent>()
 
-    const paidSpace = [
-        {
-            name: '藝能館',
-            link: 'https://pocastar.booknow.com.tw/toolbooking/XE2UNgvC7GtjDnJti_RDGjkhkfz_xBEO6WdyNfON9so'
-        }, {
-            name: 'DFD蜻蜓舞蹈教室',
-            link: 'http://dfddancestudio.com.tw/txt.php?t_id=3'
-        }, {
-            name: 'Practice Everything',
-            link: 'https://www.practice-everything-dm.com/'
-        }, {
-            name: 'Flow Taipei',
-            link: 'https://flowtaipei.com/rental/'
-        }, {
-            name: '自由室',
-            link: 'https://freestylestudiotw.com/freestyle/freestylestudio.html'
-        }, {
-            name: '傳承排練場 ',
-            link: 'https://www.facebook.com/TPDdance'
-        },
-        {
-            name: 'Latinesa Studio安達亞拉丁',
-            link: 'https://www.fit-book.com.tw/latinesa/'
-        },
-        {
-            name: 'E1 Studio',
-            link: 'https://e1studio.booknow.com.tw/'
-        }, {
-            name: 'La Salsa',
-            link: 'https://www.facebook.com/LaSalsaTaipei'
-        }, {
-            name: 'Sunny Side',
-            link: 'https://www.facebook.com/profile.php?id=100092845381100#'
-        }, {
-            name: 'Thousand Dance Studio',
-            link: 'https://www.facebook.com/ThousandDanceStudio/'
-        }, {
-            name: '拼舞室',
-            link: 'https://www.facebook.com/p/%E6%8B%BC%E8%88%9E%E5%AE%A4-PIN-Dance-Studio-100083991949406'
-        }
-    ]
+    const renderGroup = (group: OtherGroup) => {
+        const items = cityItems.filter(item => item.group === group)
+        return (
+            <>
+                {items.length === 0 && <p className="text-gray-500">{t('others.empty')}</p>}
+                <ul className="list-disc pl-4 flex flex-col gap-3">
+                    {items.map(item => (
+                        <li key={item.id}>
+                            <span className="inline-flex items-center gap-2">
+                                <OuterLink href={item.link}>{tx(item.name)}</OuterLink>
+                                {editor.canEdit && <AdminButton onClick={() => editor.openEdit(item)} />}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </>
+        )
+    }
 
-    const freeSpace = [
-        {
-            name: '中山地下街 | 爵士廣場',
-            link: "https://service.gov.taipei/rental/VenueDetail/6f0602120655"
-        },
-        {
-            name: '西門地下街 | 第3廣場',
-            link: "https://service.gov.taipei/rental/VenueDetail/619e8c1b0c4f"
-        }, {
-            name: '東區地下街 | 10號出口廊道',
-            link: 'https://service.gov.taipei/rental/VenueDetail/65805e424596'
-        }, {
-            name: '松山地下街 | 跳舞區',
-            link: 'https://service.gov.taipei/rental/VenueDetail/e0f783c64e35'
-        }, {
-            name: "K區地下街 | 東森廣場",
-            link: 'https://service.gov.taipei/rental/VenueDetail/70b6b4819a89'
-        }
-    ]
+    const groupTitle = (label: string, group: OtherGroup) => (
+        <span className="flex items-center gap-2">
+            {label}
+            {editor.canEdit && <AdminButton kind="add" onClick={() => editor.openCreate({ group })} />}
+        </span>
+    )
 
-    const shoeStores = [
-        {
-            name: '美佳莉舞鞋',
-            link: 'https://www.dpassion.net/'
-        }, {
-            name: '女王舞鞋',
-            link: 'https://www.facebook.com/queensdancingheels'
-        }, {
-            name: '安法舞鞋',
-            link: 'https://www.afadanceshoes.com/'
-        }, {
-            name: '寶琦華舞蹈生活用品館',
-            link: 'https://www.bourdance.com.tw/'
-        }
-    ]
     return (
         <>
             <NextSeo
@@ -96,33 +56,24 @@ export default function Others() {
                     description: t('others.description'),
                 }}
             />
+            <ContentEditDialog collection="others" fields={otherFields} title="其他資訊" {...editor.drawerProps} />
             <Title>{t('others.page_title')}</Title>
+            {error && <p className="mb-8">{t('load_data_failed')}</p>}
+            {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
             <h3 className="text-2xl font-bold mb-5 border-b border-gray-300 pb-4">{t('others.rental.title')}</h3>
             <div className="grid grid-cols-2 max-md:grid-cols-1 gap-10 mb-16">
                 <section>
-                    <h4 className="text-xl font-bold mb-5">{t('others.rental.paid')}</h4>
-                    <ul className="list-disc pl-4 flex flex-col gap-3">
-                        {paidSpace.map(item => {
-                            return <li key={item.name}><OuterLink href={item.link}>{item.name}</OuterLink></li>
-                        })}
-                    </ul>
+                    <h4 className="text-xl font-bold mb-5">{groupTitle(t('others.rental.paid'), 'rental-paid')}</h4>
+                    {renderGroup('rental-paid')}
                 </section>
                 <section>
-                    <h4 className="text-xl font-bold mb-5">{t('others.rental.free')}</h4>
-                    <ul className="list-disc pl-4 flex flex-col gap-3">
-                        {freeSpace.map(item => {
-                            return <li key={item.name}><OuterLink href={item.link}>{item.name}</OuterLink></li>
-                        })}
-                    </ul>
+                    <h4 className="text-xl font-bold mb-5">{groupTitle(t('others.rental.free'), 'rental-free')}</h4>
+                    {renderGroup('rental-free')}
                 </section>
             </div>
-            <h3 className="text-2xl font-bold mb-5 border-b border-gray-300 pb-4">{t('others.shoes.title')}</h3>
+            <h3 className="text-2xl font-bold mb-5 border-b border-gray-300 pb-4">{groupTitle(t('others.shoes.title'), 'shoes')}</h3>
             <div className="grid grid-cols-2 max-md:grid-cols-1 gap-10 mb-16">
-                <ul className="list-disc pl-4 flex flex-col gap-3">
-                    {shoeStores.map(item => {
-                        return <li key={item.name}><OuterLink href={item.link}>{item.name}</OuterLink></li>
-                    })}
-                </ul>
+                <section>{renderGroup('shoes')}</section>
             </div>
         </>
     )

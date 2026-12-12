@@ -43,3 +43,18 @@ certificates
 
 # credentials
 credentials.json
+# 範本可以 commit
+!.env.example
+
+# 本機資料庫 / seed 暫存
+/db/seed/*.local.json
+
+# PWA build output (@ducanh2912/next-pwa)
+public/sw.js
+public/sw.js.map
+public/workbox-*.js
+public/workbox-*.js.map
+public/swe-worker-*.js
+
+# Claude Code worktrees
+.claude/worktrees/

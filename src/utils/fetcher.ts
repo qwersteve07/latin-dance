@@ -1,9 +1,8 @@
 import cookieStore from "@/store/cookie";
 
-const localBaseUrl = "http://localhost:8080"
-const serverBaseUrl = "https://api.qs07-lee.com"
-const BASE_URL = process.env.NODE_ENV === 'development' ? localBaseUrl : serverBaseUrl
-// const BASE_URL = serverBaseUrl
+// 預設呼叫這個專案自己的 Next.js API route（src/pages/api），直接操作資料庫。
+// 想暫時改回舊的 qs_server，在 .env.local 設 NEXT_PUBLIC_API_BASE_URL=https://api.qs07-lee.com
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
 
 let isRefreshing = false;
 let refreshPromise: any = null;

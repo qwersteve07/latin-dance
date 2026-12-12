@@ -23,6 +23,7 @@ import Announcement from "@/components/announce";
 import DeleteEventModal from "@/components/deleteModal";
 import EventDialog from "@/components/event-dialog/EventDialog";
 import { useUser } from "@/use/use-user";
+import { useAppState } from "@/store/appState";
 import DanceTypeCube from "@/components/danceTypeCube";
 import DanceTypeBadge from "@/components/danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
@@ -44,6 +45,8 @@ export default function Calendar() {
   const [eventId, setEventId] = useState('')
   const [defaultData, setDefaultData] = useState<any>()
   const { isLogin } = useUser()
+  // 場地清單載入後重新依地區篩選（活動的城市是用場地查出來的）
+  const locations = useAppState(state => state.locations)
 
 
   useEffect(() => {
@@ -59,7 +62,7 @@ export default function Calendar() {
     }
 
     setCurrentData(result);
-  }, [isLoading, selectTypes, appStore.currentCity, data?.result]);
+  }, [isLoading, selectTypes, appStore.currentCity, data?.result, locations]);
 
   function getFilteredCurrentData(types: string[], city: string) {
     if (types.length === 0) {
@@ -129,9 +132,10 @@ export default function Calendar() {
 
   async function onDeleteEvent() {
     try {
-      await fetcher(`/social-dance/events/${selectEvent.id}`, {
+      const result = await fetcher(`/social-dance/events/${selectEvent.id}`, {
         method: 'delete',
       })
+      if (result?.error) throw new Error(result.error)
       const deletedId = selectEvent.id
       mutateMonth((cur: any) => cur?.result ? { ...cur, result: cur.result.filter((e: Event) => e.id !== deletedId) } : cur, { revalidate: false })
       refreshEventLists()

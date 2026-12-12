@@ -7,12 +7,13 @@ import useSWR, { useSWRConfig } from "swr";
 import { refreshEventLists } from "@/utils/refreshEvents";
 import { fetcher } from "@/utils/fetcher";
 import { danceTypes } from "@/const/dance";
-import { eventsTemplate } from "@/const/events-template";
 import { areaList, citiesList, southTaiwanCities } from "@/const/cities";
 import { commonOrganizers } from "@/const/common-organizers";
-import { locateList, useAppState } from "@/store/appState";
+import { useAppState } from "@/store/appState";
 import { useAppStore } from "@/store/appStore";
-import { findLocateByName, getLocate, getLocateCity } from "@/utils/getLocate";
+import { findLocate, getLocate, getLocateCity } from "@/utils/getLocate";
+import { contentsKey, useContents } from "@/use/use-contents";
+import { EventTemplateContent } from "@/types/content";
 import { getHost } from "@/utils/getHost";
 import { useDay } from "@/use/use-day";
 import { useUser } from "@/use/use-user";
@@ -27,14 +28,14 @@ const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0]
 
 type Step = "choose" | "template" | "form";
 type FieldKey = "host" | "venue" | "time" | "types";
-type Template = (typeof eventsTemplate)[keyof typeof eventsTemplate] & { content?: string; note?: string };
+// 存成模板的欄位（日期、本次取消不存）
+const TEMPLATE_FIELDS = ["title", "host", "locate", "startAt", "endAt", "rate", "types", "fee", "content", "note", "eventUrl"] as const;
 
 const emptyValues = {
   date: null as Date | null,
   title: "",
   host: "",
   locate: "",
-  area: "",
   startAt: "",
   endAt: "",
   rate: "",
@@ -85,7 +86,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [openField, setOpenField] = useState<FieldKey | null>(null);
-  const [showOtherCities, setShowOtherCities] = useState(false);
+  // 舊活動的地點是自填地址（不在場地清單），編輯時提示重新選
+  const [unlistedLocate, setUnlistedLocate] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [templateMessage, setTemplateMessage] = useState("");
+  const [templateSaving, setTemplateSaving] = useState(false);
+  const { items: allTemplates } = useContents("event-templates");
   const isCopy = !id && Boolean(defaultData?.title);
   const toggleField = (k: FieldKey) => setOpenField((cur) => (cur === k ? null : k));
 
@@ -95,9 +101,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
     validate: {
       date: (v) => (v ? null : "請選日期"),
       title: (v) => (v.trim() ? null : "請填活動名稱"),
-      locate: (v) => (v.trim() ? null : "請選或輸入活動地點"),
-      // 自填地址沒有城市，活動不會出現在任何地區的日曆
-      area: (v, values) => (findLocateByName(values.locate) || v ? null : "自填地址要選城市"),
+      locate: (v) => (findLocate(v) ? null : "請從場地清單選擇活動地點"),
       startAt: (v) => (v ? null : "請選開始時間"),
       endAt: (v) => (v ? null : "請選結束時間"),
       types: (v) => (v.length ? null : "至少選一個舞種"),
@@ -112,12 +116,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   );
 
   const templates = useMemo(
-    () =>
-      (Object.entries(eventsTemplate) as [string, Template][]).filter(
-        ([, t]) => areas.includes(getLocateCity(t.locate)) && (su || t.host === userRole),
-      ),
-    [areas, su, userRole],
+    () => allTemplates.filter((t) => areas.includes(getLocateCity(t.locate, t.city)) && (su || t.host === userRole)),
+    // appState.locations：場地載入後重新判斷模板所在城市
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [allTemplates, areas, su, userRole, appState.locations],
   );
+  const canManageTemplate = (t: EventTemplateContent) => su || t.host === userRole;
 
   const resetToBlank = (keepDate: boolean) => {
     const date = keepDate ? form.getValues().date : null;
@@ -125,6 +129,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
     setAppliedTemplate(null);
     setSubmitted(false);
     setOpenField(null);
+    setUnlistedLocate("");
+    setSubmitError("");
+    setTemplateMessage("");
   };
 
   useEffect(() => {
@@ -136,6 +143,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
       setAppliedTemplate(null);
       setSubmitted(false);
       setOpenField(null);
+      setUnlistedLocate("");
+      setSubmitError("");
+      setTemplateMessage("");
       return;
     }
     if (id) {
@@ -143,13 +153,13 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
       mutate(`/social-dance/events/${id}`);
     } else if (isCopy) {
       const d = defaultData;
+      setUnlistedLocate(d.locate && !findLocate(d.locate) ? getLocate(d.locate, d.locateName) : "");
       form.setValues({
         ...emptyValues,
         date: null,
         title: d.title || "",
         host: d.host || (su ? "" : userRole),
-        locate: getLocate(d.locate || "", d.locateName),
-        area: getLocateCity(d.locate || "", d.area),
+        locate: findLocate(d.locate || "") ? d.locate : "",
         startAt: d.startAt || "",
         endAt: d.endAt || "",
         rate: d.rate || "",
@@ -174,64 +184,118 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   useEffect(() => {
     if (!opened || !id || !data?.result) return;
     const r = data.result;
+    const venue = findLocate(r.locate);
+    setUnlistedLocate(venue ? "" : getLocate(r.locate, r.locateName));
     form.setValues({
       ...emptyValues,
-      ...r,
+      ...Object.fromEntries(Object.keys(emptyValues).map((k) => [k, r[k] ?? (emptyValues as any)[k]])),
       date: dayjs(r.date).toDate(),
-      locate: getLocate(r.locate, r.locateName),
-      area: getLocateCity(r.locate, r.area),
+      locate: venue ? venue.id : "",
       canceled: Boolean(r.canceled),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, opened, id]);
 
   const applyTemplate = (key: string) => {
-    const t = eventsTemplate[key as keyof typeof eventsTemplate] as Template;
+    const t = templates.find((x) => x.id === key);
+    if (!t) return;
     form.setValues({
       ...emptyValues,
       date: form.getValues().date,
       title: t.title,
       host: t.host,
-      locate: getLocate(t.locate),
-      area: getLocateCity(t.locate),
+      locate: findLocate(t.locate) ? t.locate : "",
       startAt: t.startAt,
       endAt: t.endAt,
-      rate: t.rate,
-      types: t.types,
-      fee: t.fee,
+      rate: t.rate || "",
+      types: t.types || [],
+      fee: t.fee || "",
       content: t.content || "",
       note: t.note || "",
+      eventUrl: t.eventUrl || "",
     });
+    setUnlistedLocate("");
+    setTemplateMessage("");
     setAppliedTemplate(t.title);
     setStep("form");
   };
 
+  async function templateRequest(url: string, options: RequestInit) {
+    const result = await fetcher(url, options);
+    if (result?.error) throw new Error(result.error);
+    await mutate(contentsKey("event-templates"));
+    return result;
+  }
+
+  // 把目前表單存成模板；同一個主辦單位已有同名模板時，詢問是否覆蓋
+  const handleSaveTemplate = async () => {
+    setTemplateMessage("");
+    const v = form.getValues();
+    const venue = findLocate(v.locate);
+    if (!v.title.trim() || !venue) {
+      setTemplateMessage("存為模板需要先填活動名稱並選擇場地");
+      return;
+    }
+    const template: Record<string, unknown> = { city: venue.city };
+    TEMPLATE_FIELDS.forEach((k) => { template[k] = v[k]; });
+    template.title = v.title.trim();
+    template.host = v.host || (su ? "" : userRole);
+    const existing = allTemplates.find((t) => t.host === template.host && t.title.trim() === template.title);
+    if (existing && !window.confirm(`已經有模板「${template.title}」，要用目前的內容覆蓋嗎？`)) return;
+    setTemplateSaving(true);
+    try {
+      if (existing) {
+        await templateRequest(`${contentsKey("event-templates")}/${encodeURIComponent(existing.id)}`, {
+          method: "PUT",
+          body: JSON.stringify({ ...existing, ...template }),
+        });
+      } else {
+        await templateRequest(contentsKey("event-templates"), { method: "POST", body: JSON.stringify(template) });
+      }
+      setTemplateMessage(`已存為模板「${template.title}」`);
+    } catch (e) {
+      setTemplateMessage(e instanceof Error ? e.message : "模板儲存失敗");
+    } finally {
+      setTemplateSaving(false);
+    }
+  };
+
+  const handleDeleteTemplate = async (t: EventTemplateContent) => {
+    if (!window.confirm(`確定刪除模板「${t.title}」？`)) return;
+    try {
+      await templateRequest(`${contentsKey("event-templates")}/${encodeURIComponent(t.id)}`, { method: "DELETE" });
+      if (pickedTemplate === t.id) setPickedTemplate(null);
+    } catch (e) {
+      window.alert(e instanceof Error ? e.message : "模板刪除失敗");
+    }
+  };
+
   const hostOptions: PickerOption[] = organizers.map((o) => ({ value: o.id, label: o.name, region: o.city }));
-  const venueOptions: PickerOption[] = locateList.map((l) => ({ value: l.name, label: l.name, region: l.city }));
-  const venueCommon = areas.map((c) => ({ region: c, values: locateList.filter((l) => l.city === c && l.common).map((l) => l.name) }));
+  const venueOptions: PickerOption[] = appState.locations
+    .filter((l) => areas.includes(l.city) || l.id === values.locate)
+    .map((l) => ({ value: l.id, label: l.name, region: l.city }));
+  const venue = findLocate(values.locate);
   const hostCommon = su
     ? areas.map((c) => ({ region: c, values: commonOrganizers[c] || [] }))
     : organizers.map((o) => ({ region: o.city, values: [o.id] }));
 
-  const isCustomLocate = Boolean(values.locate.trim()) && !findLocateByName(values.locate);
-
   const missing = [
-    !values.date, !values.title.trim(), !values.locate.trim(),
-    isCustomLocate && !values.area, !values.startAt, !values.endAt, values.types.length === 0,
+    !values.date, !values.title.trim(), !venue, !values.startAt, !values.endAt, values.types.length === 0,
   ].filter(Boolean).length;
 
   const handleSubmit = async (v: typeof values) => {
+    const venue = findLocate(v.locate);
+    if (!venue) return;
     setLoading(true);
-    const venue = findLocateByName(v.locate);
-    const customLocate = v.locate.trim();
+    setSubmitError("");
     const body: Event = {
       date: dayjs(v.date).format("YYYY-MM-DDT00:00:00"),
       title: v.title.trim(),
       host: v.host,
       hostName: getHost(v.host),
-      locate: venue ? venue.id : customLocate,
-      locateName: venue ? venue.name : customLocate,
-      area: venue ? venue.city : v.area,
+      locate: venue.id,
+      locateName: venue.name,
+      area: venue.city,
       startAt: v.startAt,
       endAt: v.endAt,
       rate: v.rate,
@@ -243,14 +307,15 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
       eventUrl: v.eventUrl,
     };
     try {
-      await fetcher(id ? `/social-dance/events/${id}` : `/social-dance/events/`, {
+      const result = await fetcher(id ? `/social-dance/events/${id}` : `/social-dance/events`, {
         method: id ? "PUT" : "POST",
         body: JSON.stringify(body),
       });
+      if (result?.error) throw new Error(result.error);
       refreshEventLists();
       onClose();
     } catch (e) {
-      console.log(e);
+      setSubmitError(e instanceof Error ? e.message : "儲存失敗");
     } finally {
       setLoading(false);
     }
@@ -259,20 +324,16 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   const err = (k: keyof typeof values) => (submitted ? (form.errors[k] as string | undefined) : undefined);
   const duration = durationMinutes(values.startAt, values.endAt);
   const hostSummary = values.host ? getHost(values.host) || values.host : "";
-  const venueSummary = values.locate.trim()
-    ? isCustomLocate
-      ? `${values.locate.trim()}${values.area ? `（${areaName(values.area)}）` : "（還沒選城市）"}`
-      : values.locate
-    : "";
+  const venueSummary = venue ? `${venue.name}（${areaName(venue.city)}）` : unlistedLocate ? `原本的地點「${unlistedLocate}」不在場地清單，請重新選擇` : "";
   const timeSummary = values.startAt && values.endAt && duration !== null
     ? `${values.startAt} – ${formatEnd(values.startAt, values.endAt)}・${duration / 60} 小時`
     : values.startAt ? `${values.startAt} 開始，還沒選結束時間` : "";
   const typesSummary = DANCE_ORDER.filter((t) => values.types.includes(t)).map(danceLabel).join("、");
   const q = templateQuery.trim().toLowerCase();
-  const shownTemplates = templates.filter(([, t]) =>
+  const shownTemplates = templates.filter((t) =>
     !q || `${t.title} ${getHost(t.host) || t.host} ${getLocate(t.locate)}`.toLowerCase().includes(q),
   );
-  const pickedKey = pickedTemplate && shownTemplates.some(([k]) => k === pickedTemplate) ? pickedTemplate : shownTemplates[0]?.[0];
+  const pickedKey = pickedTemplate && shownTemplates.some((t) => t.id === pickedTemplate) ? pickedTemplate : shownTemplates[0]?.id;
 
   const header = (title: string, sub?: string, back?: () => void) => (
     <div className="flex flex-col gap-1.5">
@@ -362,10 +423,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                   找不到符合的範本，<button type="button" className="text-[var(--se-accent)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</button>
                 </div>
               )}
-              {shownTemplates.map(([key, t]) => {
+              {shownTemplates.map((t) => {
+                const key = t.id;
                 const on = key === pickedKey;
                 return (
-                  <button type="button" key={key} onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
+                  <div key={key} className="relative">
+                  <button type="button" onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${canManageTemplate(t) ? "pr-14" : ""} ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
                     <span className={`mt-1 h-[22px] w-[22px] shrink-0 rounded-full bg-[var(--se-surface)] ${on ? "border-[7px] border-[var(--se-accent)]" : "border-2 border-[var(--se-line-dashed)]"}`} />
                     <span className="flex flex-1 flex-col gap-2.5">
                       <span className="text-lg font-bold">{t.title}</span>
@@ -376,6 +439,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                       </span>
                     </span>
                   </button>
+                  {canManageTemplate(t) && (
+                    <button type="button" aria-label={`刪除模板 ${t.title}`} title="刪除模板" onClick={() => handleDeleteTemplate(t)} className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-[var(--se-text-3)] outline-none hover:bg-[var(--se-muted)] hover:text-[var(--se-accent)] focus-visible:ring-2 focus-visible:ring-[var(--se-ring)]">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    </button>
+                  )}
+                  </div>
                 );
               })}
             </div>
@@ -432,52 +501,18 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                   />
                 </EditableField>
 
-                <EditableField label="活動地點" summary={venueSummary} complete={Boolean(values.locate.trim()) && (!isCustomLocate || Boolean(values.area))} open={openField === "venue"} onToggle={() => toggleField("venue")} error={err("locate") || err("area")}>
+                <EditableField label="活動地點" summary={venueSummary} complete={Boolean(venue)} open={openField === "venue"} onToggle={() => toggleField("venue")} error={err("locate")}>
                   <OptionPicker
                     options={venueOptions}
-                    common={venueCommon}
-                    value={isCustomLocate ? "" : values.locate}
-                    onChange={(v) => { form.setFieldValue("locate", v); form.setFieldValue("area", ""); setOpenField(null); }}
-                    placeholder="搜尋其他場地，或直接輸入地址"
+                    common={[]}
+                    value={values.locate}
+                    onChange={(v) => { form.setFieldValue("locate", v); setUnlistedLocate(""); setOpenField(null); }}
+                    placeholder={`搜尋${cityName}的場地`}
                     noun="場地"
                     defaultRegion={areas[0]}
-                    customHint="只用在這場活動，不會加進場地清單，也沒有地圖連結"
-                    onCustom={(text) => {
-                      form.setFieldValue("locate", text);
-                      if (!values.area || !isCustomLocate) form.setFieldValue("area", areas[0]);
-                      setShowOtherCities(false);
-                    }}
+                    regions={areas}
                   />
-                  {isCustomLocate && (
-                    <div className="flex flex-col gap-3 rounded-xl border border-[var(--se-line)] p-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="min-w-0 text-[15px]">
-                          <span className="mr-2 rounded-full bg-[var(--se-muted)] px-2 py-0.5 text-xs text-[var(--se-text-3)]">自填</span>
-                          <b className="break-all">{values.locate.trim()}</b>
-                        </span>
-                        <button type="button" className="shrink-0 rounded text-sm text-[var(--se-text-2)] underline outline-none focus-visible:ring-2 focus-visible:ring-[var(--se-ring)]" onClick={() => { form.setFieldValue("locate", ""); form.setFieldValue("area", ""); }}>
-                          換一個
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-sm font-medium">出現在哪個地區的日曆？</span>
-                        <div className="flex flex-wrap gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                          {(showOtherCities || !areas.includes(values.area)
-                            ? [...areas, ...areaList.map((a) => a.id).filter((a) => !areas.includes(a))]
-                            : areas
-                          ).map((c) => (
-                            <button type="button" key={c} className={segClass(values.area === c)} onClick={() => form.setFieldValue("area", c)}>
-                              {areaName(c)}
-                            </button>
-                          ))}
-                          {!showOtherCities && areas.includes(values.area) && (
-                            <button type="button" className={segClass(false)} onClick={() => setShowOtherCities(true)}>其他</button>
-                          )}
-                        </div>
-                      </div>
-                      <DoneButton onClick={() => setOpenField(null)} disabled={!values.area} />
-                    </div>
-                  )}
+                  <div className="text-[13px] text-[var(--se-text-3)]">只列出{cityName}的場地，要選其他地區請先切換右上角的地區；清單裡沒有的場地請到「場地管理」新增。</div>
                 </EditableField>
 
                 <EditableField label="時間" summary={timeSummary} complete={Boolean(values.startAt && values.endAt)} open={openField === "time"} onToggle={() => toggleField("time")} error={err("startAt") || err("endAt")}>
@@ -518,8 +553,17 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             </div>
 
             <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:px-5">
-              <div className={`text-sm font-medium ${missing ? "text-[var(--se-text-3)]" : "text-[var(--se-success)]"}`}>{missing ? `必填還差 ${missing} 項` : "必填都填好了"}</div>
-              <div className="flex gap-3">
+              <div className="flex min-w-0 flex-col gap-0.5 text-sm font-medium">
+                <span className={missing ? "text-[var(--se-text-3)]" : "text-[var(--se-success)]"}>{missing ? `必填還差 ${missing} 項` : "必填都填好了"}</span>
+                {submitError && <span className="text-[var(--se-accent)]">{submitError}</span>}
+                {templateMessage && <span className="text-[var(--se-text-2)]">{templateMessage}</span>}
+              </div>
+              <div className="flex shrink-0 gap-3 max-sm:flex-wrap max-sm:justify-end">
+                {!id && (
+                  <button type="button" onClick={handleSaveTemplate} disabled={templateSaving} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base disabled:opacity-60">
+                    {templateSaving ? "儲存中…" : "存為模板"}
+                  </button>
+                )}
                 <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
                 <button type="submit" disabled={loading} className={`h-12 rounded-xl px-7 text-base font-medium text-white ${missing ? "bg-[var(--se-accent-disabled)]" : "bg-[var(--se-accent)]"} disabled:opacity-60`}>
                   {loading ? "儲存中…" : id ? "儲存" : "新增舞會"}

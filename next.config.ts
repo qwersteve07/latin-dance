@@ -9,6 +9,10 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Vercel：把翻譯檔與 next-i18next 設定打包進每個 serverless function（見 next-i18next.config.js）
+  outputFileTracingIncludes: {
+    "/**/*": ["./public/locales/**/*", "./next-i18next.config.js"],
+  },
   experimental: {
     turbo: {
       rules: {

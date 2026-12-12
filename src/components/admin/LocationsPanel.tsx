@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { TextInput } from "@mantine/core";
+import Loading from "@/components/loading";
+import OuterLink from "@/components/outerLink";
+import AdminButton from "@/components/AdminButton";
+import LocationDialog from "./LocationDialog";
+import { areaList } from "@/const/cities";
+import { LocationContent } from "@/types/content";
+import { useContents } from "@/use/use-contents";
+import { useContentEditor } from "@/use/use-content-editor";
+
+/** 權限管理 › 場地管理：活動與 workshop 的地點選單都來自這裡 */
+export default function LocationsPanel() {
+    const { items, isLoading, error } = useContents('locations')
+    const editor = useContentEditor<LocationContent>()
+    const [keyword, setKeyword] = useState('')
+
+    const needle = keyword.trim().toLowerCase()
+    const filtered = needle
+        ? items.filter(l => l.name.toLowerCase().includes(needle) || l.id.toLowerCase().includes(needle))
+        : items
+
+    return (
+        <>
+            <LocationDialog opened={editor.drawerProps.opened} onClose={editor.drawerProps.onClose} item={editor.drawerProps.item} />
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-sm text-gray-500">活動與 workshop 的地點選單都來自這份清單，共 {items.length} 個場地。</p>
+                {editor.canEdit && <AdminButton kind="add" onClick={() => editor.openCreate()}>新增場地</AdminButton>}
+            </div>
+            <TextInput className="mb-8 max-w-sm" placeholder="搜尋場地名稱或代號" value={keyword} onChange={e => setKeyword(e.currentTarget.value)} />
+            {error && <p>資料讀取失敗</p>}
+            {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
+            {areaList.map(area => {
+                const list = filtered.filter(l => l.city === area.id)
+                if (list.length === 0) return null
+                return (
+                    <section key={area.id} className="mb-12">
+                        <h3 className="text-xl font-bold mb-4 border-b border-gray-300 pb-3">{area.name}（{list.length}）</h3>
+                        <ul className="grid grid-cols-2 max-md:grid-cols-1 gap-x-8 gap-y-3">
+                            {list.map(location => (
+                                <li key={location.id} className="flex items-center justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <OuterLink href={location.url}>{location.name}</OuterLink>
+                                        <div className="text-xs text-gray-500 truncate">{location.id}</div>
+                                    </div>
+                                    {editor.canEdit && <AdminButton onClick={() => editor.openEdit(location)} />}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )
+            })}
+        </>
+    )
+}

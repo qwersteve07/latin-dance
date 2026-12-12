@@ -7,7 +7,9 @@ import {
     LinkType,
     Organizer,
 } from "@/types/organizer";
-import { FileButton, Button, Group, Input, Modal, Select, Textarea, TextInput } from "@mantine/core";
+import { Checkbox, FileButton, Button, Group, Input, Modal, Select, Text, Textarea, TextInput } from "@mantine/core";
+import { useUser } from "@/use/use-user";
+import { areaList } from "@/const/cities";
 import { LinkIcon } from "./OrganizerDetail";
 import { isValidUrl } from "@/utils/validate";
 import { useForm } from "@mantine/form";
@@ -15,6 +17,8 @@ import ThumbNail from "./thumbnail";
 
 interface EditOrganizerInfoModalProps {
     organizer: Organizer,
+    /** 新增主辦方（只有 superUser / user 會用到） */
+    isNew?: boolean;
     opened: boolean;
     onClose: () => void;
     onSave: (organizer: Organizer) => void;
@@ -29,25 +33,35 @@ const linkList = [
 ]
 export default function EditOrganizerInfoDialog({
     organizer,
+    isNew = false,
     opened,
     onClose,
     onSave,
 }: EditOrganizerInfoModalProps) {
     const [buttonLoading, setButtonLoading] = useState<boolean>(false)
+    const [error, setError] = useState<string>("")
+    const { isSU, userRole } = useUser()
+    const canManage = isSU(userRole)
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const thumbnailData = useRef<any>(null);
 
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
+            id: '',
             name: '',
             thumbnail: '',
             content: '',
+            contentEn: '',
+            city: 'taipei',
+            hide: false,
+            solo: false,
             links: [],
             newLinkType: 'instagram',
             newLinkUrl: '',
         },
         validate: {
+            id: (value) => /^[a-z0-9][a-z0-9-]*$/.test(value) ? null : '只能是小寫英數與 -',
             name: (value) => value ? null : 'needed',
             content: (value) => value ? null : 'needed',
             links: {
@@ -61,12 +75,18 @@ export default function EditOrganizerInfoDialog({
 
     useEffect(() => {
         if (opened) {
+            setError('')
             form.setValues({
-                name: organizer.name,
-                thumbnail: organizer.thumbnail,
-                content: organizer.content,
+                id: organizer.id || '',
+                name: organizer.name || '',
+                thumbnail: organizer.thumbnail || '',
+                content: organizer.content || '',
+                contentEn: organizer.contentEn || '',
+                city: organizer.city || 'taipei',
+                hide: Boolean(organizer.hide),
+                solo: Boolean(organizer.solo),
                 // @ts-expect-error don't want to fix
-                links: organizer.links,
+                links: organizer.links || [],
             })
         } else {
             setPreviewUrl('')
@@ -86,19 +106,26 @@ export default function EditOrganizerInfoDialog({
             }
         })
 
-        if (nameError || contentError || linksError) return
+        const idError = isNew && form.validateField('id').hasError
+        if (idError || nameError || contentError || linksError) return
 
         try {
             setButtonLoading(true)
 
-            const thumbnailUrl = await uploadImage()
+            // 沒有選新圖片就沿用原本的縮圖（原本每次儲存都會上傳空檔案，把縮圖洗掉）
+            const thumbnailUrl = thumbnailData.current ? await uploadImage() : form.getValues().thumbnail
 
+            const values = form.getValues()
             const newFormData = {
                 ...organizer,
-                name: form.getValues().name,
+                ...(isNew && { id: values.id }),
+                name: values.name,
                 thumbnail: thumbnailUrl,
-                content: form.getValues().content,
-                links: form.getValues().links
+                content: values.content,
+                contentEn: values.contentEn,
+                links: values.links,
+                // 地區 / 隱藏 / 獨立舞者只有 superUser / user 可以改
+                ...(canManage && { city: values.city, hide: values.hide, solo: values.solo }),
             }
 
 
@@ -107,6 +134,7 @@ export default function EditOrganizerInfoDialog({
             onClose()
         } catch (e) {
             setButtonLoading(false)
+            setError(e instanceof Error ? e.message : String(e))
             console.log(e)
         }
 
@@ -156,7 +184,7 @@ export default function EditOrganizerInfoDialog({
             opened={opened}
             onClose={onClose}
             centered
-            title={<>編輯 <span className="font-bold">{organizer.name}</span></>}
+            title={isNew ? <span className="font-bold">新增主辦單位</span> : <>編輯 <span className="font-bold">{organizer.name}</span></>}
         >
             <form className="space-y-3">
                 <div className="flex justify-start items-center gap-3">
@@ -177,6 +205,13 @@ export default function EditOrganizerInfoDialog({
                         )}
                     </div>
                     <div className="flex flex-col gap-1 flex-1">
+                        {isNew && <TextInput
+                            withAsterisk
+                            label="代號（id）"
+                            description="小寫英數與 -，例如 flow-taipei。主辦方帳號的 role 要設成這個值才能編輯自己的資料"
+                            key={form.key('id')}
+                            {...form.getInputProps('id')}
+                        />}
                         <TextInput
                             withAsterisk
                             label="名稱"
@@ -194,7 +229,27 @@ export default function EditOrganizerInfoDialog({
                         key={form.key('content')}
                         {...form.getInputProps('content')}
                     />
+                    <Textarea
+                        label="描述（English）"
+                        description="沒填時英文版會顯示中文描述"
+                        rows={4}
+                        key={form.key('contentEn')}
+                        {...form.getInputProps('contentEn')}
+                    />
                 </div>
+                {canManage && (
+                    <div className="flex items-end gap-4 flex-wrap">
+                        <Select
+                            label="地區"
+                            allowDeselect={false}
+                            data={areaList.map(item => ({ value: item.id, label: item.name }))}
+                            key={form.key('city')}
+                            {...form.getInputProps('city')}
+                        />
+                        <Checkbox label="獨立舞者" key={form.key('solo')} {...form.getInputProps('solo', { type: 'checkbox' })} />
+                        <Checkbox label="隱藏（不顯示在列表）" key={form.key('hide')} {...form.getInputProps('hide', { type: 'checkbox' })} />
+                    </div>
+                )}
                 <div className="flex flex-col gap-1">
                     <Input.Label className="font-bold">連結</Input.Label>
                     {form.getValues().links.map((link: Link, index) => (
@@ -250,6 +305,7 @@ export default function EditOrganizerInfoDialog({
                         </Button>
                     </div>
                 </div>
+                {error && <Text c="red" size="sm">{error}</Text>}
                 <div className="flex justify-end items-center">
 
                     <div className="w-1/2 flex gap-3">

@@ -21,6 +21,7 @@ export default function OptionPicker({
   error,
   onCustom,
   customHint,
+  regions: onlyRegions,
 }: {
   options: PickerOption[];
   common: { region: string; values: string[] }[];
@@ -32,8 +33,10 @@ export default function OptionPicker({
   error?: React.ReactNode;
   onCustom?: (text: string) => void;
   customHint?: string;
+  /** 只顯示這些地區的分頁（預設全部） */
+  regions?: string[];
 }) {
-  const regions = [defaultRegion, ...REGIONS.filter((r) => r !== defaultRegion)];
+  const regions = [defaultRegion, ...(onlyRegions || REGIONS).filter((r) => r !== defaultRegion)];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState(defaultRegion);

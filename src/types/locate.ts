@@ -3,5 +3,4 @@ export type Location = {
     "name": string
     "city": string
     "url": string
-    "common"?: boolean
 }
