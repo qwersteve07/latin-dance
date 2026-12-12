@@ -48,3 +48,10 @@ credentials.json
 
 # 本機資料庫 / seed 暫存
 /db/seed/*.local.json
+
+# PWA build output (@ducanh2912/next-pwa)
+public/sw.js
+public/sw.js.map
+public/workbox-*.js
+public/workbox-*.js.map
+public/swe-worker-*.js

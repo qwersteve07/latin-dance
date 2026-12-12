@@ -10,6 +10,7 @@ Package manager is pnpm (`packageManager` field), though CI uses `npm ci` — ke
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint` — `next lint`
 - `pnpm db:up` / `db:migrate` / `db:seed` / `db:user <username> <password> <role>` — local Postgres (docker, port 5433), schema, seed data and accounts. See README「本機資料庫」.
+- `pnpm db:copy "<target url>"` — copy the local DB (events, organizers, users, contents) into another DB, e.g. the Vercel + Neon test site; truncates the target first. See README「測試站」.
 - `npm run release` — `commit-and-tag-version` (changelog + version bump + tag). Run on `main` when releasing; on a feature branch only bump `package.json`/`package-lock.json` if asked. The footer shows `package.json`'s version.
 
 There is no test suite. Commits are validated by commitlint via a husky `commit-msg` hook, so use Conventional Commits (`feat:`, `fix:`, `chore:` ...).
@@ -44,4 +45,4 @@ The repo belongs to `qwersteve07`, who reviews PRs (often with screenshots of UI
 
 ## Deployment
 
-The server needs `DATABASE_URL`, `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` (see `.env.example`). Pushes to `main` trigger `.github/workflows/default.yml`: build on GitHub Actions, rsync `.next/` and `public/` to a DigitalOcean droplet over SSH, then `git pull && pm2 restart 0` there.
+Test site: Vercel (`vercel.json` pins functions to `sin1`) + Neon Postgres in Singapore; use the pooled `DATABASE_URL` there (the pool is capped at 3 connections when `VERCEL` is set). The server needs `DATABASE_URL`, `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` (see `.env.example`). Pushes to `main` trigger `.github/workflows/default.yml`: build on GitHub Actions, rsync `.next/` and `public/` to a DigitalOcean droplet over SSH, then `git pull && pm2 restart 0` there.
