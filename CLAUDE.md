@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager is pnpm (`packageManager` field), though CI uses `npm ci` — keep both `pnpm-lock.yaml` and `package-lock.json` in sync when changing dependencies.
+Package manager is pnpm (`packageManager` field). `package-lock.json` is still committed — keep it in sync with `pnpm-lock.yaml` when changing dependencies.
 
 - `npm run dev` — Next.js dev server with Turbopack on **port 8000**. Keep it on 8000: the prod API rejects requests from other local ports (the page shows「讀取資料失敗」).
 - `npm run build` / `npm start` — production build / serve
@@ -45,4 +45,4 @@ The repo belongs to `qwersteve07`, who reviews PRs (often with screenshots of UI
 
 ## Deployment
 
-Test site: Vercel (`vercel.json` pins functions to `sin1`) + Neon Postgres in Singapore; use the pooled `DATABASE_URL` there (the pool is capped at 3 connections when `VERCEL` is set). The server needs `DATABASE_URL`, `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` (see `.env.example`). Pushes to `main` trigger `.github/workflows/default.yml`: build on GitHub Actions, rsync `.next/` and `public/` to a DigitalOcean droplet over SSH, then `git pull && pm2 restart 0` there.
+Vercel (`vercel.json` pins functions to `sin1`) + Neon Postgres in Singapore; Vercel builds and deploys on every push (Production Branch → production, other branches → preview). Use the pooled `DATABASE_URL` there (the pool is capped at 3 connections when `VERCEL` is set). The server needs `DATABASE_URL`, `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` (see `.env.example`); set them per environment so preview never points at the production database. There is no GitHub Actions deploy any more — the old DigitalOcean droplet (pm2) is no longer updated by pushes to `main`.
