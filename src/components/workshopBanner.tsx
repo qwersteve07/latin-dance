@@ -14,11 +14,8 @@ import { DanceType } from "@/types/danceTypes";
 import { useContents } from "@/use/use-contents";
 import { useContentEditor } from "@/use/use-content-editor";
 import { useLocalized } from "@/use/use-localized";
-import { workshopFields } from "@/const/content-fields";
-import ContentEditDrawer from "./ContentEditDrawer";
+import WorkshopDialog from "./workshop-dialog/WorkshopDialog";
 import AdminButton from "./AdminButton";
-import { useAppState } from "@/store/appState";
-import { useAppStore } from "@/store/appStore";
 
 // 過了結束日（沒填就是開始日）才從列表消失
 const isUpcoming = (ws: WorkshopContent) =>
@@ -33,8 +30,6 @@ export function WorkshopBanner() {
     const { t } = useTranslation('common')
     const { cityItems } = useContents('workshops')
     const editor = useContentEditor<WorkshopContent>()
-    const locations = useAppState(state => state.locations)
-    const currentCity = useAppStore(state => state.currentCity)
 
     const workshops = cityItems
         .filter(isUpcoming)
@@ -59,7 +54,7 @@ export function WorkshopBanner() {
                 opened={workshopModalOpened}
                 onClose={closeWorkshopModal}
             />
-            {editor.canEdit && <ContentEditDrawer collection="workshops" fields={workshopFields(locations, currentCity, editor.drawerProps.item?.locate)} title=" Workshop" {...editor.drawerProps} />}
+            {editor.canEdit && <WorkshopDialog opened={editor.drawerProps.opened} onClose={editor.drawerProps.onClose} item={editor.drawerProps.item} />}
             <div
                 className="backdrop-blur-xl relative z-10 cursor-pointer py-3
             border-b border-b-border-main hover:bg-background-fourth transition"
