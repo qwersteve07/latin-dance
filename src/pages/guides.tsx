@@ -35,10 +35,7 @@ export default function Guides() {
       <ContentEditDrawer collection="guides" fields={guideFields} title="舞會指引" {...editor.drawerProps} />
       <div className="flex justify-between items-center flex-col justify-items-center min-h-screen container mx-auto">
         <div className="w-full">
-          <div className="flex justify-between items-center gap-4">
-            <Title>{t('guides.page_title')}</Title>
-            {editor.canEdit && <AdminButton kind="add" onClick={() => editor.openCreate()} />}
-          </div>
+          <Title>{t('guides.page_title')}</Title>
           <p className="-mt-4 mb-12 font-bold">Written by Eric Chen / Kiki</p>
           {error && <p className="mb-12">{t('load_data_failed')}</p>}
           {isLoading && <div className="flex justify-center my-12"><Loading /></div>}

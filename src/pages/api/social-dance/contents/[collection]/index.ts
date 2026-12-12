@@ -7,8 +7,8 @@ import { normalizeContent, requireContentWriter } from "@/server/content";
 
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
-// 這些 collection 只能編輯既有資料，不開放新增（文章分類目前固定，不會再加）
-const NON_CREATABLE: ContentCollection[] = ["article-categories"];
+// 這些 collection 只能編輯既有資料，不開放新增（文章分類、舞會指引目前固定，不會再加）
+const NON_CREATABLE: ContentCollection[] = ["article-categories", "guides"];
 
 export default route({
     // 前台讀取：/api/social-dance/contents/workshops
