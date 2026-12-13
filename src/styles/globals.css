@@ -238,6 +238,52 @@ body {
   backdrop-filter: blur(3px) !important;
 }
 
+/* Mantine 的 disabled 按鈕固定用 light 配色（淺灰底），dark mode 會很突兀；改成保留原色、半透明 */
+.mantine-Button-root.mantine-Button-root:where(:disabled:not([data-loading]), [data-disabled]:not([data-loading])) {
+  background: var(--button-bg);
+  color: var(--button-color);
+  border: var(--button-bd);
+  opacity: 0.5;
+}
+
+/* SegmentSwitch：Mantine SegmentedControl 改用 --se-* 配色，dark mode 才會跟著 OS 切換 */
+.se-seg {
+  --sc-color: var(--se-surface);
+  --sc-label-color: var(--se-text);
+  --sc-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.se-seg .mantine-SegmentedControl-label {
+  color: var(--se-text-2);
+}
+.se-seg .mantine-SegmentedControl-label[data-active] {
+  color: var(--se-text);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .se-seg .mantine-SegmentedControl-label:not([data-active]):hover {
+    color: var(--se-text);
+  }
+}
+
+/* 地區 Chip（下拉清單頂部）：選中是實心 accent（color prop），未選中改用 --se-* 配色；不顯示 ✓，選中前後寬度一致 */
+.se-chip .mantine-Chip-label:not([data-checked]):not([data-disabled]) {
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-line-strong);
+  color: var(--se-text);
+}
+@media (hover: hover) {
+  .se-chip .mantine-Chip-label:not([data-checked]):not([data-disabled]):hover {
+    background-color: var(--se-subtle);
+  }
+}
+.se-chip .mantine-Chip-label[data-checked] {
+  padding-inline: var(--chip-padding);
+  font-weight: 700;
+}
+.se-chip .mantine-Chip-iconWrapper {
+  display: none;
+}
+
 .mantine-Modal-header,
 .mantine-Modal-content {
   background: var(--background-main) !important;

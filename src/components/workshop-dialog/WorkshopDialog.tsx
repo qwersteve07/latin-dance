@@ -1,4 +1,4 @@
-import { NumberInput, Textarea, TextInput } from "@mantine/core";
+import { Anchor, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useEffect, useMemo, useState } from "react";
@@ -16,8 +16,9 @@ import { I18nText, WorkshopContent } from "@/types/content";
 import OptionPicker, { PickerOption } from "@/components/event-dialog/OptionPicker";
 import EditableField from "@/components/event-dialog/EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "@/components/event-dialog/TimePicker";
-import { chipClass, segClass } from "@/components/event-dialog/styles";
-import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
+import SegmentSwitch from "@/components/event-dialog/SegmentSwitch";
+import ChipButton from "@/components/event-dialog/ChipButton";
+import DialogFrame, { DoneButton, FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type FieldKey = "type" | "level" | "venue" | "time";
 
@@ -45,14 +46,6 @@ type Values = {
 
 const i18n = (raw: unknown): I18nText =>
   typeof raw === "string" ? { tw: raw, en: "" } : { tw: (raw as I18nText)?.tw ?? "", en: (raw as I18nText)?.en ?? "" };
-
-function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} className="h-10 self-end rounded-lg bg-[var(--se-accent)] px-5 text-sm font-medium text-white disabled:opacity-40">
-      完成
-    </button>
-  );
-}
 
 /** Workshop 新增 / 編輯視窗，樣式與新增舞會（EventDialog）一致 */
 export default function WorkshopDialog({ opened, onClose, item }: { opened: boolean; onClose: () => void; item: WorkshopContent | null }) {
@@ -181,10 +174,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
       onClose={onClose}
       title={isNew ? "新增 Workshop" : "編輯 Workshop"}
       onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-      footer={<>
-        <FooterStatus missing={missing} error={error} />
-        <FooterActions onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing} submitLabel={isNew ? "新增 Workshop" : "儲存"} />
-      </>}
+      footer={
+        <FooterActions status={<FooterStatus missing={missing} error={error} />} onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing} submitLabel={isNew ? "新增 Workshop" : "儲存"} />
+      }
     >
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
               <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
@@ -199,9 +191,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <EditableField label="舞種" summary={values.type ? typeLabel(values.type) : ""} complete={Boolean(values.type)} open={openField === "type"} onToggle={() => toggleField("type")} error={err("type")}>
                 <div className="flex flex-wrap gap-2">
                   {TYPE_OPTIONS.map((t) => (
-                    <button type="button" key={t} aria-pressed={values.type === t} className={chipClass(values.type === t)} onClick={() => { form.setFieldValue("type", t); setOpenField(null); }}>
+                    <ChipButton key={t} on={values.type === t} onClick={() => { form.setFieldValue("type", t); setOpenField(null); }}>
                       {typeLabel(t)}
-                    </button>
+                    </ChipButton>
                   ))}
                 </div>
               </EditableField>
@@ -209,9 +201,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <EditableField label="程度" summary={LEVEL_LABELS[values.level] || ""} complete={Boolean(values.level)} open={openField === "level"} onToggle={() => toggleField("level")} error={err("level")}>
                 <div className="flex flex-wrap gap-2">
                   {danceLevel.map((l) => (
-                    <button type="button" key={l} aria-pressed={values.level === l} className={chipClass(values.level === l)} onClick={() => { form.setFieldValue("level", l); setOpenField(null); }}>
+                    <ChipButton key={l} on={values.level === l} onClick={() => { form.setFieldValue("level", l); setOpenField(null); }}>
                       {LEVEL_LABELS[l]}
-                    </button>
+                    </ChipButton>
                   ))}
                 </div>
               </EditableField>
@@ -230,7 +222,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                 <div className="flex items-center justify-between gap-3 text-[13px] text-[var(--se-text-3)]">
                   <span>只列出{cityName}的場地，要選其他地區請先切換右上角的地區；清單裡沒有的場地請到「權限管理 › 場地管理」新增。</span>
                   {values.locate && (
-                    <button type="button" className="shrink-0 text-sm text-[var(--se-text-2)] underline" onClick={() => form.setFieldValue("locate", "")}>清除</button>
+                    <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" className="shrink-0" onClick={() => form.setFieldValue("locate", "")}>清除</Anchor>
                   )}
                 </div>
               </EditableField>
@@ -244,7 +236,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   {values.startAt || values.endAt ? (
-                    <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { form.setFieldValue("startAt", ""); form.setFieldValue("endAt", ""); }}>清除時間</button>
+                    <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" onClick={() => { form.setFieldValue("startAt", ""); form.setFieldValue("endAt", ""); }}>清除時間</Anchor>
                   ) : <span />}
                   <DoneButton onClick={() => setOpenField(null)} />
                 </div>
@@ -266,11 +258,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <SectionTitle>顯示設定</SectionTitle>
               <div className="flex flex-col gap-2">
                 <Label>顯示在哪個地區</Label>
-                <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-                  {contentCityList.map((c) => (
-                    <button type="button" key={c.id} className={segClass(values.city === c.id)} onClick={() => form.setFieldValue("city", c.id)}>{c.name}</button>
-                  ))}
-                </div>
+                <SegmentSwitch value={values.city} onChange={(v) => form.setFieldValue("city", v)} data={contentCityList.map((c) => ({ value: c.id, label: c.name }))} />
                 <Hint>選「全部地區」會在每個地區都顯示</Hint>
               </div>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">

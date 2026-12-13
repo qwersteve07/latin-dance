@@ -2,6 +2,157 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.0.0](https://github.com/qwersteve07/latin-dance/compare/v2.1.0...v3.0.0) (2026-12-12)
+
+
+### ✨ Features
+
+* add .claude into gitignore ([ce582de](https://github.com/qwersteve07/latin-dance/commit/ce582dee0e7202b7e189993d589068b18767081f))
+* add add-calendar function ([1a350d0](https://github.com/qwersteve07/latin-dance/commit/1a350d072c72c416819a0787dd0ad6c6456b1f70))
+* add admin page with user and venue management tabs ([c9397d2](https://github.com/qwersteve07/latin-dance/commit/c9397d26022694ef54706818549a4591d2afb27a))
+* add bailalo saturday social template ([0193ede](https://github.com/qwersteve07/latin-dance/commit/0193ede5302116f5d6b6e66113cee58d4311a26d))
+* add beginner page ([39f9e9f](https://github.com/qwersteve07/latin-dance/commit/39f9e9f5e25a7a70b058d28b395170ed0ec179e3))
+* add BLACK HOWL to Kaohsiung locations ([e94c83d](https://github.com/qwersteve07/latin-dance/commit/e94c83d53c761efc201b2a7d2274028802300886))
+* add cuban salsa type ([da9dcfc](https://github.com/qwersteve07/latin-dance/commit/da9dcfcbe710bcddd66eee020e315aac925df7a1))
+* add custom address ([913799c](https://github.com/qwersteve07/latin-dance/commit/913799c654efc75697e8b924b4adccf092b9b1c8))
+* add fullon hotel ([8c40fc3](https://github.com/qwersteve07/latin-dance/commit/8c40fc3cdd0e0c61e0cdb57b9b0163ea1562d0f1))
+* add HD studio ([8c3eb9d](https://github.com/qwersteve07/latin-dance/commit/8c3eb9d42ddfa20a7c9f49f7e0afa4a403a918d8))
+* add language dropdown to the nav header ([0dd8801](https://github.com/qwersteve07/latin-dance/commit/0dd8801b4b699abdb2fbc398f02e85356d4c8aa0))
+* add locate mld ([788d86d](https://github.com/qwersteve07/latin-dance/commit/788d86dd73f30d24b9c02cd311dbff2fc199e2f4))
+* add location ([56cbd74](https://github.com/qwersteve07/latin-dance/commit/56cbd7412f9f9494559b2c087dc9b9ebe3ff34ec))
+* add location ([f956639](https://github.com/qwersteve07/latin-dance/commit/f9566392b0cfa9801b28966db4a7c41f24338a95))
+* add location ([a3ce0fd](https://github.com/qwersteve07/latin-dance/commit/a3ce0fdc198f33f83fc41f1c88b2c6abbb6df984))
+* add location ([d779595](https://github.com/qwersteve07/latin-dance/commit/d77959555fefaf5278aac8bdaae6bacc8e5717b5))
+* add location in taichung ([86ddbd9](https://github.com/qwersteve07/latin-dance/commit/86ddbd9ea68847964c09803ff0729c014a02c4bb))
+* add location 客家文化公園 ([687594c](https://github.com/qwersteve07/latin-dance/commit/687594cac1c445c76e279239c4c3870a306f759a))
+* add locations ([1ba8499](https://github.com/qwersteve07/latin-dance/commit/1ba84992a8375ae628c346eb5d76010c738e2170))
+* add mobile css on class model ([c504149](https://github.com/qwersteve07/latin-dance/commit/c5041497a6225486f11c07fa4ca0e892038ebab7))
+* add new locations ([9d165d8](https://github.com/qwersteve07/latin-dance/commit/9d165d8d9df2f43db6334cb1cde560bdec04d4c3))
+* add ofdance ([b7fe27f](https://github.com/qwersteve07/latin-dance/commit/b7fe27f1c7af9a8a314125feb0047c21aed5bbf0))
+* add package-lock ([4a1a45b](https://github.com/qwersteve07/latin-dance/commit/4a1a45b11fcb0156b9566abdc2dde7d3c7e0255b))
+* add taco n taps ([21c77ea](https://github.com/qwersteve07/latin-dance/commit/21c77ea9b52e9b906c8c9e667b3ee0d88289f566))
+* add tzf ([2508c1d](https://github.com/qwersteve07/latin-dance/commit/2508c1dcbfe6292b0be84a993b3b528df12d7805))
+* add workshop data ([0d411a8](https://github.com/qwersteve07/latin-dance/commit/0d411a86323a335f63e06c1c6a04d5d35e04f304))
+* add y-nest ([606c076](https://github.com/qwersteve07/latin-dance/commit/606c0763dbcbaaa14500beb7a9ffb0912156dc84))
+* add 禾康商旅 to Taichung locations ([d8293d8](https://github.com/qwersteve07/latin-dance/commit/d8293d8d8d707c95581f6c0c97369cd4d3787ce3))
+* adjust payload sent to backend ([ed589ab](https://github.com/qwersteve07/latin-dance/commit/ed589ab76145370167e8c14cd2c412d523ca37bb))
+* adjust workshop z-index ([717416c](https://github.com/qwersteve07/latin-dance/commit/717416c6880489ae3de82b235aff665d74c81278))
+* block creating article categories via the contents API ([1cf54e5](https://github.com/qwersteve07/latin-dance/commit/1cf54e52395d59290ee66453548ea37b21169056))
+* detect browser language for first-time visitors ([c8f6d40](https://github.com/qwersteve07/latin-dance/commit/c8f6d404da59cdb7a9cda618198afba0b4494e5a))
+* event templates stored in database with save-as-template ([0fbddd4](https://github.com/qwersteve07/latin-dance/commit/0fbddd4f4af38b1bc5244234f2584b87e279fc05))
+* keep the selected city in the URL for sharing ([f8e5046](https://github.com/qwersteve07/latin-dance/commit/f8e504615689786cbeacf024df58f2ea56b6f03a))
+* make thumbnail paramter ([1ce6989](https://github.com/qwersteve07/latin-dance/commit/1ce6989c3fb44b3d3afd6171dfd51af04f6f51ca))
+* manage all site content via Next.js API routes and local Postgres ([c868ee3](https://github.com/qwersteve07/latin-dance/commit/c868ee38ad48789a2e051dea7d87e8164f2735d0))
+* manage workshops in the admin page and restyle the venue editor ([9f1b8d7](https://github.com/qwersteve07/latin-dance/commit/9f1b8d7653ad1f547b034d8e637b5ed38d2f29ea))
+* move city selector into the mobile header ([2711184](https://github.com/qwersteve07/latin-dance/commit/271118491879fdbb440b51ae43979316accbee17))
+* redesign add/edit event dialog for South Taiwan ([b6fb37c](https://github.com/qwersteve07/latin-dance/commit/b6fb37c854646c6791f3d1b8a22dc7af4879a942))
+* redesign navigation menu ([e015cdb](https://github.com/qwersteve07/latin-dance/commit/e015cdbaee3ecab48c47f02bb75702646f6510d9))
+* remove adding guides ([9574ab5](https://github.com/qwersteve07/latin-dance/commit/9574ab58bf1fd7aba8d28da9118c835578a98cd6))
+* remove common venues ([f743318](https://github.com/qwersteve07/latin-dance/commit/f743318cb8b5b63ffc28f0d420f8757db72f9b30))
+* remove console ([2468109](https://github.com/qwersteve07/latin-dance/commit/24681096468e2f2884fd30c07e270c1119c1c106))
+* remove g api ([4abb19c](https://github.com/qwersteve07/latin-dance/commit/4abb19cec2b8a21b76e84905710e5091f7622ddf))
+* remove useless package ([b633b44](https://github.com/qwersteve07/latin-dance/commit/b633b44958348492eeda029ab552b3a0007a9b52))
+* reorder dance types in the event dialog ([02b9494](https://github.com/qwersteve07/latin-dance/commit/02b9494242e3d115f0b5d8b4c3c55068fda46b11))
+* replace content side drawer with the centered edit dialog ([54658c7](https://github.com/qwersteve07/latin-dance/commit/54658c75d090794fd420fb9cb52776abd5c49749))
+* restyle workshop editor to match the event dialog ([1b41a63](https://github.com/qwersteve07/latin-dance/commit/1b41a6392be3ccde00cc1aee60c3dd492d28cedd))
+* set auto year ([78caa12](https://github.com/qwersteve07/latin-dance/commit/78caa1231a5fed7b86f0bc3aeda3b33f3bebe285))
+* store venues in database with add/edit/delete page ([1915f62](https://github.com/qwersteve07/latin-dance/commit/1915f624cef55922e6058d708b9df4c60af26deb))
+* update badges ([b0d67a4](https://github.com/qwersteve07/latin-dance/commit/b0d67a48285ce4bc9f783e528d6f560f27712436))
+* update banners ([1c2eaaa](https://github.com/qwersteve07/latin-dance/commit/1c2eaaa7a8202cf3d5237399b3c0d5d210435a6e))
+* update barcade bachata night price ([2fb860a](https://github.com/qwersteve07/latin-dance/commit/2fb860ae849a64fd548888a91dabb89d101ff9b8))
+* update beginner article ([525dbe3](https://github.com/qwersteve07/latin-dance/commit/525dbe3a68897f27648fc89675bcddc63dc3b273))
+* update ci yml ([e89e1e3](https://github.com/qwersteve07/latin-dance/commit/e89e1e31d37cd8e4f26dfbdfee4e0d4429ce8a4e))
+* update common ([d144bc2](https://github.com/qwersteve07/latin-dance/commit/d144bc25191ae6df2a6fa7b962c8dfc7b5b215da))
+* update current banner ([e24a5f6](https://github.com/qwersteve07/latin-dance/commit/e24a5f6b8194497643cb3f7076d9a9cf48f1c46b))
+* update guides content ([783b932](https://github.com/qwersteve07/latin-dance/commit/783b932829a0a3abf692ba48496bdcacb621fccf))
+* update i18n ([2582c61](https://github.com/qwersteve07/latin-dance/commit/2582c61ec89e7a57abe42134357e94a71d5b7b99))
+* update ig list ([39aab08](https://github.com/qwersteve07/latin-dance/commit/39aab085f17b3f4f6057d04d2f4964f7ac23346a))
+* update location ([71eaf93](https://github.com/qwersteve07/latin-dance/commit/71eaf93eaea5d6cce16d77eb9465af01bcbbe220))
+* update location ([0fc9b23](https://github.com/qwersteve07/latin-dance/commit/0fc9b23f61846a0fc9a1b24ece6bfd1fa0e8f992))
+* update package-lock ([46a1859](https://github.com/qwersteve07/latin-dance/commit/46a1859e777cdda0169c2a17b17fb7c739b7c602))
+* update static file ([3bc30b5](https://github.com/qwersteve07/latin-dance/commit/3bc30b5ab35e768698904e48d60dc694529173cb))
+* update taichung location ([90cc0a1](https://github.com/qwersteve07/latin-dance/commit/90cc0a19d45bb5daf938f5dd4f55b5e994fbab22))
+* update tainan locate ([ac88b3e](https://github.com/qwersteve07/latin-dance/commit/ac88b3ea205258d03a726ddf866a1f2b061b1f9e))
+* update workshop ([c6d3d1f](https://github.com/qwersteve07/latin-dance/commit/c6d3d1f12a3877ca00db39ef5cb034872ff50edb))
+* update workshop ([80a4ca8](https://github.com/qwersteve07/latin-dance/commit/80a4ca886eb8d62034ce91b3d99ede7d6a3a1894))
+* update workshop ([a437b4f](https://github.com/qwersteve07/latin-dance/commit/a437b4f39e50950b281ad4a164aef2789e2eec6f))
+* update workshops ([dd8fea9](https://github.com/qwersteve07/latin-dance/commit/dd8fea98f96b33a9802a69b1e215d57f7f701f3a))
+* update workshops ([16f04c6](https://github.com/qwersteve07/latin-dance/commit/16f04c6171cd0427efe665ea4725dcf7338262a8))
+* update ws ([d7640ca](https://github.com/qwersteve07/latin-dance/commit/d7640ca0ca6c6db3fdbe9ac72d67c9e10ed45e49))
+* update ws ([7481992](https://github.com/qwersteve07/latin-dance/commit/7481992a4a43f6e575ab33bfe83e755c480d8851))
+* update ws ([a2aac34](https://github.com/qwersteve07/latin-dance/commit/a2aac34ab690df3a073befc492846a278802757a))
+* update ws ([96d085e](https://github.com/qwersteve07/latin-dance/commit/96d085ecb3545f846306eb60550705b39fd869e6))
+* update ws ([99a7167](https://github.com/qwersteve07/latin-dance/commit/99a7167a29486f0bf7758cd1b861093b51805dd4))
+* update ws ([c29534a](https://github.com/qwersteve07/latin-dance/commit/c29534aa8e6160a3b7a6d04af88a49a058f0b0f1))
+* update ws ([9914695](https://github.com/qwersteve07/latin-dance/commit/99146956d2eedfc0ec22e2b966ee84d24b088ebe))
+* update ws ([813ae91](https://github.com/qwersteve07/latin-dance/commit/813ae9174a5fde5e86f0a41a8b925dc811546cc0))
+* update ws ([5671057](https://github.com/qwersteve07/latin-dance/commit/56710571c998c070e3cbe68666c2300c83fd49e9))
+* update ws ([27e391e](https://github.com/qwersteve07/latin-dance/commit/27e391e9210c743d0fb7ab63500ed16e937e8e97))
+* update ws ([8db6863](https://github.com/qwersteve07/latin-dance/commit/8db6863da0fc9c1144d30557968458893f82c19e))
+* update ws ([b19ff8a](https://github.com/qwersteve07/latin-dance/commit/b19ff8a7b813544dc26a64542b090dfe75c4a39a))
+* update ws ([6333ad0](https://github.com/qwersteve07/latin-dance/commit/6333ad08ad368a0ca2b9225a7168f87214e92ee3))
+* update ws ([c6609fb](https://github.com/qwersteve07/latin-dance/commit/c6609fb5cc91d8a028d89ec635f8c2d76c7df3c8))
+* update ws ([ad6f78e](https://github.com/qwersteve07/latin-dance/commit/ad6f78e0933313a09895e183d4af0ad78b3ba47a))
+* update ws ([55ba881](https://github.com/qwersteve07/latin-dance/commit/55ba881d65b8e6f2562b2ab1203996e4d7c11a4b))
+* update ws ([903805d](https://github.com/qwersteve07/latin-dance/commit/903805d8d0d2eeb5484fc889d86125a37ca81f7f))
+* update ws ([dcde2b8](https://github.com/qwersteve07/latin-dance/commit/dcde2b8822ba3e8774fd879d26131112de195769))
+* update ws ([5d0709e](https://github.com/qwersteve07/latin-dance/commit/5d0709e857a500c74e87f27c89e2db0d01422a2e))
+* update ws ([3fbc6c5](https://github.com/qwersteve07/latin-dance/commit/3fbc6c5f8c4a2c6d44dfd264dcddb4b0a61792c0))
+* update ws ([45fd607](https://github.com/qwersteve07/latin-dance/commit/45fd6071ace6b229eb7096409ef5559d1fb87618))
+* update ws component ([5499e57](https://github.com/qwersteve07/latin-dance/commit/5499e57dae96942d0192850db15d4d099008408d))
+* update ws info ([bc47d7d](https://github.com/qwersteve07/latin-dance/commit/bc47d7d07c85d49ea28be37d9b5f0e2d9d1279cb))
+* update ws info ([c788dde](https://github.com/qwersteve07/latin-dance/commit/c788dde5c4908e53d4ce9de7d9d01a50dbef7744))
+* update ws panel ([bc239bf](https://github.com/qwersteve07/latin-dance/commit/bc239bfa0633beecf176456c446053ab5352c5ff))
+* use the new event dialog for every city ([0345f38](https://github.com/qwersteve07/latin-dance/commit/0345f38e4ba8e16ca7f75befd2eced582e666e5a))
+* venue picker only lists venues in the selected region ([0e95503](https://github.com/qwersteve07/latin-dance/commit/0e955033e1165bf28264b9c38820db5477bad1b8))
+* venues can be marked as common ([24f466a](https://github.com/qwersteve07/latin-dance/commit/24f466a3d3f88b9f4d0c71d616c2a4f12adefadb))
+* wip ([4b8c752](https://github.com/qwersteve07/latin-dance/commit/4b8c752b75115d6607f3a62248c9f44f08659da1))
+
+
+### 🐛 Bug Fixes
+
+* address review feedback on south event dialog ([4b78ab0](https://github.com/qwersteve07/latin-dance/commit/4b78ab05a34b1cab89c06f70057ea9d25a6e656d))
+* bundle translation files into serverless functions on vercel ([5248d6b](https://github.com/qwersteve07/latin-dance/commit/5248d6b72b3a814f477d024396e8c7786ae7c26e))
+* fix ([dc3edb2](https://github.com/qwersteve07/latin-dance/commit/dc3edb269ef67371e6db2b76431370d7cb733a59))
+* fix error hint ([dd4b1f3](https://github.com/qwersteve07/latin-dance/commit/dd4b1f31693fe585e06e1f547e37260a43e09cfd))
+* fix type ([1408fae](https://github.com/qwersteve07/latin-dance/commit/1408fae1a939024f6edc1d548bf743c8915ffb30))
+* keep template step at a fixed height while searching ([fba62ed](https://github.com/qwersteve07/latin-dance/commit/fba62ed5d3080c6aad002bbb0e00ce00df1f446d))
+* keep the nav header on one line at every width ([35b1ed4](https://github.com/qwersteve07/latin-dance/commit/35b1ed4c609c3a1153d656a600ea5db8a6930043))
+* set flow friday social template ratio to 2S:4B ([f904fdd](https://github.com/qwersteve07/latin-dance/commit/f904fdd42c64058bc57d937829e45129ec4c7d50))
+* use https for share and canonical urls ([ed6d85c](https://github.com/qwersteve07/latin-dance/commit/ed6d85c92ec05bb7187e71beabb585a631970624))
+* workshop price ([6f5ed76](https://github.com/qwersteve07/latin-dance/commit/6f5ed7686f951f73d6e0228651273690a15700e6))
+* ws banner style ([325d23b](https://github.com/qwersteve07/latin-dance/commit/325d23b0238dd7493c488912c7d5c933b78a9c7c))
+* z-index bug ([fcbb821](https://github.com/qwersteve07/latin-dance/commit/fcbb821491ee3c34abcaa4a771fffcbe7fd8a6c0))
+
+
+### 📝 Documentation
+
+* add CLAUDE.md with project guidance for Claude Code ([2ec36fb](https://github.com/qwersteve07/latin-dance/commit/2ec36fb0c63f92bcb324ea970dd4c2a8e24c8277))
+
+
+### ♻️ Code Refactoring
+
+* event location must be picked from the venue list ([3b34d69](https://github.com/qwersteve07/latin-dance/commit/3b34d69f38df95020b274af07e2fce489f742167))
+
+
+### 🔧 chore
+
+* bump version to 2.5.0 ([269a9e3](https://github.com/qwersteve07/latin-dance/commit/269a9e3328056f7349f6ba368e05c53ca3dc553f))
+* drop Mex Cafe and Jasmine Workshop from common lists ([eae6aba](https://github.com/qwersteve07/latin-dance/commit/eae6abab4c48df12b990027dd4ea4987674b76f8))
+* merge develop into local-db-api-routes ([ae52f85](https://github.com/qwersteve07/latin-dance/commit/ae52f854bb091c15a6f34c0f44feea4937c8e410))
+* prepare vercel + neon test site deployment ([cf64fec](https://github.com/qwersteve07/latin-dance/commit/cf64fec1a9038a609dcf79b6f18e7df1af571917))
+* **release:** 2.2.0 ([6c2b411](https://github.com/qwersteve07/latin-dance/commit/6c2b41145f356d4b1dc53dc5e40c6897cd059771))
+* remove digitalocean deploy workflow in favor of vercel ([31994a7](https://github.com/qwersteve07/latin-dance/commit/31994a776cb17f4877f099565a6edf0bb6fe0f8f))
+* remove past workshops ([ea15a17](https://github.com/qwersteve07/latin-dance/commit/ea15a17ceae560180abf227d7b81ed5e21d1b535))
+* sync event template seed with database ([9d30ad0](https://github.com/qwersteve07/latin-dance/commit/9d30ad0a6dd0f003b93d498546368a8325901a62))
+* trim comments to match project style ([a0f34c9](https://github.com/qwersteve07/latin-dance/commit/a0f34c92f9218c4c969dc5cf4d571b11b9e33b27))
+
+
+### 👷 CI
+
+* deploy ([ba6f5f9](https://github.com/qwersteve07/latin-dance/commit/ba6f5f99d61ec5c55d972f0e8dfbe221edb652d4))
+* go ([486af18](https://github.com/qwersteve07/latin-dance/commit/486af189f201a8172a4ac7a365e7cbcd956287a9))
+
 ## [2.2.0](https://github.com/qwersteve07/latin-dance/compare/v1.29.0...v2.2.0) (2026-04-08)
 
 

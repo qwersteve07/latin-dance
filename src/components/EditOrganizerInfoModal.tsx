@@ -1,7 +1,8 @@
 "use client";
 
+import { CancelButton, RemoveItemButton } from "@/components/dialog/DialogFrame";
 import { useState, useEffect, useRef } from "react";
-import { Plus, ImagePlus, Trash } from "lucide-react";
+import { Plus, ImagePlus } from "lucide-react";
 import {
     Link,
     LinkType,
@@ -262,13 +263,7 @@ export default function EditOrganizerInfoDialog({
                                 className="flex-1"
                                 {...form.getInputProps(`links.${index}.url`)}
                             />
-                            <Button
-                                variant="subtle"
-                                color="gray"
-                                onClick={() => form.removeListItem('links', index)}
-                            >
-                                <Trash className="h-4 w-4" />
-                            </Button>
+                            <RemoveItemButton onClick={() => form.removeListItem('links', index)} />
                         </div>
                     ))}
                     <div className="flex gap-2 mt-2">
@@ -308,11 +303,9 @@ export default function EditOrganizerInfoDialog({
                 {error && <Text c="red" size="sm">{error}</Text>}
                 <div className="flex justify-end items-center">
 
-                    <div className="w-1/2 flex gap-3">
-                        <Button fullWidth variant="outline" onClick={onClose}>
-                            取消
-                        </Button>
-                        <Button fullWidth onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
+                    <div className="flex gap-3">
+                        <CancelButton onClick={onClose} />
+                        <Button size="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </form>

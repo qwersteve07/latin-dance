@@ -1,4 +1,30 @@
+import { Button } from "@mantine/core";
 import { useEffect, useRef } from "react";
+
+/** 右側切換鈕的三種狀態：展開中（灰底）、已填（白底灰框）、待填（實心 accent） */
+const toggleVars = {
+  open: {
+    "--button-bg": "var(--se-muted)",
+    "--button-hover": "var(--se-muted-2)",
+    "--button-color": "var(--se-text-2)",
+    "--button-hover-color": "var(--se-text-2)",
+    "--button-bd": "1px solid transparent",
+  },
+  done: {
+    "--button-bg": "var(--se-surface)",
+    "--button-hover": "var(--se-subtle)",
+    "--button-color": "var(--se-text-2)",
+    "--button-hover-color": "var(--se-text-2)",
+    "--button-bd": "1px solid var(--se-line-strong)",
+  },
+  todo: {
+    "--button-bg": "var(--se-accent)",
+    "--button-hover": "var(--se-accent-strong)",
+    "--button-color": "#fff",
+    "--button-hover-color": "#fff",
+    "--button-bd": "1px solid transparent",
+  },
+};
 
 export default function EditableField({
   label,
@@ -60,18 +86,17 @@ export default function EditableField({
           {empty ? (optional ? "未指定" : "尚未選擇") : summary}
           <span className="sr-only">{complete ? "（已填）" : optional ? "（選填，未指定）" : "（未完成）"}</span>
         </div>
-        <button
+        <Button
           type="button"
+          size="sm"
+          fw={500}
+          className="shrink-0"
           onClick={(e) => { e.stopPropagation(); onToggle(); }}
           aria-expanded={open}
-          className={`h-10 shrink-0 rounded-lg px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] focus-visible:ring-offset-1 ${open
-            ? "bg-[var(--se-muted)] text-[var(--se-text-2)] hover:bg-[var(--se-muted-2)]"
-            : complete || relaxed
-              ? "border border-[var(--se-line-strong)] bg-[var(--se-surface)] text-[var(--se-text-2)] hover:bg-[var(--se-subtle)]"
-              : "bg-[var(--se-accent)] text-white hover:bg-[var(--se-accent-strong)]"}`}
+          vars={() => ({ root: open ? toggleVars.open : complete || relaxed ? toggleVars.done : toggleVars.todo })}
         >
           {open ? "收起" : complete ? "編輯" : empty ? "選擇" : "繼續選"}
-        </button>
+        </Button>
       </div>
       {error && !open && <div className="px-4 pb-3 pl-[52px] text-sm text-[var(--se-accent)]">{error}</div>}
       {open && <div className="field-open flex flex-col gap-3 border-t border-[var(--se-muted)] p-4">{children}</div>}

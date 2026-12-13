@@ -1,3 +1,4 @@
+import { UnstyledButton } from "@mantine/core";
 import { Organizer } from "@/types/organizer";
 import { User } from "lucide-react";
 import ThumbNail from "./thumbnail";
@@ -5,7 +6,8 @@ import ThumbNail from "./thumbnail";
 export function OrganizerCard({ organizer, isSelected, onClick }: { organizer: Organizer, isSelected: boolean, onClick: () => void }) {
 
     return (
-        <button
+        <UnstyledButton
+            unstyled
             type="button"
             onClick={onClick}
             className={`w-full rounded-lg border border-border-third p-2.5 
@@ -24,6 +26,6 @@ export function OrganizerCard({ organizer, isSelected, onClick }: { organizer: O
                     {organizer.name}{organizer.solo && <User className="text-gray-500" />}
                 </span>
             </div>
-        </button >
+        </UnstyledButton>
     )
 }
