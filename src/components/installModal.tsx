@@ -1,4 +1,5 @@
 import { Button, Modal } from "@mantine/core"
+import { CancelButton } from "@/components/dialog/DialogFrame";
 import { useTranslation } from "react-i18next"
 
 const InstallModal = ({ opened, onConfirm, onCancel, onClose }: { opened: boolean, onConfirm: () => void, onCancel: () => void, onClose: () => void }) => {
@@ -17,12 +18,12 @@ const InstallModal = ({ opened, onConfirm, onCancel, onClose }: { opened: boolea
         >
             <p className="mb-4">{t('a2hs.description')}</p>
             <div className="flex justify-between items-center">
-                <Button onClick={onConfirm}>
+                <Button size="md" radius="md" onClick={onConfirm}>
                     {t('a2hs.confirm')}
                 </Button>
-                <Button variant="outline" onClick={onCancel}>
+                <CancelButton onClick={onCancel}>
                     {t('a2hs.cancel')}
-                </Button>
+                </CancelButton>
 
             </div>
         </Modal >

@@ -29,7 +29,7 @@ const SOURCE_OPTIONS: { value: "template" | "blank"; label: string }[] = [
   { value: "blank", label: "全新" },
 ];
 import ChipButton from "./ChipButton";
-import { DialogCloseButton, DoneButton, actionIconVars, outlineButtonVars } from "@/components/dialog/DialogFrame";
+import { CancelButton, DialogCloseButton, DoneButton, actionIconVars, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
@@ -566,7 +566,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                     存為模板
                   </Button>
                 )}
-                <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={onClose}>取消</Button>
+                <CancelButton onClick={onClose} />
                 <Button type="submit" size="md" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
                   {id ? "儲存" : "新增舞會"}
                 </Button>

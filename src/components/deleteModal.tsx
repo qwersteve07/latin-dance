@@ -1,4 +1,5 @@
 import { Button, Group, Modal } from "@mantine/core"
+import { CancelButton } from "@/components/dialog/DialogFrame";
 
 const DeleteEventModal = ({ opened, onClose, onDelete }: { opened: boolean, onClose: () => void, onDelete: () => void }) => {
 
@@ -12,8 +13,8 @@ const DeleteEventModal = ({ opened, onClose, onDelete }: { opened: boolean, onCl
         >
             確定移除此活動？
             <Group mt="xl" justify="space-between">
-                <Button variant="outline" onClick={onClose}>取消</Button>
-                <Button onClick={onDelete}>確定</Button>
+                <CancelButton onClick={onClose} />
+                <Button size="md" radius="md" onClick={onDelete}>確定</Button>
             </Group>
         </Modal>
     )

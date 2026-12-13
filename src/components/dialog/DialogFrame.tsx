@@ -1,4 +1,4 @@
-import { ActionIcon, Button, Modal } from "@mantine/core";
+import { ActionIcon, Button, ButtonProps, ElementProps, Modal } from "@mantine/core";
 import { X } from "lucide-react";
 import { useMediaQuery } from "@mantine/hooks";
 import { FormEvent, ReactNode, useState } from "react";
@@ -123,6 +123,15 @@ export function DialogCloseButton({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** 全站共用的「取消」鈕：白底灰框、md，配色跟著 --se-* 走 */
+export function CancelButton({ children = "取消", ...props }: ButtonProps & ElementProps<"button", keyof ButtonProps>) {
+  return (
+    <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} {...props}>
+      {children}
+    </Button>
+  );
+}
+
 /** 展開欄位裡的「完成」鈕（收合欄位用） */
 export function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return (
@@ -163,7 +172,7 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
             {confirming ? "確定刪除？" : "刪除"}
           </Button>
         )}
-        <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={onClose}>取消</Button>
+        <CancelButton onClick={onClose} />
         <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
           {submitLabel}
         </Button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { CancelButton } from "@/components/dialog/DialogFrame";
 import { useState, useEffect, useRef } from "react";
 import { Plus, ImagePlus, Trash } from "lucide-react";
 import {
@@ -295,10 +296,8 @@ export default function EditOrganizerInfoDialog({
                         <div></div>
                     }
                     <div className="w-1/2 flex gap-3">
-                        <Button fullWidth variant="outline" onClick={onClose}>
-                            取消
-                        </Button>
-                        <Button fullWidth onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
+                        <CancelButton fullWidth onClick={onClose} />
+                        <Button fullWidth size="md" radius="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </form>
