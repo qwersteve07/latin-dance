@@ -1,4 +1,4 @@
-import { Modal } from "@mantine/core";
+import { Button, Modal } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { FormEvent, ReactNode, useState } from "react";
 
@@ -113,9 +113,9 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
           </button>
         )}
         <button type="button" onClick={onClose} className={outlineBtn}>取消</button>
-        <button type="submit" disabled={saving} className={`h-12 rounded-xl px-7 text-base font-medium text-white ${missing ? "bg-[var(--se-accent-disabled)]" : "bg-[var(--se-accent)]"} disabled:opacity-60`}>
-          {saving ? "儲存中…" : submitLabel}
-        </button>
+        <Button type="submit" size="lg" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+          {submitLabel}
+        </Button>
       </div>
     </div>
   );

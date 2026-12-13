@@ -1,4 +1,4 @@
-import { Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useMediaQuery } from "@mantine/hooks";
@@ -450,9 +450,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
               <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
-              <button type="button" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)} className="h-12 rounded-xl bg-[var(--se-accent)] px-6 text-base font-medium text-white disabled:opacity-50">
+              <Button type="button" size="lg" radius="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
                 套用範本
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -565,9 +565,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                   </button>
                 )}
                 <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
-                <button type="submit" disabled={loading} className={`h-12 rounded-xl px-7 text-base font-medium text-white ${missing ? "bg-[var(--se-accent-disabled)]" : "bg-[var(--se-accent)]"} disabled:opacity-60`}>
-                  {loading ? "儲存中…" : id ? "儲存" : "新增舞會"}
-                </button>
+                <Button type="submit" size="lg" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+                  {id ? "儲存" : "新增舞會"}
+                </Button>
               </div>
             </div>
           </form>
