@@ -1,8 +1,8 @@
 "use client";
 
-import { CancelButton } from "@/components/dialog/DialogFrame";
+import { CancelButton, RemoveItemButton } from "@/components/dialog/DialogFrame";
 import { useState, useEffect } from "react";
-import { Plus, Trash, Menu } from "lucide-react";
+import { Plus, Menu } from "lucide-react";
 import {
     DanceClass,
     Organizer,
@@ -139,13 +139,7 @@ export default function EditOrganizerClassesDialog({
                                     {...form.getInputProps(`classes.${index}.level`)}
                                 />
                             </div>
-                            <Button
-                                variant="subtle"
-                                color="gray"
-                                onClick={() => form.removeListItem('classes', index)}
-                            >
-                                <Trash className="h-4 w-4 max-md:mr-2" /><span className="hidden max-md:block">刪除</span>
-                            </Button>
+                            <RemoveItemButton onClick={() => form.removeListItem('classes', index)} />
                         </div>
                     ))}
                 </ReactSortable>

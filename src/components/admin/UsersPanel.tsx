@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import useSWR from "swr";
-import { CancelButton } from "@/components/dialog/DialogFrame";
+import { CancelButton, DeleteButton } from "@/components/dialog/DialogFrame";
 import { Badge, Button, Modal, PasswordInput, Select, Table, Text, TextInput } from "@mantine/core";
 import Loading from "@/components/loading";
 import AdminButton from "@/components/AdminButton";
@@ -179,8 +179,8 @@ function UserModal({ editing, myId, roleOptions, onClose, onSaved }: {
                 {message && <Text size="sm" c="red">{message}</Text>}
                 <div className="flex items-center justify-between gap-3">
                     {isEdit ? (
-                        <Button variant="subtle" color="red" onClick={handleDelete} disabled={isSelf || saving}
-                            title={isSelf ? "不能刪除自己的帳號" : undefined}>刪除帳號</Button>
+                        <DeleteButton onClick={handleDelete} disabled={isSelf || saving}
+                            title={isSelf ? "不能刪除自己的帳號" : undefined}>刪除帳號</DeleteButton>
                     ) : <span />}
                     <div className="flex gap-3">
                         <CancelButton onClick={onClose} />

@@ -14,6 +14,7 @@ import {
 import { getHost } from "@/utils/getHost";
 import { getLocate, getLocateLink } from "@/utils/getLocate";
 import { Button, Modal } from "@mantine/core";
+import { DeleteButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
 import OuterLink from "./outerLink";
 import { useDay } from "@/use/use-day";
 import DanceTypeBadge from "./danceTypeBadge";
@@ -154,41 +155,30 @@ const EventModal = ({
         {onOpenEditModal && isLogin && isUserEvent() && (
           <div className="col-span-2 flex justify-end items-center gap-3">
             <Button
-              radius={20}
-              variant="outline"
-              size="compact-sm"
+              size="md"
+              radius="md"
+              variant="default"
+              vars={outlineButtonVars()}
+              leftSection={<Copy size={16} />}
               onClick={() => {
                 onOpenEditModal("", { ...data, date: null, eventDate: null });
               }}
             >
-              <div className="flex justify-center items-center gap-1">
-                <Copy size={13} />
-                複製
-              </div>
+              複製
             </Button>
             <Button
-              radius={20}
-              size="compact-sm"
+              size="md"
+              radius="md"
+              leftSection={<Edit size={16} />}
               onClick={() => {
                 onOpenEditModal(data.id as string);
               }}
             >
-              <div className="flex justify-center items-center gap-1">
-                <Edit size={13} />
-                編輯
-              </div>
+              編輯
             </Button>
-            <Button
-              color="red"
-              radius={20}
-              size="compact-sm"
-              onClick={onOpenDeleteModal}
-            >
-              <div className="flex justify-center items-center gap-1">
-                <Trash2 size={13} />
-                刪除
-              </div>
-            </Button>
+            <DeleteButton leftSection={<Trash2 size={16} />} onClick={onOpenDeleteModal}>
+              刪除
+            </DeleteButton>
           </div>
         )}
       </div>

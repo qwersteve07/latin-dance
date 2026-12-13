@@ -1,5 +1,5 @@
 import { ActionIcon, Button, ButtonProps, ElementProps, Modal } from "@mantine/core";
-import { X } from "lucide-react";
+import { Trash, X } from "lucide-react";
 import { useMediaQuery } from "@mantine/hooks";
 import { FormEvent, ReactNode, useState } from "react";
 
@@ -132,6 +132,38 @@ export function CancelButton({ children = "取消", ...props }: ButtonProps & El
   );
 }
 
+/** 刪除整筆資料（活動、帳號、場地…）：紅字外框；confirming 時變實心紅（兩段式確認用） */
+export function DeleteButton({ children = "刪除", confirming = false, ...props }: ButtonProps & ElementProps<"button", keyof ButtonProps> & { confirming?: boolean }) {
+  return (
+    <Button
+      type="button"
+      size="md"
+      radius="md"
+      {...(confirming ? { color: "var(--se-accent)" } : { variant: "default", vars: outlineButtonVars("var(--se-accent)") })}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
+}
+
+/** 刪除列表裡的單一項目（連結、課程…）：灰色垃圾桶，hover 變紅；高度同 Mantine 預設輸入框 */
+export function RemoveItemButton({ onClick, label = "刪除" }: { onClick: () => void; label?: string }) {
+  return (
+    <ActionIcon
+      aria-label={label}
+      title={label}
+      size="input-sm"
+      radius="md"
+      variant="subtle"
+      vars={actionIconVars({ color: "var(--se-text-3)", hoverColor: "var(--se-accent)", hover: "var(--se-muted)" })}
+      onClick={onClick}
+    >
+      <Trash className="h-4 w-4" aria-hidden="true" />
+    </ActionIcon>
+  );
+}
+
 /** 展開欄位裡的「完成」鈕（收合欄位用） */
 export function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return (
@@ -158,19 +190,14 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
       {confirming && deleteHint && <span className="max-w-md text-right text-[13px] text-[var(--se-text-3)]">{deleteHint}</span>}
       <div className="flex gap-3 max-sm:flex-wrap max-sm:justify-end">
         {onDelete && (
-          <Button
-            type="button"
-            size="md"
-            radius="md"
+          <DeleteButton
+            confirming={confirming}
             disabled={saving}
             onClick={() => (confirming ? onDelete() : setConfirming(true))}
             onBlur={() => setConfirming(false)}
-            {...(confirming
-              ? { color: "var(--se-accent)" }
-              : { variant: "default", vars: outlineButtonVars("var(--se-accent)") })}
           >
             {confirming ? "確定刪除？" : "刪除"}
-          </Button>
+          </DeleteButton>
         )}
         <CancelButton onClick={onClose} />
         <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
