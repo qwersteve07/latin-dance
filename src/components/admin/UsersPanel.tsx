@@ -184,7 +184,7 @@ function UserModal({ editing, myId, roleOptions, onClose, onSaved }: {
                     ) : <span />}
                     <div className="flex gap-3">
                         <CancelButton onClick={onClose} />
-                        <Button size="md" radius="md" onClick={handleSave} loading={saving}>儲存</Button>
+                        <Button size="md" onClick={handleSave} loading={saving}>儲存</Button>
                     </div>
                 </div>
             </div>

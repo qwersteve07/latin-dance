@@ -1,6 +1,6 @@
 import "@/styles/globals.css";
 import "@mantine/core/styles.css";
-import { MantineProvider } from "@mantine/core";
+import { ActionIcon, Button, MantineProvider, SegmentedControl, createTheme } from "@mantine/core";
 import Layout from "@/components/layout";
 import Script from 'next/script';
 import type { AppProps } from 'next/app'
@@ -125,7 +125,7 @@ function App({ Component, pageProps }: AppProps) {
 					]
 				}}
 			/>
-			<MantineProvider theme={{ primaryColor: 'red' }}>
+			<MantineProvider theme={theme}>
 				<CookiesProvider>
 					<Layout>
 						<Component {...pageProps} />
@@ -135,5 +135,15 @@ function App({ Component, pageProps }: AppProps) {
 		</>
 	);
 }
+
+// 按鈕類元件統一用 md 圓角（8px）；Chip 不跟 theme，維持膠囊形
+const theme = createTheme({
+	primaryColor: 'red',
+	components: {
+		Button: Button.extend({ defaultProps: { radius: 'md' } }),
+		ActionIcon: ActionIcon.extend({ defaultProps: { radius: 'md' } }),
+		SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: 'md' } }),
+	},
+});
 
 export default appWithTranslation(App)

@@ -160,7 +160,6 @@ const EventModal = ({
             <div className="flex items-center gap-3">
               <Button
                 size="md"
-                radius="md"
                 variant="default"
                 vars={outlineButtonVars()}
                 leftSection={<Copy size={16} />}
@@ -172,7 +171,6 @@ const EventModal = ({
               </Button>
               <Button
                 size="md"
-                radius="md"
                 leftSection={<Edit size={16} />}
                 onClick={() => {
                   onOpenEditModal(data.id as string);

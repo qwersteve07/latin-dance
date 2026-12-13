@@ -24,7 +24,6 @@ export default function ChipButton({ on, ...props }: Props) {
     <Button
       type="button"
       size="md"
-      radius="md"
       variant="default"
       fw={on ? 700 : 400}
       aria-pressed={on}

@@ -14,7 +14,7 @@ const DeleteEventModal = ({ opened, onClose, onDelete }: { opened: boolean, onCl
             確定移除此活動？
             <Group mt="xl" justify="space-between">
                 <CancelButton onClick={onClose} />
-                <Button size="md" radius="md" onClick={onDelete}>確定</Button>
+                <Button size="md" onClick={onDelete}>確定</Button>
             </Group>
         </Modal>
     )

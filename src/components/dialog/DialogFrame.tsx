@@ -112,7 +112,6 @@ export function DialogCloseButton({ onClose }: { onClose: () => void }) {
       <ActionIcon
         aria-label="關閉"
         size="xl"
-        radius="md"
         variant="default"
         vars={actionIconVars({ bg: "var(--se-surface)", border: "1px solid var(--se-line)" })}
         onClick={onClose}
@@ -126,7 +125,7 @@ export function DialogCloseButton({ onClose }: { onClose: () => void }) {
 /** 全站共用的「取消」鈕：白底灰框、md，配色跟著 --se-* 走 */
 export function CancelButton({ children = "取消", ...props }: ButtonProps & ElementProps<"button", keyof ButtonProps>) {
   return (
-    <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} {...props}>
+    <Button type="button" size="md" variant="default" vars={outlineButtonVars()} {...props}>
       {children}
     </Button>
   );
@@ -138,7 +137,6 @@ export function DeleteButton({ children = "刪除", confirming = false, ...props
     <Button
       type="button"
       size="md"
-      radius="md"
       {...(confirming ? { color: "var(--se-accent)" } : { variant: "default", vars: outlineButtonVars("var(--se-accent)") })}
       {...props}
     >
@@ -154,7 +152,6 @@ export function RemoveItemButton({ onClick, label = "刪除" }: { onClick: () =>
       aria-label={label}
       title={label}
       size="input-sm"
-      radius="md"
       variant="subtle"
       vars={actionIconVars({ color: "var(--se-text-3)", hoverColor: "var(--se-accent)", hover: "var(--se-muted)" })}
       onClick={onClick}
@@ -167,7 +164,7 @@ export function RemoveItemButton({ onClick, label = "刪除" }: { onClick: () =>
 /** 展開欄位裡的「完成」鈕（收合欄位用） */
 export function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   return (
-    <Button type="button" size="sm" radius="md" color="var(--se-accent)" className="self-end" onClick={onClick} disabled={disabled}>
+    <Button type="button" size="sm" color="var(--se-accent)" className="self-end" onClick={onClick} disabled={disabled}>
       完成
     </Button>
   );
@@ -206,7 +203,7 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
       </div>
       <div className="ml-auto flex shrink-0 gap-3">
         <CancelButton onClick={onClose} />
-        <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+        <Button type="submit" size="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
           {submitLabel}
         </Button>
       </div>

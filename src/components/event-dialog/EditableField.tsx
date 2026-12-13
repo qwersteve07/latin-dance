@@ -89,7 +89,6 @@ export default function EditableField({
         <Button
           type="button"
           size="sm"
-          radius="md"
           fw={500}
           className="shrink-0"
           onClick={(e) => { e.stopPropagation(); onToggle(); }}

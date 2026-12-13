@@ -123,7 +123,6 @@ export default function Navigator() {
         <Button
           aria-label="Language / 語言"
           size="sm"
-          radius="sm"
           variant="default"
           fw={700}
           px={10}

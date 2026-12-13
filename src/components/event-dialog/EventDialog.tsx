@@ -440,7 +440,6 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                         aria-label={`刪除模板 ${t.title}`}
                         title="刪除模板"
                         size="lg"
-                        radius="md"
                         variant="subtle"
                         vars={actionIconVars({ color: "var(--se-text-3)", hoverColor: "var(--se-accent)", hover: "var(--se-muted)" })}
                         onClick={() => handleDeleteTemplate(t)}
@@ -455,7 +454,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
               <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</Anchor>
-              <Button type="button" size="md" radius="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
+              <Button type="button" size="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
                 套用範本
               </Button>
             </div>
@@ -562,12 +561,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               </div>
               <div className="flex shrink-0 gap-3 max-sm:flex-wrap max-sm:justify-end">
                 {!id && (
-                  <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={handleSaveTemplate} loading={templateSaving}>
+                  <Button type="button" size="md" variant="default" vars={outlineButtonVars()} onClick={handleSaveTemplate} loading={templateSaving}>
                     存為模板
                   </Button>
                 )}
                 <CancelButton onClick={onClose} />
-                <Button type="submit" size="md" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+                <Button type="submit" size="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
                   {id ? "儲存" : "新增舞會"}
                 </Button>
               </div>

@@ -305,7 +305,7 @@ export default function EditOrganizerInfoDialog({
 
                     <div className="flex gap-3">
                         <CancelButton onClick={onClose} />
-                        <Button size="md" radius="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
+                        <Button size="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </form>

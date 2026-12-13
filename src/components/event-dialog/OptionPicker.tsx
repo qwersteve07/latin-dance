@@ -144,7 +144,6 @@ export default function OptionPicker({
               <ActionIcon
                 aria-label="展開清單"
                 size="xl"
-                radius="md"
                 variant="subtle"
                 vars={actionIconVars()}
                 onClick={() => (open ? setOpen(false) : openDropdown())}

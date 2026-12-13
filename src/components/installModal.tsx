@@ -18,7 +18,7 @@ const InstallModal = ({ opened, onConfirm, onCancel, onClose }: { opened: boolea
         >
             <p className="mb-4">{t('a2hs.description')}</p>
             <div className="flex justify-between items-center">
-                <Button size="md" radius="md" onClick={onConfirm}>
+                <Button size="md" onClick={onConfirm}>
                     {t('a2hs.confirm')}
                 </Button>
                 <CancelButton onClick={onCancel}>

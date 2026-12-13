@@ -14,7 +14,6 @@ export default function SegmentSwitch<T extends string>({ value, onChange, data,
     <SegmentedControl
       className="se-seg self-start"
       size="md"
-      radius="md"
       value={value}
       onChange={(v) => onChange(v as T)}
       data={data}
