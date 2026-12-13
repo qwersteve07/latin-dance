@@ -174,10 +174,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
       onClose={onClose}
       title={isNew ? "新增 Workshop" : "編輯 Workshop"}
       onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-      footer={<>
-        <FooterStatus missing={missing} error={error} />
-        <FooterActions onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing} submitLabel={isNew ? "新增 Workshop" : "儲存"} />
-      </>}
+      footer={
+        <FooterActions status={<FooterStatus missing={missing} error={error} />} onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing} submitLabel={isNew ? "新增 Workshop" : "儲存"} />
+      }
     >
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
               <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />

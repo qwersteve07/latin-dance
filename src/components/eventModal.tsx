@@ -153,32 +153,34 @@ const EventModal = ({
           </>
         )}
         {onOpenEditModal && isLogin && isUserEvent() && (
-          <div className="col-span-2 flex justify-end items-center gap-3">
-            <Button
-              size="md"
-              radius="md"
-              variant="default"
-              vars={outlineButtonVars()}
-              leftSection={<Copy size={16} />}
-              onClick={() => {
-                onOpenEditModal("", { ...data, date: null, eventDate: null });
-              }}
-            >
-              複製
-            </Button>
-            <Button
-              size="md"
-              radius="md"
-              leftSection={<Edit size={16} />}
-              onClick={() => {
-                onOpenEditModal(data.id as string);
-              }}
-            >
-              編輯
-            </Button>
+          <div className="col-span-2 flex justify-between items-center gap-3">
             <DeleteButton leftSection={<Trash2 size={16} />} onClick={onOpenDeleteModal}>
               刪除
             </DeleteButton>
+            <div className="flex items-center gap-3">
+              <Button
+                size="md"
+                radius="md"
+                variant="default"
+                vars={outlineButtonVars()}
+                leftSection={<Copy size={16} />}
+                onClick={() => {
+                  onOpenEditModal("", { ...data, date: null, eventDate: null });
+                }}
+              >
+                複製
+              </Button>
+              <Button
+                size="md"
+                radius="md"
+                leftSection={<Edit size={16} />}
+                onClick={() => {
+                  onOpenEditModal(data.id as string);
+                }}
+              >
+                編輯
+              </Button>
+            </div>
           </div>
         )}
       </div>

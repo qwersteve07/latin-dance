@@ -173,8 +173,8 @@ export function DoneButton({ onClick, disabled }: { onClick: () => void; disable
   );
 }
 
-/** 底部右側：（編輯時）刪除、取消、送出 */
-export function FooterActions({ onClose, onDelete, saving, missing, submitLabel, deleteHint }: {
+/** 底部按鈕列：左邊（編輯時）刪除 + 狀態，右邊取消、送出 */
+export function FooterActions({ onClose, onDelete, saving, missing, submitLabel, deleteHint, status }: {
   onClose: () => void;
   /** 有傳才顯示刪除；要按兩次（第二次是「確定刪除？」） */
   onDelete?: () => Promise<void> | void;
@@ -183,14 +183,17 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
   submitLabel: string;
   /** 按下第一次刪除後顯示的提醒 */
   deleteHint?: string;
+  /** 左側的狀態文字（通常是 FooterStatus），放在刪除鈕右邊 */
+  status?: ReactNode;
 }) {
   const [confirming, setConfirming] = useState(false);
   return (
-    <div className="flex shrink-0 flex-col items-end gap-2">
-      {confirming && deleteHint && <span className="max-w-md text-right text-[13px] text-[var(--se-text-3)]">{deleteHint}</span>}
-      <div className="flex gap-3 max-sm:flex-wrap max-sm:justify-end">
+    <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      {confirming && deleteHint && <span className="basis-full text-[13px] text-[var(--se-text-3)]">{deleteHint}</span>}
+      <div className="flex min-w-0 items-center gap-4">
         {onDelete && (
           <DeleteButton
+            className="shrink-0"
             confirming={confirming}
             disabled={saving}
             onClick={() => (confirming ? onDelete() : setConfirming(true))}
@@ -199,6 +202,9 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
             {confirming ? "確定刪除？" : "刪除"}
           </DeleteButton>
         )}
+        {status}
+      </div>
+      <div className="ml-auto flex shrink-0 gap-3">
         <CancelButton onClick={onClose} />
         <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
           {submitLabel}

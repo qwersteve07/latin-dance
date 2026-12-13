@@ -198,11 +198,10 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
             size={fields.some(f => f.type === "i18n" && f.multiline) ? 760 : 680}
             title={`${isNew ? "新增" : "編輯"}${title}`}
             onSubmit={e => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-            footer={<>
-                <FooterStatus missing={missing} error={error} />
-                <FooterActions onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing}
+            footer={
+                <FooterActions status={<FooterStatus missing={missing} error={error} />} onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing}
                     submitLabel={isNew ? `新增${title}` : "儲存"} deleteHint={deleteHint} />
-            </>}
+            }
         >
             {fields.map(renderField)}
 

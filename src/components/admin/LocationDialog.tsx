@@ -103,9 +103,8 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
       size={640}
       title={isNew ? "新增場地" : "編輯場地"}
       onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-      footer={<>
-        <FooterStatus missing={missing} error={error} />
-        <FooterActions
+      footer={
+        <FooterActions status={<FooterStatus missing={missing} error={error} />}
           onClose={onClose}
           onDelete={isNew ? undefined : handleDelete}
           saving={saving}
@@ -113,7 +112,7 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
           submitLabel={isNew ? "新增場地" : "儲存"}
           deleteHint="刪除後選單裡就不會出現這個場地；已經使用這個場地的活動會保留原本的名稱與城市，不受影響。"
         />
-      </>}
+      }
     >
       <TextInput label={<Label required>場地名稱</Label>} placeholder="例如 Flow Taipei" size="lg" radius={10} {...form.getInputProps("name")} error={err("name")} />
 
