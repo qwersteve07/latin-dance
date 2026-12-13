@@ -1,4 +1,4 @@
-import { ActionIcon, Anchor, Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Checkbox, UnstyledButton, Modal, Textarea, TextInput } from "@mantine/core";
 import { ChevronLeft, X } from "lucide-react";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
@@ -372,22 +372,22 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               {header("新增舞會", "要從既有的範本開始，還是填一個全新的？")}
             </div>
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-              <button type="button" onClick={() => setStep("template")} disabled={templates.length === 0} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--se-line)] disabled:hover:bg-[var(--se-surface)]">
+              <UnstyledButton unstyled type="button" onClick={() => setStep("template")} disabled={templates.length === 0} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--se-line)] disabled:hover:bg-[var(--se-surface)]">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--se-muted)] text-[var(--se-text)] transition-colors group-hover:bg-[var(--se-accent)] group-hover:text-white group-focus-visible:bg-[var(--se-accent)] group-focus-visible:text-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="16" rx="2" /><path d="M8 7h5M8 11h5" /><path d="M20 8v11a2 2 0 0 1-2 2H9" /></svg>
                 </span>
                 <span className="text-[19px] font-bold">從範本匯入</span>
                 <span className="text-sm leading-relaxed text-[var(--se-text-3)]">固定的舞會選一下就好，名稱、主辦、場地、時間會先幫你帶好，之後都還能改。</span>
                 <span className="text-[13px] font-medium text-[var(--se-text-2)] transition-colors group-hover:text-[var(--se-accent)] group-focus-visible:text-[var(--se-accent)]">{templates.length ? `${templates.length} 個範本 →` : "還沒有你的範本"}</span>
-              </button>
-              <button type="button" onClick={() => { resetToBlank(true); setStep("form"); }} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none">
+              </UnstyledButton>
+              <UnstyledButton unstyled type="button" onClick={() => { resetToBlank(true); setStep("form"); }} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--se-muted)] text-[var(--se-text)] transition-colors group-hover:bg-[var(--se-accent)] group-hover:text-white group-focus-visible:bg-[var(--se-accent)] group-focus-visible:text-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                 </span>
                 <span className="text-[19px] font-bold">全新舞會</span>
                 <span className="text-sm leading-relaxed text-[var(--se-text-3)]">特別場、新場地、第一次辦的活動，從空白表單開始填。</span>
                 <span className="text-[13px] font-medium text-[var(--se-text-2)] transition-colors group-hover:text-[var(--se-accent)] group-focus-visible:text-[var(--se-accent)]">空白表單 →</span>
-              </button>
+              </UnstyledButton>
             </div>
             <div className="border-t border-[var(--se-muted)] pt-4 text-[13px] text-[var(--se-text-3)]">選錯了也沒關係，進到表單後上方可以隨時切換「範本 / 全新」。</div>
           </div>
@@ -423,7 +423,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                 const on = key === pickedKey;
                 return (
                   <div key={key} className="relative">
-                  <button type="button" onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${canManageTemplate(t) ? "pr-14" : ""} ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
+                  <UnstyledButton unstyled type="button" onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${canManageTemplate(t) ? "pr-14" : ""} ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
                     <span className={`mt-1 h-[22px] w-[22px] shrink-0 rounded-full bg-[var(--se-surface)] ${on ? "border-[7px] border-[var(--se-accent)]" : "border-2 border-[var(--se-line-dashed)]"}`} />
                     <span className="flex flex-1 flex-col gap-2.5">
                       <span className="text-lg font-bold">{t.title}</span>
@@ -433,7 +433,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                         <span className="flex flex-col gap-0.5"><span className="text-xs text-[var(--se-text-3)]">時間</span>{t.startAt} – {formatEnd(t.startAt, t.endAt)}</span>
                       </span>
                     </span>
-                  </button>
+                  </UnstyledButton>
                   {canManageTemplate(t) && (
                     <div className="absolute right-3 top-3">
                       <ActionIcon

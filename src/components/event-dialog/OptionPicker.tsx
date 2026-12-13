@@ -1,4 +1,4 @@
-import { ActionIcon, Chip, Popover } from "@mantine/core";
+import { ActionIcon, Chip, Popover, UnstyledButton } from "@mantine/core";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { actionIconVars } from "@/components/dialog/DialogFrame";
 import { useMemo, useRef, useState } from "react";
@@ -177,7 +177,7 @@ export default function OptionPicker({
             )}
             <div className="max-h-[264px] min-h-0 flex-1 overflow-y-auto p-1.5">
               {rows.map((o) => (
-                <button
+                <UnstyledButton unstyled
                   type="button"
                   key={o.value}
                   onClick={() => pick(o.value)}
@@ -185,26 +185,26 @@ export default function OptionPicker({
                 >
                   <span>{o.label}</span>
                   {q && <span className="shrink-0 text-xs font-normal text-[var(--se-text-3)]">{regionName(o.region)}</span>}
-                </button>
+                </UnstyledButton>
               ))}
               {rows.length === 0 && !canCustom && (
                 <div className="p-4 text-sm text-[var(--se-text-3)]">{q ? `找不到「${query}」` : `${regionName(region)}目前沒有登記的${noun}`}</div>
               )}
               {canCustom && rows.length === 0 && (
-                <button type="button" onClick={useCustom} className="flex w-full items-start gap-3 rounded-lg bg-[var(--se-accent-soft)] p-3 text-left outline-none hover:bg-[var(--se-accent-soft-2)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
+                <UnstyledButton unstyled type="button" onClick={useCustom} className="flex w-full items-start gap-3 rounded-lg bg-[var(--se-accent-soft)] p-3 text-left outline-none hover:bg-[var(--se-accent-soft-2)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
                   <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--se-accent)] text-lg leading-none text-white">+</span>
                   <span className="flex flex-col gap-0.5">
                     <span className="text-[15px] font-bold text-[var(--se-text)]">使用「{query.trim()}」</span>
                     {customHint && <span className="text-[13px] text-[var(--se-text-3)]">{customHint}</span>}
                   </span>
-                </button>
+                </UnstyledButton>
               )}
             </div>
             {canCustom && rows.length > 0 && (
-              <button type="button" onClick={useCustom} className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--se-muted-2)] px-4 py-3 text-left text-sm text-[var(--se-text-3)] outline-none hover:bg-[var(--se-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
+              <UnstyledButton unstyled type="button" onClick={useCustom} className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--se-muted-2)] px-4 py-3 text-left text-sm text-[var(--se-text-3)] outline-none hover:bg-[var(--se-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--se-ring)]">
                 <span>+ 直接使用「{query.trim()}」當作{noun}</span>
                 <span className="shrink-0 text-xs text-[var(--se-text-4)]">不在清單</span>
-              </button>
+              </UnstyledButton>
             )}
           </div>
         </Popover.Dropdown>
