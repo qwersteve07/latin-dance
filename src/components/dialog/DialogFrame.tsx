@@ -83,7 +83,16 @@ export function FooterStatus({ missing, error }: { missing: number; error?: stri
   );
 }
 
-const outlineBtn = "h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base disabled:opacity-60";
+/** Mantine Button（variant="default"）套用 dialog 的 --se-* 配色，dark mode 才會跟著 OS 切換 */
+export const outlineButtonVars = (color = "var(--se-text)") => () => ({
+  root: {
+    "--button-bg": "var(--se-surface)",
+    "--button-hover": "var(--se-subtle)",
+    "--button-color": color,
+    "--button-hover-color": color,
+    "--button-bd": "1px solid var(--se-line)",
+  },
+});
 
 /** 底部右側：（編輯時）刪除、取消、送出 */
 export function FooterActions({ onClose, onDelete, saving, missing, submitLabel, deleteHint }: {
@@ -102,17 +111,21 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
       {confirming && deleteHint && <span className="max-w-md text-right text-[13px] text-[var(--se-text-3)]">{deleteHint}</span>}
       <div className="flex gap-3 max-sm:flex-wrap max-sm:justify-end">
         {onDelete && (
-          <button
+          <Button
             type="button"
+            size="md"
+            radius="md"
             disabled={saving}
             onClick={() => (confirming ? onDelete() : setConfirming(true))}
             onBlur={() => setConfirming(false)}
-            className={confirming ? "h-12 rounded-xl bg-[var(--se-accent)] px-5 text-base text-white disabled:opacity-60" : `${outlineBtn} text-[var(--se-accent)]`}
+            {...(confirming
+              ? { color: "var(--se-accent)" }
+              : { variant: "default", vars: outlineButtonVars("var(--se-accent)") })}
           >
             {confirming ? "確定刪除？" : "刪除"}
-          </button>
+          </Button>
         )}
-        <button type="button" onClick={onClose} className={outlineBtn}>取消</button>
+        <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={onClose}>取消</Button>
         <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
           {submitLabel}
         </Button>

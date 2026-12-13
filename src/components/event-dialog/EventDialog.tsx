@@ -22,6 +22,7 @@ import OptionPicker, { PickerOption } from "./OptionPicker";
 import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
 import { chipClass, segClass } from "./styles";
+import { outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
@@ -560,11 +561,11 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               </div>
               <div className="flex shrink-0 gap-3 max-sm:flex-wrap max-sm:justify-end">
                 {!id && (
-                  <button type="button" onClick={handleSaveTemplate} disabled={templateSaving} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base disabled:opacity-60">
-                    {templateSaving ? "儲存中…" : "存為模板"}
-                  </button>
+                  <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={handleSaveTemplate} loading={templateSaving}>
+                    存為模板
+                  </Button>
                 )}
-                <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
+                <Button type="button" size="md" radius="md" variant="default" vars={outlineButtonVars()} onClick={onClose}>取消</Button>
                 <Button type="submit" size="md" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
                   {id ? "儲存" : "新增舞會"}
                 </Button>
