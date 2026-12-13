@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import useSWR from "swr";
-import { CancelButton, DeleteButton } from "@/components/dialog/DialogFrame";
-import { Badge, Button, Modal, PasswordInput, Select, Table, Text, TextInput } from "@mantine/core";
+import DialogFrame, { FooterActions, FooterStatus, Hint, Label, hintBelow } from "@/components/dialog/DialogFrame";
+import { Badge, PasswordInput, Select, Table, TextInput } from "@mantine/core";
 import Loading from "@/components/loading";
 import AdminButton from "@/components/AdminButton";
 import { fetcher } from "@/utils/fetcher";
@@ -151,8 +151,11 @@ function UserModal({ editing, myId, roleOptions, onClose, onSaved }: {
         }
     };
 
+    // 必填：新增要帳號、密碼、角色；編輯只要角色
+    const missing = [!isEdit && !username.trim(), !isEdit && !password, !role].filter(Boolean).length;
+
     const handleDelete = async () => {
-        if (!user || !window.confirm(`確定刪除帳號「${user.username}」？刪除後這個帳號就不能再登入。`)) return;
+        if (!user) return;
         setSaving(true);
         try {
             await request(`${USERS_KEY}/${user.id}`, { method: "DELETE" });
@@ -166,28 +169,34 @@ function UserModal({ editing, myId, roleOptions, onClose, onSaved }: {
     };
 
     return (
-        <Modal opened={Boolean(editing)} onClose={onClose} title={isEdit ? `編輯用戶：${user?.username}` : "新增用戶"} centered>
-            <div className="flex flex-col gap-4">
-                <TextInput label="帳號" description={isEdit ? "帳號建立後不能修改" : "英數與 . _ -，2～50 個字元"} withAsterisk={!isEdit}
-                    value={username} onChange={e => setUsername(e.currentTarget.value)} disabled={isEdit} />
-                <Select label="角色" withAsterisk searchable data={options} value={role} onChange={setRole} disabled={isSelf}
-                    description={isSelf ? "不能修改自己的角色" : "主辦單位帳號只能管理自己的活動、模板與主辦方資料"}
-                    comboboxProps={{ zIndex: 1000 }} nothingFoundMessage="找不到主辦單位" />
-                <PasswordInput label={isEdit ? "重設密碼" : "密碼"} withAsterisk={!isEdit} value={password} onChange={e => setPassword(e.currentTarget.value)}
-                    description={isEdit ? "留空表示不變更；至少 8 個字元" : "至少 8 個字元"} autoComplete="new-password" />
-                {isEdit && <Text size="xs" c="dimmed">角色變更與刪除會在對方下次換發登入憑證時生效（最長 1 天）。</Text>}
-                {message && <Text size="sm" c="red">{message}</Text>}
-                <div className="flex items-center justify-between gap-3">
-                    {isEdit ? (
-                        <DeleteButton onClick={handleDelete} disabled={isSelf || saving}
-                            title={isSelf ? "不能刪除自己的帳號" : undefined}>刪除帳號</DeleteButton>
-                    ) : <span />}
-                    <div className="flex gap-3">
-                        <CancelButton onClick={onClose} />
-                        <Button size="md" onClick={handleSave} loading={saving}>儲存</Button>
-                    </div>
-                </div>
-            </div>
-        </Modal>
+        <DialogFrame
+            opened={Boolean(editing)}
+            onClose={onClose}
+            size={560}
+            title={isEdit ? `編輯用戶：${user?.username}` : "新增用戶"}
+            onSubmit={(e) => { e.preventDefault(); handleSave(); }}
+            footer={
+                <FooterActions
+                    status={<FooterStatus missing={missing} error={message} />}
+                    onClose={onClose}
+                    onDelete={isEdit && !isSelf ? handleDelete : undefined}
+                    deleteHint={`刪除後「${user?.username}」就不能再登入。再按一次確定刪除。`}
+                    saving={saving}
+                    missing={missing}
+                    submitLabel={isEdit ? "儲存" : "新增用戶"}
+                />
+            }
+        >
+            <TextInput label={<Label required={!isEdit}>帳號</Label>} {...hintBelow} size="lg" radius={10}
+                description={isEdit ? "帳號建立後不能修改" : "英數與 . _ -，2～50 個字元"}
+                value={username} onChange={e => setUsername(e.currentTarget.value)} disabled={isEdit} />
+            <Select label={<Label required>角色</Label>} {...hintBelow} size="lg" radius={10} searchable data={options} value={role} onChange={setRole} disabled={isSelf}
+                description={isSelf ? "不能修改自己的角色" : "主辦單位帳號只能管理自己的活動、模板與主辦方資料"}
+                comboboxProps={{ zIndex: 1000, classNames: { dropdown: "event-dialog-pop" } }} nothingFoundMessage="找不到主辦單位" />
+            <PasswordInput label={<Label required={!isEdit}>{isEdit ? "重設密碼" : "密碼"}</Label>} {...hintBelow} size="lg" radius={10}
+                value={password} onChange={e => setPassword(e.currentTarget.value)}
+                description={isEdit ? "留空表示不變更；至少 8 個字元" : "至少 8 個字元"} autoComplete="new-password" />
+            {isEdit && <Hint>角色變更與刪除會在對方下次換發登入憑證時生效（最長 1 天）。{isSelf && "不能刪除自己的帳號。"}</Hint>}
+        </DialogFrame>
     );
 }
