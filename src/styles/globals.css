@@ -246,6 +246,25 @@ body {
   opacity: 0.5;
 }
 
+/* SegmentSwitch：Mantine SegmentedControl 改用 --se-* 配色，dark mode 才會跟著 OS 切換 */
+.se-seg {
+  --sc-color: var(--se-surface);
+  --sc-label-color: var(--se-text);
+  --sc-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.se-seg .mantine-SegmentedControl-label {
+  color: var(--se-text-2);
+}
+.se-seg .mantine-SegmentedControl-label[data-active] {
+  color: var(--se-text);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .se-seg .mantine-SegmentedControl-label:not([data-active]):hover {
+    color: var(--se-text);
+  }
+}
+
 .mantine-Modal-header,
 .mantine-Modal-content {
   background: var(--background-main) !important;

@@ -16,7 +16,7 @@ import { I18nText, WorkshopContent } from "@/types/content";
 import OptionPicker, { PickerOption } from "@/components/event-dialog/OptionPicker";
 import EditableField from "@/components/event-dialog/EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "@/components/event-dialog/TimePicker";
-import { segClass } from "@/components/event-dialog/styles";
+import SegmentSwitch from "@/components/event-dialog/SegmentSwitch";
 import ChipButton from "@/components/event-dialog/ChipButton";
 import DialogFrame, { DoneButton, FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
@@ -259,11 +259,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <SectionTitle>顯示設定</SectionTitle>
               <div className="flex flex-col gap-2">
                 <Label>顯示在哪個地區</Label>
-                <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-                  {contentCityList.map((c) => (
-                    <button type="button" key={c.id} className={segClass(values.city === c.id)} onClick={() => form.setFieldValue("city", c.id)}>{c.name}</button>
-                  ))}
-                </div>
+                <SegmentSwitch value={values.city} onChange={(v) => form.setFieldValue("city", v)} data={contentCityList.map((c) => ({ value: c.id, label: c.name }))} />
                 <Hint>選「全部地區」會在每個地區都顯示</Hint>
               </div>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">

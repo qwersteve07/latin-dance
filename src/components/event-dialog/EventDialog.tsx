@@ -21,7 +21,12 @@ import { Event } from "@/types/event";
 import OptionPicker, { PickerOption } from "./OptionPicker";
 import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
-import { segClass } from "./styles";
+import SegmentSwitch from "./SegmentSwitch";
+
+const SOURCE_OPTIONS: { value: "template" | "blank"; label: string }[] = [
+  { value: "template", label: "從範本" },
+  { value: "blank", label: "全新" },
+];
 import ChipButton from "./ChipButton";
 import { DoneButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
@@ -393,10 +398,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
           <div className="flex h-[90dvh] flex-col max-sm:h-[100dvh]">
             <div className="flex shrink-0 items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:px-5">
               <h2 className="m-0 text-2xl font-bold">新增舞會</h2>
-              <div className="flex gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                <button type="button" className={segClass(true)}>從範本</button>
-                <button type="button" className={segClass(false)} onClick={() => { resetToBlank(true); setStep("form"); }}>全新</button>
-              </div>
+              <SegmentSwitch value="template" onChange={(v) => { if (v === "blank") { resetToBlank(true); setStep("form"); } }} data={SOURCE_OPTIONS} />
             </div>
             <div className="flex flex-col gap-2 px-8 pb-4 pt-6 max-sm:px-5">
               <p className="m-0 text-[15px] text-[var(--se-text-3)]">選一個範本，套用後還可以修改任何欄位。</p>
@@ -457,10 +459,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               <h2 className="m-0 text-2xl font-bold">{id ? "編輯舞會" : "新增舞會"}</h2>
               {isCopy && <span className="text-sm text-[var(--se-text-3)]">已帶入原活動的內容，記得改日期</span>}
               {!id && !isCopy && (
-                <div className="flex gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                  <button type="button" className={segClass(Boolean(appliedTemplate))} onClick={() => setStep("template")}>從範本</button>
-                  <button type="button" className={segClass(!appliedTemplate)} onClick={() => resetToBlank(true)}>全新</button>
-                </div>
+                <SegmentSwitch value={appliedTemplate ? "template" : "blank"} onChange={(v) => (v === "template" ? setStep("template") : resetToBlank(true))} data={SOURCE_OPTIONS} />
               )}
             </div>
 

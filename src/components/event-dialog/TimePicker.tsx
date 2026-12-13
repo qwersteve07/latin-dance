@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { segClass } from "./styles";
+import SegmentSwitch from "./SegmentSwitch";
 import ChipButton from "./ChipButton";
 
 type Period = { id: string; name: string; hours: number[] };
@@ -62,11 +62,7 @@ function HourMinuteGrid({ periods, value, onChange, defaultPeriod, tone }: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className={`flex gap-1 self-start rounded-[10px] p-1 ${tone === "light" ? "bg-[var(--se-muted)]" : "bg-[var(--se-muted-2)]"}`}>
-        {periods.map((p) => (
-          <button type="button" key={p.id} className={segClass(period === p.id)} onClick={() => setPeriod(p.id)}>{p.name}</button>
-        ))}
-      </div>
+      <SegmentSwitch tone={tone} value={period} onChange={setPeriod} data={periods.map((p) => ({ value: p.id, label: p.name }))} />
       <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">
         {hours.map((h) => (
           <ChipButton key={h} on={hour === h} px={0} onClick={() => onChange(`${pad(h)}:${pad(minute ?? 0)}`)}>{h} 點</ChipButton>
@@ -97,10 +93,7 @@ export function EndTimePicker({ startAt, value, onChange }: { startAt: string; v
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-        <button type="button" className={segClass(mode === "duration")} onClick={() => setMode("duration")}>選長度</button>
-        <button type="button" className={segClass(mode === "custom")} onClick={() => setMode("custom")}>自訂結束時間</button>
-      </div>
+      <SegmentSwitch value={mode} onChange={setMode} data={[{ value: "duration", label: "選長度" }, { value: "custom", label: "自訂結束時間" }]} />
       {mode === "duration" ? (
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">

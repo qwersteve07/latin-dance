@@ -7,7 +7,7 @@ import { ContentCollection } from "@/types/content";
 import { ContentField, emptyContent } from "@/const/content-fields";
 import { contentCityList } from "@/const/cities";
 import { contentsKey } from "@/use/use-contents";
-import { segClass } from "@/components/event-dialog/styles";
+import SegmentSwitch from "@/components/event-dialog/SegmentSwitch";
 import ChipButton from "@/components/event-dialog/ChipButton";
 import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
@@ -211,12 +211,7 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                 {!hasOwnCity && (
                     <div className="flex flex-col gap-2">
                         <Label>顯示在哪個地區</Label>
-                        <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-                            {contentCityList.map(c => (
-                                <button type="button" key={c.id} aria-pressed={values.city === c.id} className={segClass(values.city === c.id)}
-                                    onClick={() => form.setFieldValue("city", c.id)}>{c.name}</button>
-                            ))}
-                        </div>
+                        <SegmentSwitch value={values.city} onChange={(v) => form.setFieldValue("city", v)} data={contentCityList.map(c => ({ value: c.id, label: c.name }))} />
                         <Hint>選「全部地區」會在每個地區都顯示</Hint>
                     </div>
                 )}
