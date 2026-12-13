@@ -25,7 +25,7 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
   const fullScreen = Boolean(isMobile && fullScreenOnMobile);
   const sections = (
     <>
-      <div className={`sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:px-5 ${fullScreen ? "max-sm:rounded-none" : ""}`}>
+      <div className={`sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:pl-5 max-sm:pr-16 ${fullScreen ? "max-sm:rounded-none" : ""}`}>
         <h2 className="m-0 text-2xl font-bold">{title}</h2>
       </div>
       <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
@@ -83,6 +83,18 @@ export const hintBelow = {
   inputWrapperOrder: ["label", "input", "description", "error"] as ("label" | "input" | "description" | "error")[],
   classNames: { description: "!mt-1.5 !text-[13px] !leading-normal !text-[var(--se-text-3)]" },
 };
+
+/** 詳情裡的一列：圖示、標籤、內容；沒有內容就不顯示 */
+export function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  if (!children) return null;
+  return (
+    <div className="grid grid-cols-[20px_64px_minmax(0,1fr)] items-start gap-x-3">
+      <span className="flex h-6 items-center text-[var(--se-text-3)]" aria-hidden>{icon}</span>
+      <span className="text-sm leading-6 text-[var(--se-text-3)]">{label}</span>
+      <span className="text-[15px] leading-6 text-[var(--se-text)]">{children}</span>
+    </div>
+  );
+}
 
 export function SectionTitle({ children }: { children: ReactNode }) {
   return <div className="text-[13px] font-bold tracking-wider text-[var(--se-text-3)]">{children}</div>;

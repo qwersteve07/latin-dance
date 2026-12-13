@@ -1,26 +1,13 @@
-import { ReactNode } from "react";
 import { Calendar, CircleAlert, Clock, Copy, DollarSign, Edit, ExternalLink, MapPin, Music, Trash2, User } from "lucide-react";
 import { Button } from "@mantine/core";
 import { useTranslation } from "next-i18next";
 import { getHost } from "@/utils/getHost";
 import { getLocate, getLocateLink } from "@/utils/getLocate";
-import DialogFrame, { DeleteButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
+import DialogFrame, { DeleteButton, InfoRow, outlineButtonVars } from "@/components/dialog/DialogFrame";
 import { useDay } from "@/use/use-day";
 import DanceTypeBadge from "./danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import { useUser } from "@/use/use-user";
-
-/** 詳情裡的一列：圖示、標籤、內容；沒有內容就不顯示 */
-function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
-  if (!children) return null;
-  return (
-    <div className="grid grid-cols-[20px_64px_minmax(0,1fr)] items-start gap-x-3">
-      <span className="flex h-6 items-center text-[var(--se-text-3)]" aria-hidden>{icon}</span>
-      <span className="text-sm leading-6 text-[var(--se-text-3)]">{label}</span>
-      <span className="text-[15px] leading-6 text-[var(--se-text)]">{children}</span>
-    </div>
-  );
-}
 
 const EventModal = ({
   opened,

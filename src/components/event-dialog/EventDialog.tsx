@@ -395,7 +395,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
 
         {step === "template" && (
           <div className="flex h-[90dvh] flex-col max-sm:h-[100dvh]">
-            <div className="flex shrink-0 items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:px-5">
+            <div className="flex shrink-0 items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:pl-5 max-sm:pr-16">
               <h2 className="m-0 text-2xl font-bold">新增舞會</h2>
               <SegmentSwitch value="template" onChange={(v) => { if (v === "blank") { resetToBlank(true); setStep("form"); } }} data={SOURCE_OPTIONS} />
             </div>
@@ -463,7 +463,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
 
         {step === "form" && (
           <form onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }} className="flex flex-col">
-            <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:px-5">
+            <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:pl-5 max-sm:pr-16">
               <h2 className="m-0 text-2xl font-bold">{id ? "編輯舞會" : "新增舞會"}</h2>
               {isCopy && <span className="text-sm text-[var(--se-text-3)]">已帶入原活動的內容，記得改日期</span>}
               {!id && !isCopy && (
