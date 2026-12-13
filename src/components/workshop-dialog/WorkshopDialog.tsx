@@ -17,7 +17,7 @@ import OptionPicker, { PickerOption } from "@/components/event-dialog/OptionPick
 import EditableField from "@/components/event-dialog/EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "@/components/event-dialog/TimePicker";
 import { chipClass, segClass } from "@/components/event-dialog/styles";
-import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
+import DialogFrame, { DoneButton, FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type FieldKey = "type" | "level" | "venue" | "time";
 
@@ -45,14 +45,6 @@ type Values = {
 
 const i18n = (raw: unknown): I18nText =>
   typeof raw === "string" ? { tw: raw, en: "" } : { tw: (raw as I18nText)?.tw ?? "", en: (raw as I18nText)?.en ?? "" };
-
-function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} className="h-10 self-end rounded-lg bg-[var(--se-accent)] px-5 text-sm font-medium text-white disabled:opacity-40">
-      完成
-    </button>
-  );
-}
 
 /** Workshop 新增 / 編輯視窗，樣式與新增舞會（EventDialog）一致 */
 export default function WorkshopDialog({ opened, onClose, item }: { opened: boolean; onClose: () => void; item: WorkshopContent | null }) {

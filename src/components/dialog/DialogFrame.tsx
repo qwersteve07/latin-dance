@@ -94,6 +94,15 @@ export const outlineButtonVars = (color = "var(--se-text)") => () => ({
   },
 });
 
+/** 展開欄位裡的「完成」鈕（收合欄位用） */
+export function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+  return (
+    <Button type="button" size="sm" radius="md" color="var(--se-accent)" className="self-end" onClick={onClick} disabled={disabled}>
+      完成
+    </Button>
+  );
+}
+
 /** 底部右側：（編輯時）刪除、取消、送出 */
 export function FooterActions({ onClose, onDelete, saving, missing, submitLabel, deleteHint }: {
   onClose: () => void;

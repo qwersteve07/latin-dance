@@ -22,7 +22,7 @@ import OptionPicker, { PickerOption } from "./OptionPicker";
 import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
 import { chipClass, segClass } from "./styles";
-import { outlineButtonVars } from "@/components/dialog/DialogFrame";
+import { DoneButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
@@ -47,14 +47,6 @@ const emptyValues = {
   note: "",
   eventUrl: "",
 };
-
-function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} className="h-10 self-end rounded-lg bg-[var(--se-accent)] px-5 text-sm font-medium text-white disabled:opacity-40">
-      完成
-    </button>
-  );
-}
 
 function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
