@@ -1,4 +1,6 @@
-import { Chip, Popover } from "@mantine/core";
+import { ActionIcon, Chip, Popover } from "@mantine/core";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { actionIconVars } from "@/components/dialog/DialogFrame";
 import { useMemo, useRef, useState } from "react";
 import { areaList } from "@/const/cities";
 import ChipButton from "./ChipButton";
@@ -138,9 +140,18 @@ export default function OptionPicker({
                 className={`h-12 w-full rounded-[10px] bg-[var(--se-surface)] pl-[42px] pr-12 text-[15px] outline-none ${open ? "border-2 border-[var(--se-accent)]" : "border border-[var(--se-line-strong)]"} ${showSelectedHint ? "placeholder:font-bold placeholder:text-[var(--se-accent-strong)]" : "placeholder:text-[var(--se-text-4)]"}`}
               />
             </label>
-            <button type="button" aria-label="展開清單" onClick={() => (open ? setOpen(false) : openDropdown())} className="outline-none focus-visible:ring-2 focus-visible:ring-[var(--se-ring)] rounded-lg absolute right-1 top-0.5 flex h-11 w-11 items-center justify-center">
-              <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg>
-            </button>
+            <div className="absolute right-1 top-0.5">
+              <ActionIcon
+                aria-label="展開清單"
+                size="xl"
+                radius="md"
+                variant="subtle"
+                vars={actionIconVars()}
+                onClick={() => (open ? setOpen(false) : openDropdown())}
+              >
+                {open ? <ChevronUp className="h-[18px] w-[18px]" aria-hidden="true" /> : <ChevronDown className="h-[18px] w-[18px]" aria-hidden="true" />}
+              </ActionIcon>
+            </div>
           </div>
         </Popover.Target>
 

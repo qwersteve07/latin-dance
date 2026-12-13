@@ -1,4 +1,5 @@
-import { Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { X } from "lucide-react";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useMediaQuery } from "@mantine/hooks";
@@ -28,7 +29,7 @@ const SOURCE_OPTIONS: { value: "template" | "blank"; label: string }[] = [
   { value: "blank", label: "全新" },
 ];
 import ChipButton from "./ChipButton";
-import { DoneButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
+import { DialogCloseButton, DoneButton, actionIconVars, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
@@ -361,9 +362,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
     >
       <div className="relative text-[var(--se-text)]">
         <div className="sticky top-0 z-40 h-0">
-          <button type="button" aria-label="關閉" onClick={onClose} className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)]">
-            <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
+          <DialogCloseButton onClose={onClose} />
         </div>
 
         {step === "choose" && (
@@ -436,9 +435,19 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                     </span>
                   </button>
                   {canManageTemplate(t) && (
-                    <button type="button" aria-label={`刪除模板 ${t.title}`} title="刪除模板" onClick={() => handleDeleteTemplate(t)} className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-[var(--se-text-3)] outline-none hover:bg-[var(--se-muted)] hover:text-[var(--se-accent)] focus-visible:ring-2 focus-visible:ring-[var(--se-ring)]">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                    </button>
+                    <div className="absolute right-3 top-3">
+                      <ActionIcon
+                        aria-label={`刪除模板 ${t.title}`}
+                        title="刪除模板"
+                        size="lg"
+                        radius="md"
+                        variant="subtle"
+                        vars={actionIconVars({ color: "var(--se-text-3)", hoverColor: "var(--se-accent)", hover: "var(--se-muted)" })}
+                        onClick={() => handleDeleteTemplate(t)}
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </ActionIcon>
+                    </div>
                   )}
                   </div>
                 );

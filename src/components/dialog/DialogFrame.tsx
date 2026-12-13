@@ -1,4 +1,5 @@
-import { Button, Modal } from "@mantine/core";
+import { ActionIcon, Button, Modal } from "@mantine/core";
+import { X } from "lucide-react";
 import { useMediaQuery } from "@mantine/hooks";
 import { FormEvent, ReactNode, useState } from "react";
 
@@ -32,9 +33,7 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
     >
       <div className="relative text-[var(--se-text)]">
         <div className="sticky top-0 z-40 h-0">
-          <button type="button" aria-label="關閉" onClick={onClose} className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)]">
-            <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
+          <DialogCloseButton onClose={onClose} />
         </div>
         <form onSubmit={onSubmit} className="flex flex-col">
           <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:rounded-none max-sm:px-5">
@@ -93,6 +92,36 @@ export const outlineButtonVars = (color = "var(--se-text)") => () => ({
     "--button-bd": "1px solid var(--se-line)",
   },
 });
+
+/** Mantine ActionIcon 套用 --se-* 配色；沒給 border 就是無框（subtle） */
+export const actionIconVars = ({ color = "var(--se-text-2)", hoverColor = color, bg = "transparent", hover = "var(--se-subtle)", border = "1px solid transparent" }: {
+  color?: string;
+  hoverColor?: string;
+  bg?: string;
+  hover?: string;
+  border?: string;
+} = {}) => () => ({
+  root: { "--ai-bg": bg, "--ai-hover": hover, "--ai-color": color, "--ai-hover-color": hoverColor, "--ai-bd": border },
+});
+
+/** 編輯視窗右上角的關閉鈕（EventDialog 也用） */
+export function DialogCloseButton({ onClose }: { onClose: () => void }) {
+  // 定位放外層 div：ActionIcon 自帶 position: relative，會跟 Tailwind 的 absolute 搶
+  return (
+    <div className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4">
+      <ActionIcon
+        aria-label="關閉"
+        size="xl"
+        radius="md"
+        variant="default"
+        vars={actionIconVars({ bg: "var(--se-surface)", border: "1px solid var(--se-line)" })}
+        onClick={onClose}
+      >
+        <X className="h-[18px] w-[18px]" aria-hidden="true" />
+      </ActionIcon>
+    </div>
+  );
+}
 
 /** 展開欄位裡的「完成」鈕（收合欄位用） */
 export function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
