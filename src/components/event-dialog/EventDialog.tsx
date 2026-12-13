@@ -21,7 +21,8 @@ import { Event } from "@/types/event";
 import OptionPicker, { PickerOption } from "./OptionPicker";
 import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
-import { chipClass, segClass } from "./styles";
+import { segClass } from "./styles";
+import ChipButton from "./ChipButton";
 import { DoneButton, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
@@ -523,9 +524,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                     {DANCE_ORDER.filter((t) => (danceTypes as string[]).includes(t)).map((t) => {
                       const on = values.types.includes(t);
                       return (
-                        <button type="button" key={t} aria-pressed={on} className={chipClass(on)} onClick={() => form.setFieldValue("types", on ? values.types.filter((x) => x !== t) : [...values.types, t])}>
+                        <ChipButton key={t} on={on} onClick={() => form.setFieldValue("types", on ? values.types.filter((x) => x !== t) : [...values.types, t])}>
                           {danceLabel(t)}
-                        </button>
+                        </ChipButton>
                       );
                     })}
                   </div>

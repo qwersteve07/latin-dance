@@ -7,7 +7,8 @@ import { ContentCollection } from "@/types/content";
 import { ContentField, emptyContent } from "@/const/content-fields";
 import { contentCityList } from "@/const/cities";
 import { contentsKey } from "@/use/use-contents";
-import { chipClass, segClass } from "@/components/event-dialog/styles";
+import { segClass } from "@/components/event-dialog/styles";
+import ChipButton from "@/components/event-dialog/ChipButton";
 import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type Props = {
@@ -154,10 +155,10 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                             <Label required={req}>{field.label}</Label>
                             <div className="flex flex-wrap gap-2">
                                 {field.options.map(o => (
-                                    <button type="button" key={o.value} aria-pressed={current === o.value} className={chipClass(current === o.value)}
+                                    <ChipButton key={o.value} on={current === o.value}
                                         onClick={() => form.setFieldValue(field.key, !req && current === o.value ? "" : o.value)}>
                                         {o.label}
-                                    </button>
+                                    </ChipButton>
                                 ))}
                             </div>
                             {desc && <Hint>{desc}</Hint>}

@@ -1,7 +1,7 @@
 import { Popover } from "@mantine/core";
 import { useMemo, useRef, useState } from "react";
 import { areaList } from "@/const/cities";
-import { chipClass } from "./styles";
+import ChipButton from "./ChipButton";
 
 export type PickerOption = { value: string; label: string; region: string };
 
@@ -92,9 +92,9 @@ export default function OptionPicker({
               <div className="flex h-11 items-center text-[13px] text-[var(--se-text-4)]">{regionName(g.region)}</div>
               <div className="flex flex-wrap gap-2">
                 {g.items.map((o) => (
-                  <button type="button" key={o.value} className={chipClass(value === o.value)} onClick={() => pick(o.value)}>
+                  <ChipButton key={o.value} on={value === o.value} onClick={() => pick(o.value)}>
                     {o.label}
-                  </button>
+                  </ChipButton>
                 ))}
               </div>
             </div>

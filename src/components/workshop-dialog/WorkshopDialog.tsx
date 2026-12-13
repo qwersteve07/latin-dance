@@ -16,7 +16,8 @@ import { I18nText, WorkshopContent } from "@/types/content";
 import OptionPicker, { PickerOption } from "@/components/event-dialog/OptionPicker";
 import EditableField from "@/components/event-dialog/EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "@/components/event-dialog/TimePicker";
-import { chipClass, segClass } from "@/components/event-dialog/styles";
+import { segClass } from "@/components/event-dialog/styles";
+import ChipButton from "@/components/event-dialog/ChipButton";
 import DialogFrame, { DoneButton, FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type FieldKey = "type" | "level" | "venue" | "time";
@@ -191,9 +192,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <EditableField label="舞種" summary={values.type ? typeLabel(values.type) : ""} complete={Boolean(values.type)} open={openField === "type"} onToggle={() => toggleField("type")} error={err("type")}>
                 <div className="flex flex-wrap gap-2">
                   {TYPE_OPTIONS.map((t) => (
-                    <button type="button" key={t} aria-pressed={values.type === t} className={chipClass(values.type === t)} onClick={() => { form.setFieldValue("type", t); setOpenField(null); }}>
+                    <ChipButton key={t} on={values.type === t} onClick={() => { form.setFieldValue("type", t); setOpenField(null); }}>
                       {typeLabel(t)}
-                    </button>
+                    </ChipButton>
                   ))}
                 </div>
               </EditableField>
@@ -201,9 +202,9 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
               <EditableField label="程度" summary={LEVEL_LABELS[values.level] || ""} complete={Boolean(values.level)} open={openField === "level"} onToggle={() => toggleField("level")} error={err("level")}>
                 <div className="flex flex-wrap gap-2">
                   {danceLevel.map((l) => (
-                    <button type="button" key={l} aria-pressed={values.level === l} className={chipClass(values.level === l)} onClick={() => { form.setFieldValue("level", l); setOpenField(null); }}>
+                    <ChipButton key={l} on={values.level === l} onClick={() => { form.setFieldValue("level", l); setOpenField(null); }}>
                       {LEVEL_LABELS[l]}
-                    </button>
+                    </ChipButton>
                   ))}
                 </div>
               </EditableField>

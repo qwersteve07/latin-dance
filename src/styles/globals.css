@@ -238,6 +238,14 @@ body {
   backdrop-filter: blur(3px) !important;
 }
 
+/* Mantine 的 disabled 按鈕固定用 light 配色（淺灰底），dark mode 會很突兀；改成保留原色、半透明 */
+.mantine-Button-root.mantine-Button-root:where(:disabled:not([data-loading]), [data-disabled]:not([data-loading])) {
+  background: var(--button-bg);
+  color: var(--button-color);
+  border: var(--button-bd);
+  opacity: 0.5;
+}
+
 .mantine-Modal-header,
 .mantine-Modal-content {
   background: var(--background-main) !important;
