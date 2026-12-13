@@ -1,5 +1,5 @@
-import { ActionIcon, Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
-import { X } from "lucide-react";
+import { ActionIcon, Anchor, Button, Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { ChevronLeft, X } from "lucide-react";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useMediaQuery } from "@mantine/hooks";
@@ -338,9 +338,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   const header = (title: string, sub?: string, back?: () => void) => (
     <div className="flex flex-col gap-1.5">
       {back && (
-        <button type="button" onClick={back} className="flex items-center gap-1 self-start text-sm text-[var(--se-accent)]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>回上一步
-        </button>
+        <Anchor component="button" type="button" size="sm" c="var(--se-accent)" underline="hover" display="flex" onClick={back} className="items-center gap-1 self-start">
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />回上一步
+        </Anchor>
       )}
       <h2 className="m-0 text-[26px] font-bold">{title}</h2>
       {sub && <div className="text-[15px] text-[var(--se-text-3)]">{sub}</div>}
@@ -415,7 +415,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-t border-[var(--se-muted-2)] bg-[var(--se-subtle)] px-8 py-4 max-sm:px-5">
               {shownTemplates.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-[var(--se-line-strong)] p-8 text-center text-[15px] text-[var(--se-text-3)]">
-                  找不到符合的範本，<button type="button" className="text-[var(--se-accent)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</button>
+                  找不到符合的範本，<Anchor component="button" type="button" inherit c="var(--se-accent)" underline="always" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</Anchor>
                 </div>
               )}
               {shownTemplates.map((t) => {
@@ -454,7 +454,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               })}
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
-              <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
+              <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</Anchor>
               <Button type="button" size="md" radius="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
                 套用範本
               </Button>
@@ -475,7 +475,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             {appliedTemplate && (
               <div className="mx-8 mt-5 flex items-center justify-between gap-3 rounded-xl bg-[var(--se-accent-soft)] px-4 py-3 text-sm max-sm:mx-5">
                 <span>已套用範本 <b>{appliedTemplate}</b>，下面的欄位都可以再改。</span>
-                <button type="button" className="shrink-0 font-medium text-[var(--se-accent)]" onClick={() => resetToBlank(true)}>清空重填</button>
+                <Anchor component="button" type="button" inherit fw={500} c="var(--se-accent)" underline="hover" className="shrink-0" onClick={() => resetToBlank(true)}>清空重填</Anchor>
               </div>
             )}
 

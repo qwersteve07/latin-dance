@@ -1,4 +1,4 @@
-import { NumberInput, Textarea, TextInput } from "@mantine/core";
+import { Anchor, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useEffect, useMemo, useState } from "react";
@@ -223,7 +223,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                 <div className="flex items-center justify-between gap-3 text-[13px] text-[var(--se-text-3)]">
                   <span>只列出{cityName}的場地，要選其他地區請先切換右上角的地區；清單裡沒有的場地請到「權限管理 › 場地管理」新增。</span>
                   {values.locate && (
-                    <button type="button" className="shrink-0 text-sm text-[var(--se-text-2)] underline" onClick={() => form.setFieldValue("locate", "")}>清除</button>
+                    <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" className="shrink-0" onClick={() => form.setFieldValue("locate", "")}>清除</Anchor>
                   )}
                 </div>
               </EditableField>
@@ -237,7 +237,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   {values.startAt || values.endAt ? (
-                    <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { form.setFieldValue("startAt", ""); form.setFieldValue("endAt", ""); }}>清除時間</button>
+                    <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" onClick={() => { form.setFieldValue("startAt", ""); form.setFieldValue("endAt", ""); }}>清除時間</Anchor>
                   ) : <span />}
                   <DoneButton onClick={() => setOpenField(null)} />
                 </div>
