@@ -155,7 +155,10 @@ export default function OptionPicker({
                 <div className="flex shrink-0 flex-wrap gap-2 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] p-3">
                   {regions.map((r) => (
                     <Chip key={r} value={r} size="md" variant="filled" color="var(--se-accent)" className="se-chip">
-                      {regionName(r)} <span className="text-xs opacity-75">{options.filter((o) => o.region === r).length}</span>
+                      <span className="inline-flex items-center gap-1 leading-none">
+                        {regionName(r)}
+                        <span className="text-xs opacity-75">{options.filter((o) => o.region === r).length}</span>
+                      </span>
                     </Chip>
                   ))}
                 </div>
