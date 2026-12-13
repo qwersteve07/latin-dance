@@ -4,26 +4,46 @@ import { useMediaQuery } from "@mantine/hooks";
 import { FormEvent, ReactNode, useState } from "react";
 
 /**
- * 後台編輯視窗的共用外框（樣式同新增舞會 EventDialog）：置中 Modal、固定的標題列與底部按鈕列。
- * 用在 Workshop、場地等編輯視窗。
+ * 全站共用的視窗外框（樣式同新增舞會 EventDialog）：置中 Modal、固定的標題列與底部按鈕列。
+ * 有 onSubmit 時內容包在 form 裡（編輯視窗）；沒有就是一般內容（詳情、確認視窗）。
  */
-export default function DialogFrame({ opened, onClose, title, onSubmit, footer, size = 760, children }: {
+export default function DialogFrame({ opened, onClose, title, onSubmit, footer, size = 760, zIndex, fullScreenOnMobile = true, children }: {
   opened: boolean;
   onClose: () => void;
   title: ReactNode;
-  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
-  /** 底部列的內容（通常是 FooterStatus + 按鈕） */
-  footer: ReactNode;
+  onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
+  /** 底部列的內容（通常是 FooterStatus + 按鈕）；沒給就不顯示底部列 */
+  footer?: ReactNode;
   size?: number;
+  /** 疊在其他視窗上時要比較高（例如刪除確認） */
+  zIndex?: number;
+  /** 手機上是否全螢幕；確認框這種小視窗設 false */
+  fullScreenOnMobile?: boolean;
   children: ReactNode;
 }) {
   const isMobile = useMediaQuery("(max-width: 640px)");
+  const fullScreen = Boolean(isMobile && fullScreenOnMobile);
+  const sections = (
+    <>
+      <div className={`sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:px-5 ${fullScreen ? "max-sm:rounded-none" : ""}`}>
+        <h2 className="m-0 text-2xl font-bold">{title}</h2>
+      </div>
+      <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
+      {footer && (
+        <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
+          {footer}
+        </div>
+      )}
+    </>
+  );
+
   return (
     <Modal
       opened={opened}
       onClose={onClose}
       centered
-      fullScreen={isMobile}
+      fullScreen={fullScreen}
+      zIndex={zIndex}
       size={size}
       radius={20}
       padding={0}
@@ -35,15 +55,11 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
         <div className="sticky top-0 z-40 h-0">
           <DialogCloseButton onClose={onClose} />
         </div>
-        <form onSubmit={onSubmit} className="flex flex-col">
-          <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:rounded-none max-sm:px-5">
-            <h2 className="m-0 text-2xl font-bold">{title}</h2>
-          </div>
-          <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
-          <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
-            {footer}
-          </div>
-        </form>
+        {onSubmit ? (
+          <form onSubmit={onSubmit} className="flex flex-col">{sections}</form>
+        ) : (
+          <div className="flex flex-col">{sections}</div>
+        )}
       </div>
     </Modal>
   );
