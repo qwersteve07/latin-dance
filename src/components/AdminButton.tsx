@@ -2,7 +2,7 @@ import { Button } from "@mantine/core";
 import { Pencil, Plus } from "lucide-react";
 import { MouseEvent, ReactNode } from "react";
 
-/** 後台用的按鈕（新增 / 編輯），只在有權限時由呼叫端顯示；新增是 sm（36px），編輯放在標題、列表旁所以維持小尺寸 */
+/** 後台用的按鈕（新增 / 編輯），只在有權限時由呼叫端顯示；新增是 xs（30px），編輯放在標題、列表旁所以維持小尺寸 */
 export default function AdminButton({ kind = "edit", onClick, children, className }: {
     kind?: "edit" | "add";
     onClick: (e: MouseEvent) => void;
@@ -12,7 +12,7 @@ export default function AdminButton({ kind = "edit", onClick, children, classNam
     const isAdd = kind === "add";
     const Icon = isAdd ? Plus : Pencil;
     return (
-        <Button size={isAdd ? "sm" : "compact-xs"} variant={isAdd ? "filled" : "light"} className={`shrink-0 ${className ?? ""}`}
+        <Button size={isAdd ? "xs" : "compact-xs"} variant={isAdd ? "filled" : "light"} className={`shrink-0 ${className ?? ""}`}
             onClick={(e: MouseEvent) => {
                 e.stopPropagation();
                 onClick(e);
