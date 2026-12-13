@@ -1,11 +1,11 @@
-import "@/styles/globals.css";
+// CSS 順序：Mantine 在前、globals（Tailwind + 專案覆寫）在後，Tailwind class 才能蓋過 Mantine 預設樣式
 import "@mantine/core/styles.css";
+import "@mantine/dates/styles.css";
+import "@/styles/globals.css";
 import { ActionIcon, Button, MantineProvider, SegmentedControl, createTheme } from "@mantine/core";
 import Layout from "@/components/layout";
 import Script from 'next/script';
 import type { AppProps } from 'next/app'
-import "@/styles/globals.css";
-import '@mantine/dates/styles.css';
 import '@/polyfill/object-groupBy'
 import { DefaultSeo } from "next-seo";
 import { appWithTranslation } from 'next-i18next'
