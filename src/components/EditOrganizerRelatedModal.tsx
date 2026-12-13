@@ -295,9 +295,9 @@ export default function EditOrganizerInfoDialog({
                         </Button> :
                         <div></div>
                     }
-                    <div className="w-1/2 flex gap-3">
-                        <CancelButton fullWidth onClick={onClose} />
-                        <Button fullWidth size="md" radius="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
+                    <div className="flex gap-3">
+                        <CancelButton onClick={onClose} />
+                        <Button size="md" radius="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </form>

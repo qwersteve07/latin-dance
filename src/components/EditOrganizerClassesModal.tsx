@@ -208,9 +208,9 @@ export default function EditOrganizerClassesDialog({
                     </Button>
                 </div>
                 <div className="flex justify-end items-center mt-3">
-                    <div className="w-1/2 flex gap-3">
-                        <CancelButton fullWidth onClick={onClose} />
-                        <Button fullWidth size="md" radius="md" onClick={handleSave} loading={buttonLoading}>儲存</Button>
+                    <div className="flex gap-3">
+                        <CancelButton onClick={onClose} />
+                        <Button size="md" radius="md" onClick={handleSave} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </div>
