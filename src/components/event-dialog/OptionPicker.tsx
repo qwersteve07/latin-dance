@@ -1,8 +1,7 @@
-import { Popover } from "@mantine/core";
+import { Chip, Popover } from "@mantine/core";
 import { useMemo, useRef, useState } from "react";
 import { areaList } from "@/const/cities";
 import ChipButton from "./ChipButton";
-import SegmentSwitch from "./SegmentSwitch";
 
 export type PickerOption = { value: string; label: string; region: string };
 
@@ -152,19 +151,15 @@ export default function OptionPicker({
                 {rows.length ? `搜尋「${query}」，不分地區，共 ${rows.length} 個` : `${noun}清單裡找不到「${query}」`}
               </div>
             ) : (
-              <div className="shrink-0 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] p-3">
-                <SegmentSwitch
-                  size="sm"
-                  fullWidth
-                  tone="dark"
-                  value={region}
-                  onChange={setRegion}
-                  data={regions.map((r) => ({
-                    value: r,
-                    label: <>{regionName(r)} <span className="text-xs opacity-75">{options.filter((o) => o.region === r).length}</span></>,
-                  }))}
-                />
-              </div>
+              <Chip.Group multiple={false} value={region} onChange={setRegion}>
+                <div className="flex shrink-0 flex-wrap gap-2 border-b border-[var(--se-muted-2)] bg-[var(--se-subtle)] p-3">
+                  {regions.map((r) => (
+                    <Chip key={r} value={r} size="md" variant="filled" color="var(--se-accent)" className="se-chip">
+                      {regionName(r)} <span className="text-xs opacity-75">{options.filter((o) => o.region === r).length}</span>
+                    </Chip>
+                  ))}
+                </div>
+              </Chip.Group>
             )}
             <div className="max-h-[264px] min-h-0 flex-1 overflow-y-auto p-1.5">
               {rows.map((o) => (

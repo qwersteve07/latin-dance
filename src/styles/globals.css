@@ -265,6 +265,25 @@ body {
   }
 }
 
+/* 地區 Chip（下拉清單頂部）：選中是實心 accent（color prop），未選中改用 --se-* 配色；不顯示 ✓，選中前後寬度一致 */
+.se-chip .mantine-Chip-label:not([data-checked]):not([data-disabled]) {
+  background-color: var(--se-surface);
+  border: 1px solid var(--se-line-strong);
+  color: var(--se-text);
+}
+@media (hover: hover) {
+  .se-chip .mantine-Chip-label:not([data-checked]):not([data-disabled]):hover {
+    background-color: var(--se-subtle);
+  }
+}
+.se-chip .mantine-Chip-label[data-checked] {
+  padding-inline: var(--chip-padding);
+  font-weight: 700;
+}
+.se-chip .mantine-Chip-iconWrapper {
+  display: none;
+}
+
 .mantine-Modal-header,
 .mantine-Modal-content {
   background: var(--background-main) !important;
