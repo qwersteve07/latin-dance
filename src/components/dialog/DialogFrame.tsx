@@ -113,7 +113,7 @@ export function FooterActions({ onClose, onDelete, saving, missing, submitLabel,
           </button>
         )}
         <button type="button" onClick={onClose} className={outlineBtn}>取消</button>
-        <Button type="submit" size="lg" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+        <Button type="submit" size="md" radius="md" loading={saving} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
           {submitLabel}
         </Button>
       </div>

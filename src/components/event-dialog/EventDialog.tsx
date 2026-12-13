@@ -450,7 +450,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
               <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
-              <Button type="button" size="lg" radius="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
+              <Button type="button" size="md" radius="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
                 套用範本
               </Button>
             </div>
@@ -565,7 +565,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                   </button>
                 )}
                 <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
-                <Button type="submit" size="lg" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+                <Button type="submit" size="md" radius="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
                   {id ? "儲存" : "新增舞會"}
                 </Button>
               </div>
