@@ -7,7 +7,7 @@ import { areaList, southTaiwanCities } from "@/const/cities";
 import { useAppStore } from "@/store/appStore";
 import { contentsKey } from "@/use/use-contents";
 import { LocationContent } from "@/types/content";
-import { segClass } from "@/components/event-dialog/styles";
+import SegmentSwitch from "@/components/event-dialog/SegmentSwitch";
 import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type Values = { id: string; name: string; city: string; url: string; order: number | string };
@@ -103,9 +103,8 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
       size={640}
       title={isNew ? "新增場地" : "編輯場地"}
       onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-      footer={<>
-        <FooterStatus missing={missing} error={error} />
-        <FooterActions
+      footer={
+        <FooterActions status={<FooterStatus missing={missing} error={error} />}
           onClose={onClose}
           onDelete={isNew ? undefined : handleDelete}
           saving={saving}
@@ -113,17 +112,13 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
           submitLabel={isNew ? "新增場地" : "儲存"}
           deleteHint="刪除後選單裡就不會出現這個場地；已經使用這個場地的活動會保留原本的名稱與城市，不受影響。"
         />
-      </>}
+      }
     >
       <TextInput label={<Label required>場地名稱</Label>} placeholder="例如 Flow Taipei" size="lg" radius={10} {...form.getInputProps("name")} error={err("name")} />
 
       <div className="flex flex-col gap-2">
         <Label required>城市</Label>
-        <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-          {areaList.map((a) => (
-            <button type="button" key={a.id} aria-pressed={values.city === a.id} className={segClass(values.city === a.id)} onClick={() => form.setFieldValue("city", a.id)}>{a.name}</button>
-          ))}
-        </div>
+        <SegmentSwitch value={values.city} onChange={(v) => form.setFieldValue("city", v)} data={areaList.map((a) => ({ value: a.id, label: a.name }))} />
         <Hint>新增活動與 workshop 時，只會在這個城市所屬的地區列出這個場地</Hint>
         {err("city") && <span className="text-sm text-[var(--se-accent)]">{err("city")}</span>}
       </div>

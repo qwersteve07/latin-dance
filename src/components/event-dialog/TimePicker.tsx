@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { chipClass, segClass } from "./styles";
+import SegmentSwitch from "./SegmentSwitch";
+import ChipButton from "./ChipButton";
 
 type Period = { id: string; name: string; hours: number[] };
 
@@ -61,19 +62,15 @@ function HourMinuteGrid({ periods, value, onChange, defaultPeriod, tone }: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className={`flex gap-1 self-start rounded-[10px] p-1 ${tone === "light" ? "bg-[var(--se-muted)]" : "bg-[var(--se-muted-2)]"}`}>
-        {periods.map((p) => (
-          <button type="button" key={p.id} className={segClass(period === p.id)} onClick={() => setPeriod(p.id)}>{p.name}</button>
-        ))}
-      </div>
+      <SegmentSwitch tone={tone} value={period} onChange={setPeriod} data={periods.map((p) => ({ value: p.id, label: p.name }))} />
       <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">
         {hours.map((h) => (
-          <button type="button" key={h} className={chipClass(hour === h, "px-0 text-base")} onClick={() => onChange(`${pad(h)}:${pad(minute ?? 0)}`)}>{h} 點</button>
+          <ChipButton key={h} on={hour === h} px={0} onClick={() => onChange(`${pad(h)}:${pad(minute ?? 0)}`)}>{h} 點</ChipButton>
         ))}
       </div>
       <div className="grid grid-cols-4 gap-2">
         {MINUTES.map((m) => (
-          <button type="button" key={m} className={chipClass(minute === m, "px-0 text-base")} onClick={() => onChange(`${pad(hour ?? hours[0])}:${pad(m)}`)}>:{pad(m)}</button>
+          <ChipButton key={m} on={minute === m} px={0} onClick={() => onChange(`${pad(hour ?? hours[0])}:${pad(m)}`)}>:{pad(m)}</ChipButton>
         ))}
       </div>
     </div>
@@ -96,26 +93,27 @@ export function EndTimePicker({ startAt, value, onChange }: { startAt: string; v
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-        <button type="button" className={segClass(mode === "duration")} onClick={() => setMode("duration")}>選長度</button>
-        <button type="button" className={segClass(mode === "custom")} onClick={() => setMode("custom")}>自訂結束時間</button>
-      </div>
+      <SegmentSwitch value={mode} onChange={setMode} data={[{ value: "duration", label: "選長度" }, { value: "custom", label: "自訂結束時間" }]} />
       {mode === "duration" ? (
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-3">
             {DURATIONS.map((d) => {
               const end = start === null ? null : start + d * 60;
               return (
-                <button
-                  type="button"
+                <ChipButton
                   key={d}
+                  on={dur === d * 60}
                   disabled={end === null}
-                  className={chipClass(dur === d * 60, "flex flex-col items-center gap-0.5 px-0 py-1.5 leading-tight disabled:opacity-50")}
+                  h="auto"
+                  px={0}
+                  py={6}
                   onClick={() => end !== null && onChange(fromMinutes(end))}
                 >
-                  <span className="text-xs opacity-75">{d} 小時</span>
-                  <span className="text-[15px] font-bold">{end === null ? "--:--" : fromMinutes(end) + (end >= 1440 ? " 隔天" : "")}</span>
-                </button>
+                  <span className="flex flex-col items-center gap-0.5 leading-tight">
+                    <span className="text-xs font-normal opacity-75">{d} 小時</span>
+                    <span className="text-[15px] font-bold">{end === null ? "--:--" : fromMinutes(end) + (end >= 1440 ? " 隔天" : "")}</span>
+                  </span>
+                </ChipButton>
               );
             })}
           </div>

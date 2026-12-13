@@ -101,5 +101,29 @@
     "price": "Price",
     "register": "Register",
     "preparing": "Coming soon"
+  },
+  "event_detail": {
+    "canceled": "This event has been canceled",
+    "date": "Date",
+    "time": "Time",
+    "host": "Host",
+    "venue": "Venue",
+    "fee": "Fee",
+    "rate": "Ratio",
+    "about": "About this event",
+    "note": "Note",
+    "link": "Event link",
+    "copy": "Copy",
+    "edit": "Edit",
+    "delete": "Delete",
+    "weekdays": [
+      " (Sun)",
+      " (Mon)",
+      " (Tue)",
+      " (Wed)",
+      " (Thu)",
+      " (Fri)",
+      " (Sat)"
+    ]
   }
 }

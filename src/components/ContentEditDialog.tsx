@@ -7,7 +7,8 @@ import { ContentCollection } from "@/types/content";
 import { ContentField, emptyContent } from "@/const/content-fields";
 import { contentCityList } from "@/const/cities";
 import { contentsKey } from "@/use/use-contents";
-import { chipClass, segClass } from "@/components/event-dialog/styles";
+import SegmentSwitch from "@/components/event-dialog/SegmentSwitch";
+import ChipButton from "@/components/event-dialog/ChipButton";
 import DialogFrame, { FooterActions, FooterStatus, Hint, Label, SectionTitle, hintBelow } from "@/components/dialog/DialogFrame";
 
 type Props = {
@@ -154,10 +155,10 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                             <Label required={req}>{field.label}</Label>
                             <div className="flex flex-wrap gap-2">
                                 {field.options.map(o => (
-                                    <button type="button" key={o.value} aria-pressed={current === o.value} className={chipClass(current === o.value)}
+                                    <ChipButton key={o.value} on={current === o.value}
                                         onClick={() => form.setFieldValue(field.key, !req && current === o.value ? "" : o.value)}>
                                         {o.label}
-                                    </button>
+                                    </ChipButton>
                                 ))}
                             </div>
                             {desc && <Hint>{desc}</Hint>}
@@ -197,11 +198,10 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
             size={fields.some(f => f.type === "i18n" && f.multiline) ? 760 : 680}
             title={`${isNew ? "新增" : "編輯"}${title}`}
             onSubmit={e => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }}
-            footer={<>
-                <FooterStatus missing={missing} error={error} />
-                <FooterActions onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing}
+            footer={
+                <FooterActions status={<FooterStatus missing={missing} error={error} />} onClose={onClose} onDelete={isNew ? undefined : handleDelete} saving={saving} missing={missing}
                     submitLabel={isNew ? `新增${title}` : "儲存"} deleteHint={deleteHint} />
-            </>}
+            }
         >
             {fields.map(renderField)}
 
@@ -210,12 +210,7 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                 {!hasOwnCity && (
                     <div className="flex flex-col gap-2">
                         <Label>顯示在哪個地區</Label>
-                        <div className="flex flex-wrap gap-1 self-start rounded-[10px] bg-[var(--se-muted)] p-1">
-                            {contentCityList.map(c => (
-                                <button type="button" key={c.id} aria-pressed={values.city === c.id} className={segClass(values.city === c.id)}
-                                    onClick={() => form.setFieldValue("city", c.id)}>{c.name}</button>
-                            ))}
-                        </div>
+                        <SegmentSwitch value={values.city} onChange={(v) => form.setFieldValue("city", v)} data={contentCityList.map(c => ({ value: c.id, label: c.name }))} />
                         <Hint>選「全部地區」會在每個地區都顯示</Hint>
                     </div>
                 )}

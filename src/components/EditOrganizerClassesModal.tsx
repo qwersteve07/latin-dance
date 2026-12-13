@@ -1,7 +1,8 @@
 "use client";
 
+import { CancelButton, RemoveItemButton } from "@/components/dialog/DialogFrame";
 import { useState, useEffect } from "react";
-import { Plus, Trash, Menu } from "lucide-react";
+import { Plus, Menu } from "lucide-react";
 import {
     DanceClass,
     Organizer,
@@ -138,13 +139,7 @@ export default function EditOrganizerClassesDialog({
                                     {...form.getInputProps(`classes.${index}.level`)}
                                 />
                             </div>
-                            <Button
-                                variant="subtle"
-                                color="gray"
-                                onClick={() => form.removeListItem('classes', index)}
-                            >
-                                <Trash className="h-4 w-4 max-md:mr-2" /><span className="hidden max-md:block">刪除</span>
-                            </Button>
+                            <RemoveItemButton onClick={() => form.removeListItem('classes', index)} />
                         </div>
                     ))}
                 </ReactSortable>
@@ -207,11 +202,9 @@ export default function EditOrganizerClassesDialog({
                     </Button>
                 </div>
                 <div className="flex justify-end items-center mt-3">
-                    <div className="w-1/2 flex gap-3">
-                        <Button fullWidth variant="outline" onClick={onClose}>
-                            取消
-                        </Button>
-                        <Button fullWidth onClick={handleSave} loading={buttonLoading}>儲存</Button>
+                    <div className="flex gap-3">
+                        <CancelButton onClick={onClose} />
+                        <Button size="md" onClick={handleSave} loading={buttonLoading}>儲存</Button>
                     </div>
                 </div>
             </div>

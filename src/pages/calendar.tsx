@@ -4,7 +4,7 @@ import listPlugin from "@fullcalendar/list";
 import interactionPlugin from "@fullcalendar/interaction"
 import { useMedia } from "react-use";
 import { useDisclosure } from "@mantine/hooks";
-import { Button } from "@mantine/core"
+import AdminButton from "@/components/AdminButton"
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
@@ -152,7 +152,7 @@ export default function Calendar() {
 
     return (
       <>
-        <DeleteEventModal opened={deleteEventModalOpened} onClose={closeDeleteEventModal} onDelete={onDeleteEvent} />
+        <DeleteEventModal opened={deleteEventModalOpened} onClose={closeDeleteEventModal} onDelete={onDeleteEvent} event={selectEvent} />
         <EventModal opened={eventModalOpened} onClose={closeEventModal} data={selectEvent} onOpenEditModal={handleOpenEventEditModal} onOpenDeleteModal={openDeleteEventModal} />
         <EventDialog opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />
         <div className="flex flex-wrap gap-x-2 gap-y-2 mb-6 text-sm">
@@ -200,9 +200,9 @@ export default function Calendar() {
         <Title>{t('calendar.page_title')}</Title>
         {isLogin &&
           <div className="flex flex-col items-end">
-            <Button className="!w-20 mb-2" onClick={() => {
+            <AdminButton kind="add" className="mb-2" onClick={() => {
               onOpenAddEventModal({ date: dayjs().toDate() })
-            }}>新增</Button>
+            }} />
             <p className="text-xs text-gray-500">可直接點擊日期新增</p>
           </div>}
       </div>

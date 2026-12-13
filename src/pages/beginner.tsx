@@ -49,7 +49,7 @@ export default function Beginner() {
                     <section key={category.id} className="mb-16">
                         <h3 className="text-2xl font-bold mb-5 border-b border-gray-300 pb-4 flex items-center gap-2">
                             {tx(category.name)}
-                            {canEdit && <AdminButton onClick={() => categoryEditor.openEdit(category)} />}
+                            {canEdit && <AdminButton size="xs" onClick={() => categoryEditor.openEdit(category)} />}
                             {canEdit && <AdminButton kind="add" onClick={() => articleEditor.openCreate({ categoryId: category.id })}>新增文章</AdminButton>}
                         </h3>
                         {categoryArticles.length === 0 ? (

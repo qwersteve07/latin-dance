@@ -1,11 +1,11 @@
-import "@/styles/globals.css";
+// CSS 順序：Mantine 在前、globals（Tailwind + 專案覆寫）在後，Tailwind class 才能蓋過 Mantine 預設樣式
 import "@mantine/core/styles.css";
-import { MantineProvider } from "@mantine/core";
+import "@mantine/dates/styles.css";
+import "@/styles/globals.css";
+import { ActionIcon, Button, MantineProvider, SegmentedControl, createTheme } from "@mantine/core";
 import Layout from "@/components/layout";
 import Script from 'next/script';
 import type { AppProps } from 'next/app'
-import "@/styles/globals.css";
-import '@mantine/dates/styles.css';
 import '@/polyfill/object-groupBy'
 import { DefaultSeo } from "next-seo";
 import { appWithTranslation } from 'next-i18next'
@@ -125,7 +125,7 @@ function App({ Component, pageProps }: AppProps) {
 					]
 				}}
 			/>
-			<MantineProvider theme={{ primaryColor: 'red' }}>
+			<MantineProvider theme={theme}>
 				<CookiesProvider>
 					<Layout>
 						<Component {...pageProps} />
@@ -135,5 +135,15 @@ function App({ Component, pageProps }: AppProps) {
 		</>
 	);
 }
+
+// 按鈕類元件統一用 md 圓角（8px）；Chip 不跟 theme，維持膠囊形
+const theme = createTheme({
+	primaryColor: 'red',
+	components: {
+		Button: Button.extend({ defaultProps: { radius: 'md' } }),
+		ActionIcon: ActionIcon.extend({ defaultProps: { radius: 'md' } }),
+		SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: 'md' } }),
+	},
+});
 
 export default appWithTranslation(App)

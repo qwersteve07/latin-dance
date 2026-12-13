@@ -1,4 +1,5 @@
-import { Burger, Drawer, Menu, Select } from "@mantine/core";
+import { Burger, Button, Drawer, Menu, Select } from "@mantine/core";
+import { ChevronDown, Globe } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useDisclosure } from '@mantine/hooks';
@@ -119,21 +120,28 @@ export default function Navigator() {
   const renderLocaleMenu = () => (
     <Menu position="bottom-end" offset={6} width={150} radius="md" shadow="md">
       <Menu.Target>
-        <button
-          type="button"
+        <Button
           aria-label="Language / 語言"
-          className="flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-border-main px-2.5 text-sm font-bold transition [@media(hover:hover)]:hover:border-red-500 [@media(hover:hover)]:hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+          size="sm"
+          variant="default"
+          fw={700}
+          px={10}
+          className="shrink-0 [@media(hover:hover)]:hover:border-red-500"
+          vars={() => ({
+            root: {
+              "--button-bg": "transparent",
+              "--button-hover": "transparent",
+              "--button-color": "var(--text-main)",
+              "--button-hover-color": "var(--mantine-color-red-6)",
+              "--button-bd": "1px solid var(--border-main)",
+            },
+          })}
+          leftSection={<Globe aria-hidden className="h-4 w-4" />}
+          rightSection={<ChevronDown aria-hidden className="h-3 w-3 max-[379px]:hidden" strokeWidth={2.5} />}
+          styles={{ section: { marginInline: 0 }, inner: { gap: 6 } }}
         >
-          <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
           <span lang={currentLocale === 'en' ? 'en' : 'zh-Hant-TW'}>{currentLocale === 'en' ? 'EN' : '中文'}</span>
-          <svg aria-hidden className="max-[379px]:hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+        </Button>
       </Menu.Target>
       <Menu.Dropdown>
         {LOCALE_OPTIONS.map(option => {

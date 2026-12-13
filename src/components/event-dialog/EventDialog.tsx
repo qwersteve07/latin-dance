@@ -1,4 +1,5 @@
-import { Checkbox, Modal, Textarea, TextInput } from "@mantine/core";
+import { ActionIcon, Anchor, Button, Checkbox, UnstyledButton, Modal, Textarea, TextInput } from "@mantine/core";
+import { ChevronLeft, X } from "lucide-react";
 import { DatePickerInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useMediaQuery } from "@mantine/hooks";
@@ -21,7 +22,14 @@ import { Event } from "@/types/event";
 import OptionPicker, { PickerOption } from "./OptionPicker";
 import EditableField from "./EditableField";
 import { EndTimePicker, StartTimePicker, durationMinutes, formatEnd } from "./TimePicker";
-import { chipClass, segClass } from "./styles";
+import SegmentSwitch from "./SegmentSwitch";
+
+const SOURCE_OPTIONS: { value: "template" | "blank"; label: string }[] = [
+  { value: "template", label: "從範本" },
+  { value: "blank", label: "全新" },
+];
+import ChipButton from "./ChipButton";
+import { CancelButton, DialogCloseButton, DoneButton, actionIconVars, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
 const DANCE_ORDER = ["salsa on 1", "salsa on 2", "cuban salsa", "bachata", "zouk", "lambada", "kizomba", "hustle"];
 const danceLabel = (t: string) => t.split(" ").map((w) => (w === "on" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
@@ -46,14 +54,6 @@ const emptyValues = {
   note: "",
   eventUrl: "",
 };
-
-function DoneButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} className="h-10 self-end rounded-lg bg-[var(--se-accent)] px-5 text-sm font-medium text-white disabled:opacity-40">
-      完成
-    </button>
-  );
-}
 
 function Label({ children, required }: { children: React.ReactNode; required?: boolean }) {
   return (
@@ -338,9 +338,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
   const header = (title: string, sub?: string, back?: () => void) => (
     <div className="flex flex-col gap-1.5">
       {back && (
-        <button type="button" onClick={back} className="flex items-center gap-1 self-start text-sm text-[var(--se-accent)]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>回上一步
-        </button>
+        <Anchor component="button" type="button" size="sm" c="var(--se-accent)" underline="hover" display="flex" onClick={back} className="items-center gap-1 self-start">
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />回上一步
+        </Anchor>
       )}
       <h2 className="m-0 text-[26px] font-bold">{title}</h2>
       {sub && <div className="text-[15px] text-[var(--se-text-3)]">{sub}</div>}
@@ -362,9 +362,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
     >
       <div className="relative text-[var(--se-text)]">
         <div className="sticky top-0 z-40 h-0">
-          <button type="button" aria-label="關閉" onClick={onClose} className="absolute right-6 top-6 max-sm:right-4 max-sm:top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)]">
-            <svg className="text-[var(--se-text-2)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
+          <DialogCloseButton onClose={onClose} />
         </div>
 
         {step === "choose" && (
@@ -374,22 +372,22 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               {header("新增舞會", "要從既有的範本開始，還是填一個全新的？")}
             </div>
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-              <button type="button" onClick={() => setStep("template")} disabled={templates.length === 0} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--se-line)] disabled:hover:bg-[var(--se-surface)]">
+              <UnstyledButton unstyled type="button" onClick={() => setStep("template")} disabled={templates.length === 0} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--se-line)] disabled:hover:bg-[var(--se-surface)]">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--se-muted)] text-[var(--se-text)] transition-colors group-hover:bg-[var(--se-accent)] group-hover:text-white group-focus-visible:bg-[var(--se-accent)] group-focus-visible:text-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="16" rx="2" /><path d="M8 7h5M8 11h5" /><path d="M20 8v11a2 2 0 0 1-2 2H9" /></svg>
                 </span>
                 <span className="text-[19px] font-bold">從範本匯入</span>
                 <span className="text-sm leading-relaxed text-[var(--se-text-3)]">固定的舞會選一下就好，名稱、主辦、場地、時間會先幫你帶好，之後都還能改。</span>
                 <span className="text-[13px] font-medium text-[var(--se-text-2)] transition-colors group-hover:text-[var(--se-accent)] group-focus-visible:text-[var(--se-accent)]">{templates.length ? `${templates.length} 個範本 →` : "還沒有你的範本"}</span>
-              </button>
-              <button type="button" onClick={() => { resetToBlank(true); setStep("form"); }} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none">
+              </UnstyledButton>
+              <UnstyledButton unstyled type="button" onClick={() => { resetToBlank(true); setStep("form"); }} className="group flex flex-col gap-3 rounded-2xl border-2 border-[var(--se-line)] bg-[var(--se-surface)] p-6 text-left transition-colors hover:border-[var(--se-accent)] hover:bg-[var(--se-accent-soft)] focus-visible:border-[var(--se-accent)] focus-visible:bg-[var(--se-accent-soft)] focus-visible:outline-none">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--se-muted)] text-[var(--se-text)] transition-colors group-hover:bg-[var(--se-accent)] group-hover:text-white group-focus-visible:bg-[var(--se-accent)] group-focus-visible:text-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                 </span>
                 <span className="text-[19px] font-bold">全新舞會</span>
                 <span className="text-sm leading-relaxed text-[var(--se-text-3)]">特別場、新場地、第一次辦的活動，從空白表單開始填。</span>
                 <span className="text-[13px] font-medium text-[var(--se-text-2)] transition-colors group-hover:text-[var(--se-accent)] group-focus-visible:text-[var(--se-accent)]">空白表單 →</span>
-              </button>
+              </UnstyledButton>
             </div>
             <div className="border-t border-[var(--se-muted)] pt-4 text-[13px] text-[var(--se-text-3)]">選錯了也沒關係，進到表單後上方可以隨時切換「範本 / 全新」。</div>
           </div>
@@ -397,12 +395,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
 
         {step === "template" && (
           <div className="flex h-[90dvh] flex-col max-sm:h-[100dvh]">
-            <div className="flex shrink-0 items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:px-5">
+            <div className="flex shrink-0 items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:pl-5 max-sm:pr-16">
               <h2 className="m-0 text-2xl font-bold">新增舞會</h2>
-              <div className="flex gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                <button type="button" className={segClass(true)}>從範本</button>
-                <button type="button" className={segClass(false)} onClick={() => { resetToBlank(true); setStep("form"); }}>全新</button>
-              </div>
+              <SegmentSwitch value="template" onChange={(v) => { if (v === "blank") { resetToBlank(true); setStep("form"); } }} data={SOURCE_OPTIONS} />
             </div>
             <div className="flex flex-col gap-2 px-8 pb-4 pt-6 max-sm:px-5">
               <p className="m-0 text-[15px] text-[var(--se-text-3)]">選一個範本，套用後還可以修改任何欄位。</p>
@@ -420,7 +415,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-t border-[var(--se-muted-2)] bg-[var(--se-subtle)] px-8 py-4 max-sm:px-5">
               {shownTemplates.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-[var(--se-line-strong)] p-8 text-center text-[15px] text-[var(--se-text-3)]">
-                  找不到符合的範本，<button type="button" className="text-[var(--se-accent)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</button>
+                  找不到符合的範本，<Anchor component="button" type="button" inherit c="var(--se-accent)" underline="always" onClick={() => { resetToBlank(true); setStep("form"); }}>改填全新的</Anchor>
                 </div>
               )}
               {shownTemplates.map((t) => {
@@ -428,7 +423,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                 const on = key === pickedKey;
                 return (
                   <div key={key} className="relative">
-                  <button type="button" onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${canManageTemplate(t) ? "pr-14" : ""} ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
+                  <UnstyledButton unstyled type="button" onClick={() => setPickedTemplate(key)} onDoubleClick={() => applyTemplate(key)} className={`flex w-full gap-4 rounded-2xl px-5 py-4 text-left ${canManageTemplate(t) ? "pr-14" : ""} ${on ? "border-2 border-[var(--se-accent)] bg-[var(--se-accent-soft)]" : "border-2 border-[var(--se-muted-2)] bg-[var(--se-surface)]"}`}>
                     <span className={`mt-1 h-[22px] w-[22px] shrink-0 rounded-full bg-[var(--se-surface)] ${on ? "border-[7px] border-[var(--se-accent)]" : "border-2 border-[var(--se-line-dashed)]"}`} />
                     <span className="flex flex-1 flex-col gap-2.5">
                       <span className="text-lg font-bold">{t.title}</span>
@@ -438,42 +433,48 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                         <span className="flex flex-col gap-0.5"><span className="text-xs text-[var(--se-text-3)]">時間</span>{t.startAt} – {formatEnd(t.startAt, t.endAt)}</span>
                       </span>
                     </span>
-                  </button>
+                  </UnstyledButton>
                   {canManageTemplate(t) && (
-                    <button type="button" aria-label={`刪除模板 ${t.title}`} title="刪除模板" onClick={() => handleDeleteTemplate(t)} className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-[var(--se-text-3)] outline-none hover:bg-[var(--se-muted)] hover:text-[var(--se-accent)] focus-visible:ring-2 focus-visible:ring-[var(--se-ring)]">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                    </button>
+                    <div className="absolute right-3 top-3">
+                      <ActionIcon
+                        aria-label={`刪除模板 ${t.title}`}
+                        title="刪除模板"
+                        size="lg"
+                        variant="subtle"
+                        vars={actionIconVars({ color: "var(--se-text-3)", hoverColor: "var(--se-accent)", hover: "var(--se-muted)" })}
+                        onClick={() => handleDeleteTemplate(t)}
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </ActionIcon>
+                    </div>
                   )}
                   </div>
                 );
               })}
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[var(--se-muted-2)] px-8 py-4 max-sm:px-5">
-              <button type="button" className="text-sm text-[var(--se-text-2)] underline" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</button>
-              <button type="button" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)} className="h-12 rounded-xl bg-[var(--se-accent)] px-6 text-base font-medium text-white disabled:opacity-50">
+              <Anchor component="button" type="button" size="sm" c="var(--se-text-2)" underline="always" onClick={() => { resetToBlank(true); setStep("form"); }}>不用範本，改填全新的</Anchor>
+              <Button type="button" size="md" color="var(--se-accent)" disabled={!pickedKey} onClick={() => pickedKey && applyTemplate(pickedKey)}>
                 套用範本
-              </button>
+              </Button>
             </div>
           </div>
         )}
 
         {step === "form" && (
           <form onSubmit={(e) => { setSubmitted(true); form.onSubmit(handleSubmit)(e); }} className="flex flex-col">
-            <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:px-5">
+            <div className="sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:flex-wrap max-sm:rounded-none max-sm:pl-5 max-sm:pr-16">
               <h2 className="m-0 text-2xl font-bold">{id ? "編輯舞會" : "新增舞會"}</h2>
               {isCopy && <span className="text-sm text-[var(--se-text-3)]">已帶入原活動的內容，記得改日期</span>}
               {!id && !isCopy && (
-                <div className="flex gap-1 rounded-[10px] bg-[var(--se-muted)] p-1">
-                  <button type="button" className={segClass(Boolean(appliedTemplate))} onClick={() => setStep("template")}>從範本</button>
-                  <button type="button" className={segClass(!appliedTemplate)} onClick={() => resetToBlank(true)}>全新</button>
-                </div>
+                <SegmentSwitch value={appliedTemplate ? "template" : "blank"} onChange={(v) => (v === "template" ? setStep("template") : resetToBlank(true))} data={SOURCE_OPTIONS} />
               )}
             </div>
 
             {appliedTemplate && (
               <div className="mx-8 mt-5 flex items-center justify-between gap-3 rounded-xl bg-[var(--se-accent-soft)] px-4 py-3 text-sm max-sm:mx-5">
                 <span>已套用範本 <b>{appliedTemplate}</b>，下面的欄位都可以再改。</span>
-                <button type="button" className="shrink-0 font-medium text-[var(--se-accent)]" onClick={() => resetToBlank(true)}>清空重填</button>
+                <Anchor component="button" type="button" inherit fw={500} c="var(--se-accent)" underline="hover" className="shrink-0" onClick={() => resetToBlank(true)}>清空重填</Anchor>
               </div>
             )}
 
@@ -530,9 +531,9 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                     {DANCE_ORDER.filter((t) => (danceTypes as string[]).includes(t)).map((t) => {
                       const on = values.types.includes(t);
                       return (
-                        <button type="button" key={t} aria-pressed={on} className={chipClass(on)} onClick={() => form.setFieldValue("types", on ? values.types.filter((x) => x !== t) : [...values.types, t])}>
+                        <ChipButton key={t} on={on} onClick={() => form.setFieldValue("types", on ? values.types.filter((x) => x !== t) : [...values.types, t])}>
                           {danceLabel(t)}
-                        </button>
+                        </ChipButton>
                       );
                     })}
                   </div>
@@ -560,14 +561,14 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               </div>
               <div className="flex shrink-0 gap-3 max-sm:flex-wrap max-sm:justify-end">
                 {!id && (
-                  <button type="button" onClick={handleSaveTemplate} disabled={templateSaving} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base disabled:opacity-60">
-                    {templateSaving ? "儲存中…" : "存為模板"}
-                  </button>
+                  <Button type="button" size="md" variant="default" vars={outlineButtonVars()} onClick={handleSaveTemplate} loading={templateSaving}>
+                    存為模板
+                  </Button>
                 )}
-                <button type="button" onClick={onClose} className="h-12 rounded-xl border border-[var(--se-line)] bg-[var(--se-surface)] px-5 text-base">取消</button>
-                <button type="submit" disabled={loading} className={`h-12 rounded-xl px-7 text-base font-medium text-white ${missing ? "bg-[var(--se-accent-disabled)]" : "bg-[var(--se-accent)]"} disabled:opacity-60`}>
-                  {loading ? "儲存中…" : id ? "儲存" : "新增舞會"}
-                </button>
+                <CancelButton onClick={onClose} />
+                <Button type="submit" size="md" loading={loading} color={missing ? "var(--se-accent-disabled)" : "var(--se-accent)"}>
+                  {id ? "儲存" : "新增舞會"}
+                </Button>
               </div>
             </div>
           </form>
