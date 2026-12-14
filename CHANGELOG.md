@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.2.0](https://github.com/qwersteve07/latin-dance/compare/v3.1.1...v3.2.0) (2026-12-14)
+
+
+### ✨ Features
+
+* **mcp:** add organizer profile and class editing tools ([d0c83a8](https://github.com/qwersteve07/latin-dance/commit/d0c83a8c82c21185076372d17558b67d183cac55))
+* restyle organizer edit modals with DialogFrame ([0e29e43](https://github.com/qwersteve07/latin-dance/commit/0e29e43992e995da0ce0792db0902892d99af1ae))
+
+
+### 🐛 Bug Fixes
+
+* polish select styles and keep unknown select values ([84e12d7](https://github.com/qwersteve07/latin-dance/commit/84e12d73e16025918396181c65c31b82bceb7a7d))
+* sign ImageKit uploads on the server ([384a0d8](https://github.com/qwersteve07/latin-dance/commit/384a0d8cbc0d107ca9b947a94166962c445e41f0))
+* theme inputs, tabs and tables for dark mode ([571ee37](https://github.com/qwersteve07/latin-dance/commit/571ee3756eb695a90f65148c0ab6f6211403629d))
+
+
+### 🎨 Styles
+
+* shrink dialog inputs and unify admin search inputs ([b8d2a38](https://github.com/qwersteve07/latin-dance/commit/b8d2a383ae385ddc0aa49926f3373bd018a78d9e))
+
+
+### 👷 CI
+
+* release automatically when a PR is merged into main ([56dc8b8](https://github.com/qwersteve07/latin-dance/commit/56dc8b88f827520a5177ee643559685491ae5dbb))
+
 ## [3.1.1](https://github.com/qwersteve07/latin-dance/compare/v3.1.0...v3.1.1) (2026-12-14)
 
 ## [3.1.0](https://github.com/qwersteve07/latin-dance/compare/v3.0.0...v3.1.0) (2026-12-14)
