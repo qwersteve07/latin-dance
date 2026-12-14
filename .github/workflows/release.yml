@@ -1,0 +1,47 @@
+# PR 合併進 main 之後自動發版：commit-and-tag-version 依上一個 tag 之後的 Conventional Commits 決定版號
+#   BREAKING CHANGE / feat! → major，feat → minor，其他（fix、style、refactor…）→ patch
+# 然後更新 CHANGELOG.md、package.json、package-lock.json，建立 release commit 和 tag 推回 main。
+# Vercel 會再部署一次 release commit，頁尾版號跟著更新。
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# 連續合併時一個一個跑，避免兩次發版搶同一個版號
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # release commit 推回 main 時不要再發一次版
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release)') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0 # 要有完整歷史和 tag 才能判斷版號
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Bump version, update changelog and tag
+        env:
+          HUSKY: "0"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npx --yes commit-and-tag-version@12
+          echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
+
+      - name: Push release commit and tag
+        run: git push origin HEAD:main --follow-tags
+
+      - name: Summary
+        run: echo "Released v$VERSION" >> "$GITHUB_STEP_SUMMARY"
