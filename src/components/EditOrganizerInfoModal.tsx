@@ -120,16 +120,16 @@ export default function EditOrganizerInfoDialog({ organizer, isNew = false, open
                 />
                 <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
                     {isNew && (
-                        <TextInput label={<Label required>代號（id）</Label>} placeholder="例如 flow-taipei" size="lg" radius={10}
+                        <TextInput label={<Label required>代號（id）</Label>} placeholder="例如 flow-taipei" size="md" radius={10}
                             description="小寫英數與 -。主辦方帳號的角色要設成這個值，才能編輯自己的資料" {...hintBelow}
                             {...form.getInputProps("id")} error={err("id")} />
                     )}
-                    <TextInput label={<Label required>名稱</Label>} size="lg" radius={10} {...form.getInputProps("name")} error={err("name")} />
+                    <TextInput label={<Label required>名稱</Label>} size="md" radius={10} {...form.getInputProps("name")} error={err("name")} />
                 </div>
             </div>
-            <Textarea label={<Label required>描述（中文）</Label>} placeholder="關於這個團隊的介紹" size="lg" radius={10} autosize minRows={5}
+            <Textarea label={<Label required>描述（中文）</Label>} placeholder="關於這個團隊的介紹" size="md" radius={10} autosize minRows={5}
                 {...form.getInputProps("content")} error={err("content")} />
-            <Textarea label={<Label>描述（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" radius={10} autosize minRows={3}
+            <Textarea label={<Label>描述（English）</Label>} placeholder="沒填時英文版顯示中文" size="md" radius={10} autosize minRows={3}
                 {...form.getInputProps("contentEn")} />
 
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
@@ -161,7 +161,7 @@ export default function EditOrganizerInfoDialog({ organizer, isNew = false, open
 /** 整列可點的勾選框，樣式同 ContentEditDialog */
 function CheckRow({ label, hint, ...props }: { label: string; hint?: string; checked?: boolean; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
     return (
-        <label className="flex min-h-12 cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
+        <label className="flex min-h-[42px] cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
             <Checkbox color="red" checked={props.checked} onChange={props.onChange} />
             <span className="font-medium">{label}</span>
             {hint && <Hint>{hint}</Hint>}

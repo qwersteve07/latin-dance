@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { TextInput } from "@mantine/core";
 import Loading from "@/components/loading";
 import OuterLink from "@/components/outerLink";
 import AdminButton from "@/components/AdminButton";
@@ -8,6 +7,7 @@ import { areaList } from "@/const/cities";
 import { LocationContent } from "@/types/content";
 import { useContents } from "@/use/use-contents";
 import { useContentEditor } from "@/use/use-content-editor";
+import SearchInput from "@/components/admin/SearchInput";
 
 /** 權限管理 › 場地管理：活動與 workshop 的地點選單都來自這裡 */
 export default function LocationsPanel() {
@@ -27,7 +27,7 @@ export default function LocationsPanel() {
                 <p className="text-sm text-gray-500">活動與 workshop 的地點選單都來自這份清單，共 {items.length} 個場地。</p>
                 {editor.canEdit && <AdminButton kind="add" onClick={() => editor.openCreate()}>新增場地</AdminButton>}
             </div>
-            <TextInput className="mb-8 max-w-sm" placeholder="搜尋場地名稱或代號" value={keyword} onChange={e => setKeyword(e.currentTarget.value)} />
+            <SearchInput placeholder="搜尋場地名稱或代號" value={keyword} onChange={setKeyword} />
             {error && <p>資料讀取失敗</p>}
             {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
             {areaList.map(area => {

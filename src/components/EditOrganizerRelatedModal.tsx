@@ -117,10 +117,10 @@ export default function EditOrganizerRelatedDialog({ organizer, relatedId, opene
                     name={values.name}
                     onSelect={file => { setImageFile(file); setPreviewUrl(URL.createObjectURL(file)) }}
                 />
-                <TextInput className="w-full min-w-0 flex-1" label={<Label required>名稱</Label>} size="lg" radius={10}
+                <TextInput className="w-full min-w-0 flex-1" label={<Label required>名稱</Label>} size="md" radius={10}
                     {...form.getInputProps("name")} error={err("name")} />
             </div>
-            <Textarea label={<Label required>描述</Label>} placeholder="關於這個關聯的介紹" size="lg" radius={10} autosize minRows={5}
+            <Textarea label={<Label required>描述</Label>} placeholder="關於這個關聯的介紹" size="md" radius={10} autosize minRows={5}
                 {...form.getInputProps("content")} error={err("content")} />
 
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">

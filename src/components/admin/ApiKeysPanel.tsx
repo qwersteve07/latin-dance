@@ -126,7 +126,7 @@ function CreateKeyDialog({ opened, onClose, onCreated }: { opened: boolean; onCl
         <DialogFrame opened={opened} onClose={close} size={560} title="新增金鑰"
             onSubmit={(e) => { e.preventDefault(); handleCreate(); }}
             footer={<FooterActions status={<FooterStatus missing={missing} error={message} />} onClose={close} saving={saving} missing={missing} submitLabel="新增金鑰" />}>
-            <TextInput label={<Label required>名稱</Label>} {...hintBelow} description="用來辨認是哪台裝置，例如「我的 MacBook」" size="lg" radius={10}
+            <TextInput label={<Label required>名稱</Label>} {...hintBelow} description="用來辨認是哪台裝置，例如「我的 MacBook」" size="md" radius={10}
                 maxLength={50} value={name} onChange={e => setName(e.currentTarget.value)} data-autofocus />
             <Hint>金鑰的權限和你的帳號一樣，可以新增、編輯、取消和刪除活動，也能管理場地，但不能登入網站或管理帳號。</Hint>
         </DialogFrame>

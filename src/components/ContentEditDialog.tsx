@@ -134,16 +134,16 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                 return (
                     // 多行文字上下排，單行左右並排
                     <div key={field.key} className={field.multiline ? "flex flex-col gap-4" : "grid grid-cols-2 gap-4 max-sm:grid-cols-1"}>
-                        <Input label={<Label required={req}>{field.label}（中文）</Label>} description={desc} {...hintBelow} size="lg" radius={10} {...extra}
+                        <Input label={<Label required={req}>{field.label}（中文）</Label>} description={desc} {...hintBelow} size="md" radius={10} {...extra}
                             {...form.getInputProps(`${field.key}.tw`)} error={err(`${field.key}.tw`)} />
-                        <Input label={<Label>{field.label}（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" radius={10} {...extra}
+                        <Input label={<Label>{field.label}（English）</Label>} placeholder="沒填時英文版顯示中文" size="md" radius={10} {...extra}
                             {...form.getInputProps(`${field.key}.en`)} />
                     </div>
                 );
             }
             case "id":
                 return (
-                    <TextInput key={field.key} label={<Label>{field.label}</Label>} disabled={!isNew} placeholder="留空自動產生" size="lg" radius={10}
+                    <TextInput key={field.key} label={<Label>{field.label}</Label>} disabled={!isNew} placeholder="留空自動產生" size="md" radius={10}
                         description={isNew ? desc ?? "留空會自動產生" : "建立後不能修改"} {...hintBelow}
                         {...form.getInputProps(field.key)} error={err(field.key)} />
                 );
@@ -171,25 +171,25 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                     );
                 }
                 return (
-                    <Select key={field.key} label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="lg" radius={10}
+                    <Select key={field.key} label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="md" radius={10}
                         data={options} searchable allowDeselect={!req} comboboxProps={{ zIndex: 1000, classNames: { dropdown: "event-dialog-pop" } }}
                         {...form.getInputProps(field.key)} error={err(field.key)} />
                 );
             }
             case "checkbox":
                 return (
-                    <label key={field.key} className="flex min-h-12 cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
+                    <label key={field.key} className="flex min-h-[42px] cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
                         <Checkbox color="red" {...form.getInputProps(field.key, { type: "checkbox" })} />
                         <span className="font-medium">{field.label}</span>
                         {desc && <span className="text-[13px] text-[var(--se-text-3)]">{desc}</span>}
                     </label>
                 );
             case "textarea":
-                return <Textarea key={field.key} label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="lg" radius={10} autosize minRows={4}
+                return <Textarea key={field.key} label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="md" radius={10} autosize minRows={4}
                     {...form.getInputProps(field.key)} error={err(field.key)} />;
             default:
                 return <TextInput key={field.key} type={field.type === "url" ? "url" : field.type === "date" ? "date" : field.type === "time" ? "time" : "text"}
-                    label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="lg" radius={10}
+                    label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="md" radius={10}
                     placeholder={field.type === "url" ? "https://…" : undefined}
                     {...form.getInputProps(field.key)} error={err(field.key)} />;
         }
@@ -220,7 +220,7 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                 )}
                 <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
                     <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow}
-                        allowDecimal={false} size="lg" radius={10} {...form.getInputProps("order")} />
+                        allowDecimal={false} size="md" radius={10} {...form.getInputProps("order")} />
                 </div>
             </div>
         </DialogFrame>
