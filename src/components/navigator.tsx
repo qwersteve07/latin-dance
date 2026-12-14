@@ -109,9 +109,10 @@ export default function Navigator() {
         }))}
         allowDeselect={false}
         aria-label={t('nav.city')}
+        radius="md"
         rightSectionWidth={28}
         styles={{ input: { paddingLeft: 10, paddingRight: 28 }, option: { whiteSpace: 'nowrap' } }}
-        {...(compact ? { comboboxProps: { width: 'max-content', position: 'bottom-start' as const } } : {})}
+        comboboxProps={{ radius: 'md', ...(compact ? { width: 'max-content', position: 'bottom-start' as const } : {}) }}
       />
     )
   }

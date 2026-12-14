@@ -114,7 +114,7 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
         />
       }
     >
-      <TextInput label={<Label required>場地名稱</Label>} placeholder="例如 Flow Taipei" size="lg" radius={10} {...form.getInputProps("name")} error={err("name")} />
+      <TextInput label={<Label required>場地名稱</Label>} placeholder="例如 Flow Taipei" size="md" radius={10} {...form.getInputProps("name")} error={err("name")} />
 
       <div className="flex flex-col gap-2">
         <Label required>城市</Label>
@@ -123,7 +123,7 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
         {err("city") && <span className="text-sm text-[var(--se-accent)]">{err("city")}</span>}
       </div>
 
-      <TextInput label={<Label required>Google Maps 連結</Label>} description="活動詳情的地點會連到這裡" {...hintBelow} placeholder="https://maps.app.goo.gl/…" size="lg" radius={10} {...form.getInputProps("url")} error={err("url")} />
+      <TextInput label={<Label required>Google Maps 連結</Label>} description="活動詳情的地點會連到這裡" {...hintBelow} placeholder="https://maps.app.goo.gl/…" size="md" radius={10} {...form.getInputProps("url")} error={err("url")} />
 
       <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
         <SectionTitle>進階設定</SectionTitle>
@@ -133,13 +133,13 @@ export default function LocationDialog({ opened, onClose, item }: { opened: bool
             description={isNew ? "英數與 -，例如 flow-taipei；留空會自動產生，建立後不能修改" : "建立後不能修改"}
             {...hintBelow}
             placeholder="留空自動產生"
-            size="lg"
+            size="md"
             radius={10}
             disabled={!isNew}
             {...form.getInputProps("id")}
             error={err("id")}
           />
-          <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow} allowDecimal={false} size="lg" radius={10} {...form.getInputProps("order")} />
+          <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow} allowDecimal={false} size="md" radius={10} {...form.getInputProps("order")} />
         </div>
       </div>
     </DialogFrame>

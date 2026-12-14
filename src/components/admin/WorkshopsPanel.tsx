@@ -1,6 +1,5 @@
 import { useState } from "react";
 import dayjs from "dayjs";
-import { TextInput } from "@mantine/core";
 import Loading from "@/components/loading";
 import AdminButton from "@/components/AdminButton";
 import DanceTypeBadge from "@/components/danceTypeBadge";
@@ -12,6 +11,7 @@ import { useContents } from "@/use/use-contents";
 import { useContentEditor } from "@/use/use-content-editor";
 import { getLocate } from "@/utils/getLocate";
 import { isUpcomingWorkshop, workshopDateRange } from "@/utils/workshop";
+import SearchInput from "@/components/admin/SearchInput";
 
 const cityName = (id?: string) => contentCityList.find((c) => c.id === (id || "all"))?.name || id;
 
@@ -60,7 +60,7 @@ export default function WorkshopsPanel() {
                 <p className="text-sm text-gray-500">即將舉行的 workshop 會顯示在網站上方的 Upcoming Workshop 列表；過了結束日期就會自動隱藏。</p>
                 <AdminButton kind="add" onClick={() => editor.openCreate()}>新增 Workshop</AdminButton>
             </div>
-            <TextInput className="mb-8 max-w-sm" placeholder="搜尋名稱或舞種" value={keyword} onChange={(e) => setKeyword(e.currentTarget.value)} />
+            <SearchInput placeholder="搜尋名稱或舞種" value={keyword} onChange={setKeyword} />
             {error && <p>資料讀取失敗</p>}
             {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
             {!isLoading && (

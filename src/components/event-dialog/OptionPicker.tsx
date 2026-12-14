@@ -130,20 +130,20 @@ export default function OptionPicker({
           <div ref={targetRef} className="relative">
             <label className="relative block">
               <span className="sr-only">{placeholder}</span>
-              <svg className="absolute left-3.5 top-[15px] text-[var(--se-text-3)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+              <svg className="absolute left-3.5 top-3 text-[var(--se-text-3)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
               <input
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); openDropdown(); }}
                 onFocus={openDropdown}
                 onClick={openDropdown}
                 placeholder={showSelectedHint ? `已選：${selected.label}` : placeholder}
-                className={`h-12 w-full rounded-[10px] bg-[var(--se-surface)] pl-[42px] pr-12 text-[15px] outline-none ${open ? "border-2 border-[var(--se-accent)]" : "border border-[var(--se-line-strong)]"} ${showSelectedHint ? "placeholder:font-bold placeholder:text-[var(--se-accent-strong)]" : "placeholder:text-[var(--se-text-4)]"}`}
+                className={`h-[42px] w-full rounded-[10px] bg-[var(--se-surface)] pl-[42px] pr-12 text-[15px] outline-none ${open ? "border-2 border-[var(--se-accent)]" : "border border-[var(--se-line-strong)]"} ${showSelectedHint ? "placeholder:font-bold placeholder:text-[var(--se-accent-strong)]" : "placeholder:text-[var(--se-text-4)]"}`}
               />
             </label>
-            <div className="absolute right-1 top-0.5">
+            <div className="absolute right-1 top-1">
               <ActionIcon
                 aria-label="展開清單"
-                size="xl"
+                size="lg"
                 variant="subtle"
                 vars={actionIconVars()}
                 onClick={() => (open ? setOpen(false) : openDropdown())}
