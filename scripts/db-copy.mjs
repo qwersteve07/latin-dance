@@ -45,7 +45,8 @@ try {
   const client = await dst.connect();
   try {
     await client.query("BEGIN");
-    await client.query(`TRUNCATE ${TABLES.join(", ")}`);
+    // api_keys 參照 users，要一起清空；金鑰不複製，每個站各自建立
+    await client.query(`TRUNCATE ${[...TABLES, "api_keys"].join(", ")}`);
     for (const table of TABLES) {
       if (data[table].length === 0) continue;
       // 用 json_populate_recordset 一次寫入整張表，欄位型別依目標表定義轉換
