@@ -24,7 +24,7 @@ export function registerQueries({ server, actor }: ToolContext) {
     }, guard(async () => json({
         username: actor.username,
         role: actor.role,
-        permission: isSuperUser(actor.role) ? "管理者：可以管理全部活動、場地和 workshop" : "主辦方：只能管理自己主辦的活動",
+        permission: isSuperUser(actor.role) ? "管理者：可以管理全部活動、場地、workshop 和主辦方資料" : `主辦方：只能管理自己主辦的活動，以及自己的主辦方資料和課程（主辦方 id: ${actor.role}）`,
     })));
 
     server.registerTool("list_events", {
@@ -124,10 +124,10 @@ export function registerQueries({ server, actor }: ToolContext) {
     server.registerTool("list_changes", {
         title: "查詢異動紀錄",
         description:
-            "列出最近的異動，新的在前：誰、什麼時候、做了什麼、改之前和改之後。包含網站和 MCP 對活動的修改，以及 MCP 對場地和 workshop 的修改。" +
+            "列出最近的異動，新的在前：誰、什麼時候、做了什麼、改之前和改之後。包含網站和 MCP 對活動的修改，以及 MCP 對場地、workshop 和主辦方資料的修改。" +
             "要復原刪除的活動，先用這裡找到活動 id。",
         inputSchema: {
-            targetId: z.string().optional().describe("只看這個活動、場地或 workshop 的異動"),
+            targetId: z.string().optional().describe("只看這個活動、場地、workshop 或主辦方的異動"),
             limit: z.number().int().min(1).max(50).optional().describe("筆數，預設 20"),
         },
         annotations: readOnly,

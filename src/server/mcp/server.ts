@@ -3,6 +3,7 @@ import type { Actor } from "../change-log";
 import { instructions } from "./instructions";
 import { registerContents } from "./tools/contents";
 import { registerEvents } from "./tools/events";
+import { registerOrganizers } from "./tools/organizers";
 import { registerQueries } from "./tools/queries";
 
 export function createMcpServer(actor: Actor) {
@@ -11,5 +12,6 @@ export function createMcpServer(actor: Actor) {
     registerQueries(context);
     registerEvents(context);
     registerContents(context);
+    registerOrganizers(context);
     return server;
 }
