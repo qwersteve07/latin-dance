@@ -148,13 +148,17 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                         {...form.getInputProps(field.key)} error={err(field.key)} />
                 );
             case "select": {
-                if (field.options.length <= MAX_CHIP_OPTIONS) {
-                    const current = values[field.key];
+                const current = values[field.key];
+                // 目前的值不在選項裡（例如分類已刪除）時仍列出來，不然看起來像沒選、存檔會被清掉
+                const options = current && !field.options.some(o => o.value === current)
+                    ? [...field.options, { value: current, label: `${current}（找不到）` }]
+                    : field.options;
+                if (options.length <= MAX_CHIP_OPTIONS) {
                     return (
                         <div key={field.key} className="flex flex-col gap-2">
                             <Label required={req}>{field.label}</Label>
                             <div className="flex flex-wrap gap-2">
-                                {field.options.map(o => (
+                                {options.map(o => (
                                     <ChipButton key={o.value} on={current === o.value}
                                         onClick={() => form.setFieldValue(field.key, !req && current === o.value ? "" : o.value)}>
                                         {o.label}
@@ -168,7 +172,7 @@ export default function ContentEditDialog({ collection, opened, onClose, item, d
                 }
                 return (
                     <Select key={field.key} label={<Label required={req}>{field.label}</Label>} description={desc} {...hintBelow} size="lg" radius={10}
-                        data={field.options} searchable allowDeselect={!req} comboboxProps={{ zIndex: 1000 }}
+                        data={options} searchable allowDeselect={!req} comboboxProps={{ zIndex: 1000, classNames: { dropdown: "event-dialog-pop" } }}
                         {...form.getInputProps(field.key)} error={err(field.key)} />
                 );
             }
