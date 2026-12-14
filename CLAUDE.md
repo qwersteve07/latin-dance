@@ -11,6 +11,7 @@ Package manager is pnpm (`packageManager` field). `package-lock.json` is still c
 - `npm run lint` — `next lint`
 - `pnpm db:up` / `db:migrate` / `db:seed` / `db:user <username> <password> <role>` — local Postgres (docker, port 5433), schema, seed data and accounts. See README「本機資料庫」.
 - `pnpm db:copy "<target url>"` — copy the local DB (events, organizers, users, contents) into another DB, e.g. the Vercel + Neon test site; truncates the target first. See README「測試站」.
+- `mcp/server.ts` — stdio MCP server (read/create events, workshops, venues; events from templates) that calls the site's API with an account from env vars. Run it with `node_modules/.bin/tsx mcp/server.ts`, not via a pnpm script (pnpm prints to stdout and breaks stdio). See `mcp/README.md`.
 - `npm run release` — `commit-and-tag-version` (changelog + version bump + tag). Run on `main` when releasing; on a feature branch only bump `package.json`/`package-lock.json` if asked. The footer shows `package.json`'s version.
 
 There is no test suite. Commits are validated by commitlint via a husky `commit-msg` hook, so use Conventional Commits (`feat:`, `fix:`, `chore:` ...).
