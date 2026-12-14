@@ -6,6 +6,7 @@ import Loading from "@/components/loading";
 import AdminButton from "@/components/AdminButton";
 import { fetcher } from "@/utils/fetcher";
 import { useAppState } from "@/store/appState";
+import SearchInput from "@/components/admin/SearchInput";
 
 type User = { id: number; username: string; role: string };
 type Editing = { mode: "create" } | { mode: "edit"; user: User } | null;
@@ -48,7 +49,7 @@ export default function UsersPanel() {
                 <p className="text-sm text-gray-500">共 {users.length} 個帳號，其中 {adminCount} 個管理者。主辦單位帳號只能管理自己的活動、模板與主辦方資料。</p>
                 <AdminButton kind="add" onClick={() => setEditing({ mode: "create" })}>新增用戶</AdminButton>
             </div>
-            <TextInput className="mb-6 max-w-sm" placeholder="搜尋帳號或主辦單位" value={keyword} onChange={e => setKeyword(e.currentTarget.value)} />
+            <SearchInput placeholder="搜尋帳號或主辦單位" value={keyword} onChange={setKeyword} />
             {(error || data?.error) && <p>資料讀取失敗{data?.error ? `：${data.error}` : ""}</p>}
             {isLoading && <div className="flex justify-center my-12"><Loading /></div>}
             {!isLoading && filtered.length > 0 && (
@@ -187,13 +188,13 @@ function UserModal({ editing, myId, roleOptions, onClose, onSaved }: {
                 />
             }
         >
-            <TextInput label={<Label required={!isEdit}>帳號</Label>} {...hintBelow} size="lg" radius={10}
+            <TextInput label={<Label required={!isEdit}>帳號</Label>} {...hintBelow} size="md" radius={10}
                 description={isEdit ? "帳號建立後不能修改" : "英數與 . _ -，2～50 個字元"}
                 value={username} onChange={e => setUsername(e.currentTarget.value)} disabled={isEdit} />
-            <Select label={<Label required>角色</Label>} {...hintBelow} size="lg" radius={10} searchable data={options} value={role} onChange={setRole} disabled={isSelf}
+            <Select label={<Label required>角色</Label>} {...hintBelow} size="md" radius={10} searchable data={options} value={role} onChange={setRole} disabled={isSelf}
                 description={isSelf ? "不能修改自己的角色" : "主辦單位帳號只能管理自己的活動、模板與主辦方資料"}
                 comboboxProps={{ zIndex: 1000, classNames: { dropdown: "event-dialog-pop" } }} nothingFoundMessage="找不到主辦單位" />
-            <PasswordInput label={<Label required={!isEdit}>{isEdit ? "重設密碼" : "密碼"}</Label>} {...hintBelow} size="lg" radius={10}
+            <PasswordInput label={<Label required={!isEdit}>{isEdit ? "重設密碼" : "密碼"}</Label>} {...hintBelow} size="md" radius={10}
                 value={password} onChange={e => setPassword(e.currentTarget.value)}
                 description={isEdit ? "留空表示不變更；至少 8 個字元" : "至少 8 個字元"} autoComplete="new-password" />
             {isEdit && <Hint>角色變更與刪除會在對方下次換發登入憑證時生效（最長 1 天）。{isSelf && "不能刪除自己的帳號。"}</Hint>}

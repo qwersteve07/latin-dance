@@ -30,7 +30,7 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
       </div>
       <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
       {footer && (
-        <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
+        <div className="sticky bottom-0 z-30 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
           {footer}
         </div>
       )}

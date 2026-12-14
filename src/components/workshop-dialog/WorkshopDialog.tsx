@@ -179,12 +179,12 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
       }
     >
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
-              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label>結束日期</Label>} description="多天的 workshop 填最後一天；過了這天才會從列表消失" {...hintBelow} valueFormat="YYYY/MM/DD" placeholder="單日活動不用填" size="lg" radius={10} clearable minDate={values.date ?? undefined} {...form.getInputProps("endDate")} error={err("endDate")} />
+              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="md" radius={10} {...form.getInputProps("date")} error={err("date")} />
+              <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label>結束日期</Label>} description="多天的 workshop 填最後一天；過了這天才會從列表消失" {...hintBelow} valueFormat="YYYY/MM/DD" placeholder="單日活動不用填" size="md" radius={10} clearable minDate={values.date ?? undefined} {...form.getInputProps("endDate")} error={err("endDate")} />
             </div>
             <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-              <TextInput label={<Label required>名稱（中文）</Label>} placeholder="例如 Bachata Sensual Weekender" size="lg" radius={10} {...form.getInputProps("name.tw")} error={err("name.tw")} />
-              <TextInput label={<Label>名稱（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" radius={10} {...form.getInputProps("name.en")} />
+              <TextInput label={<Label required>名稱（中文）</Label>} placeholder="例如 Bachata Sensual Weekender" size="md" radius={10} {...form.getInputProps("name.tw")} error={err("name.tw")} />
+              <TextInput label={<Label>名稱（English）</Label>} placeholder="沒填時英文版顯示中文" size="md" radius={10} {...form.getInputProps("name.en")} />
             </div>
 
             <div className="flex flex-col gap-3">
@@ -246,12 +246,12 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
               <SectionTitle>其他資訊</SectionTitle>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                <TextInput label={<Label>費用（中文）</Label>} placeholder="例如 早鳥 3,000 TWD" size="lg" radius={10} {...form.getInputProps("price.tw")} />
-                <TextInput label={<Label>費用（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" radius={10} {...form.getInputProps("price.en")} />
+                <TextInput label={<Label>費用（中文）</Label>} placeholder="例如 早鳥 3,000 TWD" size="md" radius={10} {...form.getInputProps("price.tw")} />
+                <TextInput label={<Label>費用（English）</Label>} placeholder="沒填時英文版顯示中文" size="md" radius={10} {...form.getInputProps("price.en")} />
               </div>
-              <Textarea label={<Label>課程說明（中文）</Label>} placeholder="老師、課程內容、報名方式……" size="lg" autosize minRows={4} radius={10} {...form.getInputProps("details.tw")} />
-              <Textarea label={<Label>課程說明（English）</Label>} placeholder="沒填時英文版顯示中文" size="lg" autosize minRows={3} radius={10} {...form.getInputProps("details.en")} />
-              <TextInput label={<Label>報名連結</Label>} placeholder="報名表、FB 活動或 IG 貼文網址；沒填會顯示「活動籌備中」" size="lg" radius={10} {...form.getInputProps("url")} />
+              <Textarea label={<Label>課程說明（中文）</Label>} placeholder="老師、課程內容、報名方式……" size="md" autosize minRows={4} radius={10} {...form.getInputProps("details.tw")} />
+              <Textarea label={<Label>課程說明（English）</Label>} placeholder="沒填時英文版顯示中文" size="md" autosize minRows={3} radius={10} {...form.getInputProps("details.en")} />
+              <TextInput label={<Label>報名連結</Label>} placeholder="報名表、FB 活動或 IG 貼文網址；沒填會顯示「活動籌備中」" size="md" radius={10} {...form.getInputProps("url")} />
             </div>
 
             <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
@@ -262,7 +262,7 @@ export default function WorkshopDialog({ opened, onClose, item }: { opened: bool
                 <Hint>選「全部地區」會在每個地區都顯示</Hint>
               </div>
               <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow} allowDecimal={false} size="lg" radius={10} {...form.getInputProps("order")} />
+                <NumberInput label={<Label>排序</Label>} description="數字越小越前面；沒填的依建立順序排在後面" {...hintBelow} allowDecimal={false} size="md" radius={10} {...form.getInputProps("order")} />
               </div>
             </div>
     </DialogFrame>

@@ -406,7 +406,7 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
                 onChange={(e) => setTemplateQuery(e.currentTarget.value)}
                 placeholder="搜尋範本名稱、主辦或場地"
                 aria-label="搜尋範本"
-                size="lg"
+                size="md"
                 radius={10}
                 leftSection={<svg className="text-[var(--se-text-3)]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>}
               />
@@ -479,14 +479,14 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
             )}
 
             <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">
-              <label className="flex min-h-12 cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
+              <label className="flex min-h-[42px] cursor-pointer select-none items-center gap-3 rounded-[10px] border border-[var(--se-line)] px-3.5">
                 <Checkbox color="red" {...form.getInputProps("canceled", { type: "checkbox" })} />
                 <span className="font-medium">本次取消</span>
                 <span className="text-[13px] text-[var(--se-text-3)]">勾選後日曆上會標示這場取消</span>
               </label>
               <div className="grid grid-cols-[260px_minmax(0,1fr)] gap-4 max-sm:grid-cols-1">
-                <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="lg" radius={10} {...form.getInputProps("date")} error={err("date")} />
-                <TextInput label={<Label required>活動名稱</Label>} placeholder="例如 Social Night Fever" size="lg" radius={10} {...form.getInputProps("title")} error={err("title")} />
+                <DatePickerInput popoverProps={{ classNames: { dropdown: "event-dialog-pop" } }} label={<Label required>日期</Label>} valueFormat="YYYY/MM/DD" placeholder="選擇日期" size="md" radius={10} {...form.getInputProps("date")} error={err("date")} />
+                <TextInput label={<Label required>活動名稱</Label>} placeholder="例如 Social Night Fever" size="md" radius={10} {...form.getInputProps("title")} error={err("title")} />
               </div>
 
               <div className="flex flex-col gap-3">
@@ -544,12 +544,12 @@ export default function EventDialog({ opened, onClose, id, defaultData }: { open
               <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
                 <div className="text-[13px] font-bold tracking-wider text-[var(--se-text-3)]">其他資訊</div>
                 <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-                  <TextInput label={<Label>比率</Label>} placeholder="例如 Salsa 2 : Bachata 4" size="lg" radius={10} {...form.getInputProps("rate")} />
-                  <TextInput label={<Label>費用</Label>} placeholder="例如 400 TWD" size="lg" radius={10} {...form.getInputProps("fee")} />
+                  <TextInput label={<Label>比率</Label>} placeholder="例如 Salsa 2 : Bachata 4" size="md" radius={10} {...form.getInputProps("rate")} />
+                  <TextInput label={<Label>費用</Label>} placeholder="例如 400 TWD" size="md" radius={10} {...form.getInputProps("fee")} />
                 </div>
-                <Textarea label={<Label>活動內容</Label>} placeholder="DJ、教學、特別企劃……會顯示在活動詳情" size="lg" autosize minRows={4} radius={10} {...form.getInputProps("content")} />
-                <Textarea label={<Label>備註</Label>} placeholder="例如 20:00 – 21:00 免費體驗課" size="lg" autosize minRows={2} radius={10} {...form.getInputProps("note")} />
-                <TextInput label={<Label>活動連結</Label>} placeholder="報名表、FB 活動或 IG 貼文網址" size="lg" radius={10} {...form.getInputProps("eventUrl")} />
+                <Textarea label={<Label>活動內容</Label>} placeholder="DJ、教學、特別企劃……會顯示在活動詳情" size="md" autosize minRows={4} radius={10} {...form.getInputProps("content")} />
+                <Textarea label={<Label>備註</Label>} placeholder="例如 20:00 – 21:00 免費體驗課" size="md" autosize minRows={2} radius={10} {...form.getInputProps("note")} />
+                <TextInput label={<Label>活動連結</Label>} placeholder="報名表、FB 活動或 IG 貼文網址" size="md" radius={10} {...form.getInputProps("eventUrl")} />
               </div>
             </div>
 

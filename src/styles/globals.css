@@ -252,6 +252,10 @@ body {
   --sc-label-color: var(--se-text);
   --sc-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
+/* 選項之間的分隔線：Mantine 在每個 control 上設 gray-3，深色模式太亮 */
+.se-seg .mantine-SegmentedControl-control {
+  --separator-color: var(--se-line-strong);
+}
 .se-seg .mantine-SegmentedControl-label {
   color: var(--se-text-2);
 }
@@ -290,14 +294,15 @@ body {
   color: var(--text-main);
 }
 
-.mantine-Select-input,
-.mantine-Select-dropdown {
+/* 對話框（.event-dialog）裡的 Select 跟其他輸入框一樣走 --input-bd，focus / 錯誤才會變紅，所以排除 */
+.mantine-Select-input:not(.event-dialog .mantine-Select-input),
+.mantine-Select-dropdown:not(.event-dialog-pop) {
   background: var(--background-main) !important;
   color: var(--text-main) !important;
   border: 1px solid var(--border-main) !important;
 }
 
-.mantine-Select-input:hover {
+.mantine-Select-input:not(.event-dialog .mantine-Select-input):hover {
   color: var(--button-hover) !important;
   border: 1px solid var(--button-hover) !important;
 }
@@ -398,7 +403,30 @@ body {
     --input-bd: var(--se-line-strong);
   }
 
-  .event-dialog .mantine-Input-input,
+  /* Mantine 停在 light scheme，會在每個輸入框的 wrapper 上直接設 --input-bd（gray-4）、白底，
+     外層繼承的值蓋不過，深色模式下會變成白底亮框，所以全站的輸入框都直接在 wrapper / input 上設定
+     （不只對話框，權限管理的搜尋框等頁面上的輸入框也要） */
+  .mantine-Input-wrapper {
+    --input-bd: var(--se-line-strong) !important;
+    --input-disabled-bg: var(--se-muted) !important;
+    --input-disabled-color: var(--se-text-3) !important;
+    --mantine-color-placeholder: var(--se-text-4);
+  }
+
+  /* 分頁（權限管理等）與表格：Mantine light scheme 的 hover 底色是 gray-0 / gray-1、格線 gray-3，
+     深色模式下會變成淺底淺字、格線刺眼，改用 --se-* */
+  .mantine-Tabs-root {
+    --tab-hover-color: var(--se-muted) !important;
+    --tab-border-color: var(--se-line) !important;
+  }
+
+  .mantine-Table-table {
+    --table-hover-color: var(--se-muted) !important;
+    --table-striped-color: var(--se-subtle) !important;
+    --table-border-color: var(--se-line) !important;
+  }
+
+  .mantine-Input-input,
   .event-dialog-pop {
     background: var(--se-surface);
     color: var(--se-text);
@@ -406,6 +434,11 @@ body {
 
   .event-dialog-pop {
     border-color: var(--se-line-strong) !important;
+  }
+
+  /* 下拉選單群組標題旁的分隔線（Mantine light scheme 是 gray-2，深色底上太亮） */
+  .event-dialog-pop [class*="-groupLabel"]::after {
+    background-color: var(--se-line);
   }
 
   .event-dialog .mantine-Checkbox-input:not(:checked) {

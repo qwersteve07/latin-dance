@@ -1,21 +1,15 @@
 "use client";
 
-import { CancelButton, DeleteButton, RemoveItemButton } from "@/components/dialog/DialogFrame";
-import { useState, useEffect, useRef } from "react";
-import { Plus, ImagePlus } from "lucide-react";
-import {
-    Link,
-    LinkType,
-    Organizer,
-} from "@/types/organizer";
-import { FileButton, Button, Group, Input, Modal, Select, Textarea, TextInput } from "@mantine/core";
-import { LinkIcon } from "./OrganizerDetail";
-import { v4 as uuidv4 } from 'uuid';
+import { useEffect, useState } from "react";
+import { Textarea, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
+import { v4 as uuidv4 } from "uuid";
+import { Link, Organizer } from "@/types/organizer";
 import { isValidUrl } from "@/utils/validate";
-import ThumbNail from "./thumbnail";
+import DialogFrame, { FooterActions, FooterStatus, Label, SectionTitle } from "@/components/dialog/DialogFrame";
+import { LinksEditor, ThumbnailPicker, uploadImage } from "@/components/organizer-dialog/shared";
 
-interface EditOrganizerInfoModalProps {
+interface EditOrganizerRelatedModalProps {
     organizer: Organizer,
     relatedId?: string,
     opened: boolean;
@@ -23,278 +17,116 @@ interface EditOrganizerInfoModalProps {
     onSave: (organizer: Organizer) => void;
 }
 
-const linkList = [
-    { value: 'facebook', label: 'facebook' },
-    { value: 'instagram', label: 'instagram' },
-    { value: 'youtube', label: 'youtube' },
-    { value: 'website', label: 'website' },
-    { value: 'location', label: 'location' },
-]
+type Values = {
+    id: string;
+    name: string;
+    thumbnail: string;
+    content: string;
+    links: Link[];
+};
 
-export default function EditOrganizerInfoDialog({
-    organizer,
-    relatedId,
-    opened,
-    onClose,
-    onSave,
-}: EditOrganizerInfoModalProps) {
-    const [buttonLoading, setButtonLoading] = useState<boolean>(false)
-    const [showDeleteButton, setShowDeleteButton] = useState<boolean>(false)
-    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-    const thumbnailData = useRef<any>(null);
+export default function EditOrganizerRelatedDialog({ organizer, relatedId, opened, onClose, onSave }: EditOrganizerRelatedModalProps) {
+    const [saving, setSaving] = useState(false)
+    const [submitted, setSubmitted] = useState(false)
+    const [error, setError] = useState("")
+    const [imageFile, setImageFile] = useState<File | null>(null)
+    const [previewUrl, setPreviewUrl] = useState("")
+    const target = relatedId ? organizer.related.find(r => r.id === relatedId) : undefined
+    const isNew = !target
 
-    const form = useForm({
-        mode: 'uncontrolled',
-        initialValues: {
-            id: uuidv4(),
-            name: '',
-            thumbnail: '',
-            content: '',
-            links: [],
-            newLinkType: 'instagram',
-            newLinkUrl: '',
-        },
+    const form = useForm<Values>({
+        mode: "controlled",
+        initialValues: { id: "", name: "", thumbnail: "", content: "", links: [] },
         validate: {
-            name: (value) => value ? null : 'needed',
-            content: (value) => value ? null : 'needed',
-            links: {
-                // @ts-expect-error don't want to fix
-                url: (value: any) => isValidUrl(value) ? null : 'Not a valid url',
-            },
-            newLinkType: (value) => value ? null : 'needed',
-            newLinkUrl: (value) => isValidUrl(value) ? null : 'Not a valid url',
+            name: value => value.trim() ? null : "請填名稱",
+            content: value => value.trim() ? null : "請填描述",
+            links: { url: value => isValidUrl(value) ? null : "網址格式不正確" },
         },
     });
+    const values = form.getValues()
 
     useEffect(() => {
-        if (opened) {
-            const targetRelated = organizer.related.find(x => x.id === relatedId)
-            if (targetRelated) {
-                form.setValues({
-                    id: targetRelated.id,
-                    name: targetRelated.name,
-                    thumbnail: targetRelated.thumbnail,
-                    content: targetRelated.content,
-                    // @ts-expect-error don't want to fix
-                    links: [...targetRelated.links],
-                })
-                setShowDeleteButton(true)
-            }
-        } else {
-            setPreviewUrl('')
-            thumbnailData.current = null
-            form.reset();
-        }
-    }, [opened, relatedId])
+        if (!opened) return
+        form.setValues(target
+            ? { id: target.id, name: target.name, thumbnail: target.thumbnail || "", content: target.content, links: target.links.map(l => ({ ...l })) }
+            // 每次新增都給新的 id，不然同一次瀏覽連續新增會重複
+            : { id: uuidv4(), name: "", thumbnail: "", content: "", links: [] })
+        form.clearErrors()
+        setError("")
+        setSubmitted(false)
+        setImageFile(null)
+        setPreviewUrl("")
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [opened, relatedId]);
 
+    const missing = [!values.name.trim(), !values.content.trim()].filter(Boolean).length
+    const err = (k: string) => (submitted ? (form.errors[k] as string | undefined) : undefined)
 
-    const handleSubmit = async () => {
-        const { hasError: nameError } = form.validateField('name')
-        const { hasError: contentError } = form.validateField('content')
-        let linksError;
-        form.values.links.forEach((_, index) => {
-            const urlResult = form.validateField(`links.${index}.url`)
-
-            if (urlResult.hasError) {
-                linksError = true
-            }
-        })
-
-        if (nameError || contentError || linksError) return
-
+    const save = async (data: Organizer) => {
+        setSaving(true)
+        setError("")
         try {
-            setButtonLoading(true)
-
-            const thumbnailUrl = await uploadImage()
-
-            let newFormData;
-            const newRelated = {
-                id: form.getValues().id,
-                thumbnail: thumbnailUrl,
-                name: form.getValues().name,
-                content: form.getValues().content,
-                links: form.getValues().links
-            }
-            if (relatedId) {
-                newFormData = {
-                    ...organizer, related: organizer.related.map(r => {
-                        if (r.id === relatedId) return newRelated
-                        return r
-                    })
-                }
-            } else {
-                newFormData = {
-                    ...organizer, related: organizer.related.concat(newRelated)
-                }
-            }
-
-            await onSave(newFormData);
-            setButtonLoading(false)
+            await onSave(data)
             onClose()
         } catch (e) {
-            setButtonLoading(false)
-            console.log(e)
+            setError(e instanceof Error ? e.message : String(e))
+        } finally {
+            setSaving(false)
         }
+    }
+
+    const handleSubmit = async (v: Values) => {
+        setSaving(true)
+        let thumbnail = v.thumbnail
+        try {
+            // 沒有選新圖片就沿用原本的縮圖
+            if (imageFile) thumbnail = await uploadImage(imageFile)
+        } catch (e) {
+            setSaving(false)
+            setError(e instanceof Error ? e.message : String(e))
+            return
+        }
+        const related = { id: v.id, name: v.name.trim(), thumbnail, content: v.content, links: v.links.map(l => ({ ...l, url: l.url.trim() })) }
+        await save({
+            ...organizer,
+            related: isNew ? [...organizer.related, related] : organizer.related.map(r => (r.id === v.id ? related : r)),
+        })
     };
 
-    const handleDelete = async () => {
-        const newFormData = {
-            ...organizer, related: organizer.related.filter(r => r.id !== relatedId)
-        }
-
-        setButtonLoading(true)
-        await onSave(newFormData);
-        setButtonLoading(false)
-        onClose()
-    }
-
-    const renderSelectOption: any = ({ option }: { option: { value: LinkType, label: string } }) => (
-        <Group flex="1" gap="xs">
-            <LinkIcon type={option.value} />
-            {option.label}
-        </Group>
-    );
-
-    async function onSelectImage(file: any) {
-        if (!file) return;
-
-        const formData = new FormData();
-        formData.append("file", file); // File object from input
-        formData.append("fileName", file.name);
-        thumbnailData.current = formData
-
-        const url = URL.createObjectURL(file);
-        console.log(url)
-        setPreviewUrl(url);
-    }
-
-    async function uploadImage(): Promise<string> {
-
-        const privateKey = "private_vxrsHaS+udt8+fpp8iAdnAPYATI=";
-        const auth = btoa(privateKey + ":");
-
-        try {
-            return await fetch('https://upload.imagekit.io/api/v1/files/upload', {
-                method: 'POST',
-                headers: {
-                    Authorization: `Basic ${auth}`,
-                },
-                body: thumbnailData.current,
-            }).then(res => res.json()).then(res => res.url)
-        } catch (e) {
-            console.log(e)
-            return ''
-        }
-    }
-
-
     return (
-        <Modal
-            size="xl"
+        <DialogFrame
             opened={opened}
             onClose={onClose}
-            centered
-            title={relatedId ? <>編輯 <span className="font-bold">{form.values.name}</span></> : "新增關聯"}
+            title={isNew ? "新增關聯" : `編輯 ${target.name}`}
+            onSubmit={e => { setSubmitted(true); form.onSubmit(handleSubmit)(e) }}
+            footer={
+                <FooterActions
+                    status={<FooterStatus missing={missing} error={error} />}
+                    onClose={onClose}
+                    onDelete={isNew ? undefined : () => save({ ...organizer, related: organizer.related.filter(r => r.id !== relatedId) })}
+                    deleteHint={`會從 ${organizer.name} 移除這個關聯`}
+                    saving={saving}
+                    missing={missing}
+                    submitLabel={isNew ? "新增關聯" : "儲存"}
+                />
+            }
         >
-            <form className="space-y-3">
-                <div className="flex justify-start items-center gap-3">
-                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-secondary group border border-gray-200">
-                        <FileButton accept="image/png,image/jpeg" onChange={onSelectImage}>
-                            {(props) => <div {...props} className="h-full w-full bg-slate-500/60 absolute z-10 flex justify-center items-center group-hover:opacity-100 opacity-0 cursor-pointer"><ImagePlus /></div>}
-                        </FileButton>
-                        <TextInput
-                            className="hidden"
-                            key={form.key('thumbnail')}
-                            {...form.getInputProps('thumbnail')}
-                        />
-                        {(previewUrl || form.getValues().thumbnail) && (
-                            <ThumbNail
-                                url={previewUrl || form.getValues().thumbnail}
-                                name={form.getValues().thumbnail}
-                            />
-                        )}
-                    </div>
-                    <div className="flex flex-col gap-1 flex-1">
-                        <TextInput
-                            withAsterisk
-                            label="名稱"
-                            key={form.key('name')}
-                            {...form.getInputProps('name')}
-                        />
-                    </div>
-                </div>
-                <div className="flex flex-col gap-1">
-                    <Textarea
-                        withAsterisk
-                        label="描述"
-                        placeholder="關於此關聯的描述"
-                        rows={5}
-                        key={form.key('content')}
-                        {...form.getInputProps('content')}
-                    />
-                </div>
-                <div className="flex flex-col gap-1">
-                    <Input.Label className="font-bold">連結</Input.Label>
-                    {form.getValues().links.map((link: Link, index) => (
-                        <div key={index} className="flex items-center gap-2">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-md">
-                                <LinkIcon type={link.type} className="text-gray-500" />
-                            </div>
-                            <TextInput
-                                placeholder="URL"
-                                className="flex-1"
-                                {...form.getInputProps(`links.${index}.url`)}
-                            />
-                            <RemoveItemButton onClick={() => form.removeListItem('links', index)} />
-                        </div>
-                    ))}
-                    <div className="flex gap-2 mt-2">
-                        <Select
-                            allowDeselect={false}
-                            className="w-32"
-                            data={linkList}
-                            renderOption={renderSelectOption}
-                            key={form.key('newLinkType')}
-                            {...form.getInputProps('newLinkType')}
-                        />
-                        <TextInput
-                            placeholder="URL"
-                            className="flex-1"
-                            key={form.key('newLinkUrl')}
-                            {...form.getInputProps('newLinkUrl')}
-                        />
-                        <Button
-                            variant="light"
-                            onClick={() => {
-                                const newLinkTypeResult = form.validateField('newLinkType')
-                                const newLinkUrlResult = form.validateField('newLinkUrl')
-                                if (newLinkTypeResult.hasError || newLinkUrlResult.hasError) {
-                                    return
-                                }
-                                const type = form.getValues().newLinkType
-                                const url = form.getValues().newLinkUrl
-                                form.insertListItem('links', { type, url })
-                                form.setFieldValue('newLinkType', 'instagram')
-                                form.setFieldValue('newLinkUrl', '')
-                            }}
-                        >
-                            <Plus className="h-4 w-4" />
-                        </Button>
-                    </div>
-                </div>
-                <div className="flex justify-between items-center">
-                    {showDeleteButton ?
-                        <DeleteButton onClick={handleDelete}>
-                            移除
-                        </DeleteButton> :
-                        <div></div>
-                    }
-                    <div className="flex gap-3">
-                        <CancelButton onClick={onClose} />
-                        <Button size="md" onClick={handleSubmit} loading={buttonLoading}>儲存</Button>
-                    </div>
-                </div>
-            </form>
-        </Modal >
+            <div className="flex items-start gap-5 max-sm:flex-col">
+                <ThumbnailPicker
+                    url={previewUrl || values.thumbnail}
+                    name={values.name}
+                    onSelect={file => { setImageFile(file); setPreviewUrl(URL.createObjectURL(file)) }}
+                />
+                <TextInput className="w-full min-w-0 flex-1" label={<Label required>名稱</Label>} size="md" radius={10}
+                    {...form.getInputProps("name")} error={err("name")} />
+            </div>
+            <Textarea label={<Label required>描述</Label>} placeholder="關於這個關聯的介紹" size="md" radius={10} autosize minRows={5}
+                {...form.getInputProps("content")} error={err("content")} />
+
+            <div className="flex flex-col gap-4 border-t border-[var(--se-muted)] pt-6">
+                <SectionTitle>連結</SectionTitle>
+                <LinksEditor links={values.links} onChange={links => form.setFieldValue("links", links)} errorAt={i => err(`links.${i}.url`)} />
+            </div>
+        </DialogFrame>
     );
 }
