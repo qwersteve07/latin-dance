@@ -11,7 +11,7 @@ Package manager is pnpm (`packageManager` field). `package-lock.json` is still c
 - `npm run lint` — `next lint`
 - `pnpm db:up` / `db:migrate` / `db:seed` / `db:user <username> <password> <role>` — local Postgres (docker, port 5433), schema, seed data and accounts. See README「本機資料庫」.
 - `pnpm db:copy "<target url>"` — copy the local DB (events, organizers, users, contents) into another DB, e.g. the Vercel + Neon test site; truncates the target first. See README「測試站」.
-- `npm run release` — `commit-and-tag-version` (changelog + version bump + tag). Run on `main` when releasing; on a feature branch only bump `package.json`/`package-lock.json` if asked. The footer shows `package.json`'s version.
+- `npm run release` — `commit-and-tag-version` (changelog + version bump + tag). Releases are automatic: `.github/workflows/release.yml` runs it on every push to `main` (i.e. each merged PR), picks the bump from the Conventional Commits since the last tag (breaking → major, `feat` → minor, anything else → patch) and pushes the `chore(release)` commit and tag back to `main`. Don't run it by hand on `main`, and don't bump versions on feature branches. The footer shows `package.json`'s version.
 
 There is no test suite. Commits are validated by commitlint via a husky `commit-msg` hook, so use Conventional Commits (`feat:`, `fix:`, `chore:` ...).
 
