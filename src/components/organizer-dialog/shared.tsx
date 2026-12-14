@@ -1,3 +1,5 @@
+import { upload } from "@imagekit/next";
+import { fetcher } from "@/utils/fetcher";
 import { Button, FileButton, Group, Select, TextInput } from "@mantine/core";
 import { ImagePlus, Plus } from "lucide-react";
 import { Link, LinkType } from "@/types/organizer";
@@ -90,18 +92,15 @@ export function LinksEditor({ links, onChange, errorAt }: {
     );
 }
 
+/** 先跟自己的 API 拿一次性簽章，再直接上傳到 ImageKit；private key 不會出現在前端 */
 export async function uploadImage(file: File): Promise<string> {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("fileName", file.name);
-
-    const privateKey = "private_vxrsHaS+udt8+fpp8iAdnAPYATI=";
-    const auth = btoa(privateKey + ":");
-    const res = await fetch("https://upload.imagekit.io/api/v1/files/upload", {
-        method: "POST",
-        headers: { Authorization: `Basic ${auth}` },
-        body: formData,
-    }).then(r => r.json());
-    if (!res?.url) throw new Error("圖片上傳失敗");
-    return res.url;
+    const auth = await fetcher("/social-dance/upload-auth", {});
+    if (!auth?.result) throw new Error(auth?.error || "無法取得上傳授權");
+    try {
+        const res = await upload({ file, fileName: file.name, ...auth.result });
+        if (!res.url) throw new Error();
+        return res.url;
+    } catch {
+        throw new Error("圖片上傳失敗");
+    }
 }
