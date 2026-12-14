@@ -43,3 +43,33 @@ CREATE TABLE IF NOT EXISTS contents (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (collection, id)
 );
+
+-- MCP 金鑰：明碼只在建立時顯示一次，這裡只存 SHA-256。權限跟著帳號目前的角色。
+-- 帳號 id 刪除後可能被重複使用，所以刪帳號時一定要連金鑰一起刪（ON DELETE CASCADE）
+CREATE TABLE IF NOT EXISTS api_keys (
+  id           BIGSERIAL PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  name         TEXT NOT NULL,
+  key_hash     TEXT UNIQUE NOT NULL,
+  prefix       TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_used_at TIMESTAMPTZ,
+  revoked_at   TIMESTAMPTZ
+);
+
+-- 異動紀錄：活動（網站與 MCP）、場地與 workshop（MCP）。
+-- 刪除的活動可以用 before 還原；username 直接存文字，帳號刪除後仍看得到是誰改的
+CREATE TABLE IF NOT EXISTS change_log (
+  id          BIGSERIAL PRIMARY KEY,
+  user_id     INTEGER,
+  username    TEXT NOT NULL,
+  source      TEXT NOT NULL,
+  api_key_id  BIGINT,
+  action      TEXT NOT NULL,
+  target_type TEXT NOT NULL,
+  target_id   TEXT NOT NULL,
+  before      JSONB,
+  after       JSONB,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_change_log_target ON change_log (target_type, target_id, id DESC);

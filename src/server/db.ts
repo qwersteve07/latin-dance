@@ -21,3 +21,19 @@ export function getPool() {
     }
     return globalForPg.pgPool;
 }
+
+/** 在同一個 transaction 裡執行，失敗時全部還原 */
+export async function withTransaction<T>(run: (client: pg.PoolClient) => Promise<T>): Promise<T> {
+    const client = await getPool().connect();
+    try {
+        await client.query("BEGIN");
+        const result = await run(client);
+        await client.query("COMMIT");
+        return result;
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
+}

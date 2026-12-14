@@ -1,3 +1,4 @@
+import { ServiceError } from "./errors";
 import type { NextApiHandler, NextApiRequest, NextApiResponse } from "next";
 
 /**
@@ -28,6 +29,10 @@ export function route(handlers: Handlers): NextApiHandler {
         } catch (error) {
             if (error instanceof SyntaxError) {
                 res.status(400).json({ error: "Invalid JSON body" });
+                return;
+            }
+            if (error instanceof ServiceError) {
+                res.status(error.status).json({ error: error.message });
                 return;
             }
             console.error(`[api] ${req.method} ${req.url}`, error);

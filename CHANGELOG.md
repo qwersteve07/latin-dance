@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.0.1](https://github.com/qwersteve07/latin-dance/compare/v3.0.0...v3.0.1) (2026-12-14)
+
+
+### 🐛 Bug Fixes
+
+* load globals.css after Mantine styles so Tailwind classes win ([bbfa112](https://github.com/qwersteve07/latin-dance/commit/bbfa1123f5ef8ac993ddc1eee773204ad1ac8939))
+* vertically center region chip counts ([65c382f](https://github.com/qwersteve07/latin-dance/commit/65c382fb5a4bbe5b91e31bf2efd9e7af3e1acd44))
+
+
+### ♻️ Code Refactoring
+
+* enlarge add buttons to md ([2298fa9](https://github.com/qwersteve07/latin-dance/commit/2298fa9522293479182694b04c1fca03292663f0))
+* enlarge segment switch to md ([965f1b8](https://github.com/qwersteve07/latin-dance/commit/965f1b8e249650797512b23021c29368b677adbd))
+* let AdminButton size be overridden; match beginner category edit to add ([8979fe8](https://github.com/qwersteve07/latin-dance/commit/8979fe847611a9e1302b1428f105f8db015fbc48))
+* move add-to-home-screen prompt onto DialogFrame ([bdbc016](https://github.com/qwersteve07/latin-dance/commit/bdbc0165f2f95fa119ad8689472cca3d7293f58c))
+* move delete buttons to the left in modal footers ([7707818](https://github.com/qwersteve07/latin-dance/commit/770781880608afe509326d57a5b3f439c7ecec26))
+* move event delete confirmation onto DialogFrame ([98db8a6](https://github.com/qwersteve07/latin-dance/commit/98db8a6a5bcedb139ecb0c6292fcf8daf025e701))
+* move user edit modal onto DialogFrame ([f25ac04](https://github.com/qwersteve07/latin-dance/commit/f25ac04da84437c3499f1b9222db976fd2413c2c))
+* redesign event detail modal on DialogFrame ([438c1d8](https://github.com/qwersteve07/latin-dance/commit/438c1d88c134fa599f1ca8925fa3deb7d0c1cc93))
+* redesign workshop detail modal on DialogFrame ([c7b10ee](https://github.com/qwersteve07/latin-dance/commit/c7b10ee20d81ae67b128568e950767a2540c4a67))
+* replace chip buttons with shared mantine ChipButton ([5186e0a](https://github.com/qwersteve07/latin-dance/commit/5186e0a3df3fa4ee3b43c90c68a2d47774da873d))
+* replace segmented buttons with mantine SegmentedControl ([7827ea7](https://github.com/qwersteve07/latin-dance/commit/7827ea793e68a108c29890ec8654a845527796e2))
+* set md radius as theme default for button components ([82a0273](https://github.com/qwersteve07/latin-dance/commit/82a02734e29b081ea47168b926d6052612e09820))
+* share mantine done button across dialogs ([fe979ad](https://github.com/qwersteve07/latin-dance/commit/fe979adc124ccb0917c3e89d86314368bc2bca00))
+* shrink add buttons to sm ([fe88ef1](https://github.com/qwersteve07/latin-dance/commit/fe88ef173e266c009a64005daafa330e56108082))
+* shrink add buttons to xs ([19fee7e](https://github.com/qwersteve07/latin-dance/commit/19fee7ea76d23838f97a244f354a89786b71f623))
+* shrink dialog primary buttons to md ([f860ce1](https://github.com/qwersteve07/latin-dance/commit/f860ce11a31dc334d148252f1e3d8a224dce380a))
+* unify cancel buttons with shared CancelButton ([7fd74ef](https://github.com/qwersteve07/latin-dance/commit/7fd74ef7f37e83c0d00077560dc1ed63f41a441d))
+* unify delete buttons ([ccf48ff](https://github.com/qwersteve07/latin-dance/commit/ccf48ff2c94420e4096e86bec14393083338c73f))
+* use AdminButton in organizer detail and drop widened modal footers ([d5283b1](https://github.com/qwersteve07/latin-dance/commit/d5283b10072aaec08d0b0d6d4aa7e73986e87861))
+* use mantine ActionIcon for dialog icon buttons ([0ce9d5d](https://github.com/qwersteve07/latin-dance/commit/0ce9d5da3ccf19fb6a98d8abaddda83355b1add9))
+* use mantine Anchor for dialog text link buttons ([fe1ee8a](https://github.com/qwersteve07/latin-dance/commit/fe1ee8ae66895edc2c4eba3a78681bca931c085f))
+* use mantine button for dialog outline actions ([4e8349c](https://github.com/qwersteve07/latin-dance/commit/4e8349c14c41f9105ed239cd342e4ba4fae8ce99))
+* use mantine button for dialog primary actions ([82443ef](https://github.com/qwersteve07/latin-dance/commit/82443efa0189b73993164b027d0f2efc7689b70e))
+* use mantine button for editable field toggle ([39d59a3](https://github.com/qwersteve07/latin-dance/commit/39d59a3cdb47e98a78c3cf71ae350cc03d7dbc7d))
+* use mantine buttons for locale menu and organizer card ([e10c88b](https://github.com/qwersteve07/latin-dance/commit/e10c88b59b69a0a03e4cee61cef72ab656cfd903))
+* use mantine chip for picker region filter ([c6f9db4](https://github.com/qwersteve07/latin-dance/commit/c6f9db4744863c3c23a8955cf978bb02b520d248))
+* use mantine UnstyledButton for dialog cards and option rows ([554de44](https://github.com/qwersteve07/latin-dance/commit/554de4402336c7f7bc25e6e46a15bb6e7fe16ae1))
+* use segment switch for picker region filter ([94704ac](https://github.com/qwersteve07/latin-dance/commit/94704acc8bf50a583d24369ee3c32ba7b5a3eadf))
+
 ## [3.0.0](https://github.com/qwersteve07/latin-dance/compare/v2.1.0...v3.0.0) (2026-12-12)
 
 

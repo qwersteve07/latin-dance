@@ -56,19 +56,7 @@ export async function findEventById(id: string) {
     return rows[0]?.data as Row | undefined;
 }
 
-// 有同 id 就覆寫，沒有就新增（覆寫時保留原本的 seq）
-export async function upsertEvent(event: Row) {
-    await query(
-        `INSERT INTO events (id, event_date, data) VALUES ($1, $2, $3)
-         ON CONFLICT (id) DO UPDATE
-           SET event_date = EXCLUDED.event_date, data = EXCLUDED.data, updated_at = now()`,
-        [event.id, toEventDate(event.date), event],
-    );
-}
-
-export async function deleteEventById(id: string) {
-    await query("DELETE FROM events WHERE id = $1", [id]);
-}
+// 新增 / 修改 / 刪除活動見 src/server/services/events.ts
 
 // ---------- organizers ----------
 
