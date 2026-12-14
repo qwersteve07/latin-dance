@@ -6,6 +6,7 @@ import Title from "@/components/title";
 import Loading from "@/components/loading";
 import UsersPanel from "@/components/admin/UsersPanel";
 import LocationsPanel from "@/components/admin/LocationsPanel";
+import ApiKeysPanel from "@/components/admin/ApiKeysPanel";
 import WorkshopsPanel from "@/components/admin/WorkshopsPanel";
 import { useUser } from "@/use/use-user";
 
@@ -13,6 +14,7 @@ const TABS = [
     { value: "users", label: "用戶" },
     { value: "workshops", label: "Workshop" },
     { value: "locations", label: "場地管理" },
+    { value: "api-keys", label: "MCP 金鑰" },
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
 
@@ -43,6 +45,7 @@ export default function Admin() {
                     <Tabs.Panel value="users"><UsersPanel /></Tabs.Panel>
                     <Tabs.Panel value="workshops"><WorkshopsPanel /></Tabs.Panel>
                     <Tabs.Panel value="locations"><LocationsPanel /></Tabs.Panel>
+                    <Tabs.Panel value="api-keys"><ApiKeysPanel /></Tabs.Panel>
                 </Tabs>
             )}
         </>
