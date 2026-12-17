@@ -103,6 +103,7 @@
     "preparing": "Coming soon"
   },
   "event_detail": {
+    "canceled_prefix": "[Canceled] ",
     "copy_link": "Copy link",
     "link_copied": "Link copied",
     "share": "Share",

@@ -120,7 +120,7 @@ function App({ Component, pageProps }: AppProps) {
 				openGraph={{
 					images: [
 						{
-							url: '/og.png', width: 800, height: 600, type: 'images/png'
+							url: 'https://social-dance.tw/og.png', width: 1200, height: 630, type: 'image/png'
 						}
 					]
 				}}

@@ -6,6 +6,8 @@ import { InstagramEmbed } from "react-social-media-embed";
 import { useRouter } from "next/router";
 import { Event } from "@/types/event";
 import { getCurrentWeekEvents, getEventsFilterByCity } from "@/utils/getEvents";
+import EventSeo, { EventMeta } from "@/components/EventSeo";
+import { getEventMeta } from "@/server/event-meta";
 import EventModal from "@/components/eventModal";
 import Loading from "@/components/loading";
 import { useAppStore } from "@/store/appStore";
@@ -16,6 +18,7 @@ import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { useCookies } from "react-cookie";
 import { citiesList } from "@/const/cities";
+import type { GetServerSidePropsContext } from "next";
 import { NextSeo } from "next-seo";
 import Announcement from "@/components/announce";
 import DanceTypeCube from "@/components/danceTypeCube";
@@ -28,12 +31,14 @@ type VlogIGItem = {
   url: string
 }
 
-export default function Home() {
+export default function Home({ eventMeta }: { eventMeta: EventMeta | null }) {
   const today = dayjs();
   const { opened, event: selectEvent, error: eventError, open, close } = useEventDialog();
   const [currentWeekEvents, setCurrentWeekEvents] = useState<[string, Event[]][]>([]);
   const { data, error, isLoading } = useSWR(`/social-dance/events?year=${today.year()}&month=${today.month() + 1}`, fetcher);
   const router = useRouter();
+  // 關閉活動後網址的 event 會移除，標題跟著換回首頁
+  const sharedMeta = eventMeta && eventMeta.id === router.query.event ? eventMeta : null
   const appStore = useAppStore()
   const { t } = useTranslation('common')
   // 場地清單載入後重新依地區篩選
@@ -97,7 +102,7 @@ export default function Home() {
       <>
         <MobileEvents events={currentWeekEvents} open={open} />
         <DesktopEvents events={currentWeekEvents} open={open} />
-        <NextSeo
+        {!sharedMeta && <NextSeo
           title={t('title')}
           description={t('description')}
           openGraph={{
@@ -106,7 +111,7 @@ export default function Home() {
             siteName: t('title'),
             description: t('description'),
           }}
-        />
+        />}
         <div className="flex justify-center items-center max-md:flex-col my-8 gap-4 max-md:gap-1">
           <Button className="!w-[200px]" onClick={() => router.push("/calendar")}>
             {t('check_events')}
@@ -124,6 +129,7 @@ export default function Home() {
 
   return (
     <div>
+      {sharedMeta && <EventSeo meta={sharedMeta} />}
       <EventModal opened={opened} onClose={close} data={selectEvent} error={eventError} />
       {appStore.currentCity === 'taichung' && (
         <Announcement single>
@@ -296,10 +302,11 @@ const EventItem = ({ event, open }: { event: Event, open: (event: Event) => void
   )
 }
 
-export async function getServerSideProps({ locale }: { locale: any }) {
+export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
+      eventMeta: await getEventMeta(context),
+      ...(await serverSideTranslations(context.locale!, [
         'common',
       ])),
     },

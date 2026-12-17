@@ -103,6 +103,7 @@
     "preparing": "活動籌備中"
   },
   "event_detail": {
+    "canceled_prefix": "【已取消】",
     "copy_link": "複製連結",
     "link_copied": "已複製連結",
     "share": "分享",

@@ -2,6 +2,7 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import listPlugin from "@fullcalendar/list";
 import interactionPlugin from "@fullcalendar/interaction"
+import { useRouter } from "next/router";
 import { useMedia } from "react-use";
 import { useDisclosure } from "@mantine/hooks";
 import AdminButton from "@/components/AdminButton"
@@ -10,6 +11,8 @@ import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
 import { refreshEventLists } from "@/utils/refreshEvents";
 import { Event } from "@/types/event";
+import EventSeo, { EventMeta } from "@/components/EventSeo";
+import { getEventMeta } from "@/server/event-meta";
 import EventModal from "@/components/eventModal";
 import Title from "@/components/title";
 import { danceTypes } from "@/const/dance";
@@ -17,6 +20,7 @@ import { useAppStore } from "@/store/appStore";
 import { getEventsFilterByCity } from "@/utils/getEvents";
 import { useEventDialog } from "@/use/use-event-dialog";
 import { useDay } from "@/use/use-day";
+import type { GetServerSidePropsContext } from "next";
 import { NextSeo } from "next-seo";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useTranslation } from "next-i18next";
@@ -30,7 +34,10 @@ import DanceTypeBadge from "@/components/danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import AddCalendar from "@/components/AddCalendar";
 
-export default function Calendar() {
+export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null }) {
+  const router = useRouter()
+  // 關閉活動後網址的 event 會移除，標題跟著換回月曆
+  const sharedMeta = eventMeta && eventMeta.id === router.query.event ? eventMeta : null
   const [currentYear, setCurrentYear] = useState('2026')
   const [currentMonth, setCurrentMonth] = useState('1')
   const { opened: eventModalOpened, event: selectEvent, error: eventModalError, open: openEventModal, close: closeEventModal } = useEventDialog();
@@ -185,7 +192,7 @@ export default function Calendar() {
 
   return (
     <>
-      <NextSeo
+      {sharedMeta ? <EventSeo meta={sharedMeta} /> : <NextSeo
         title={`${t("title")} | ${t("calendar.title")}`}
         description={t("calendar.description")}
         openGraph={{
@@ -194,7 +201,7 @@ export default function Calendar() {
           siteName: `${t("title")} | ${t("calendar.title")}`,
           description: t("calendar.description"),
         }}
-      />
+      />}
       <div className="flex justify-between items-center">
         <Title>{t('calendar.page_title')}</Title>
         {isLogin &&
@@ -290,10 +297,11 @@ function DesktopCalendar({ data, render, setCurrentYear, setCurrentMonth, onOpen
   );
 }
 
-export async function getServerSideProps({ locale }: { locale: any }) {
+export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ["common"])),
+      eventMeta: await getEventMeta(context),
+      ...(await serverSideTranslations(context.locale!, ["common"])),
     },
   };
 }
