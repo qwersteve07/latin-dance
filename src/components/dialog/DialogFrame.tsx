@@ -7,10 +7,12 @@ import { FormEvent, ReactNode, useState } from "react";
  * 全站共用的視窗外框（樣式同新增舞會 EventDialog）：置中 Modal、固定的標題列與底部按鈕列。
  * 有 onSubmit 時內容包在 form 裡（編輯視窗）；沒有就是一般內容（詳情、確認視窗）。
  */
-export default function DialogFrame({ opened, onClose, title, onSubmit, footer, size = 760, zIndex, fullScreenOnMobile = true, children }: {
+export default function DialogFrame({ opened, onClose, title, headerAction, onSubmit, footer, size = 760, zIndex, fullScreenOnMobile = true, children }: {
   opened: boolean;
   onClose: () => void;
   title: ReactNode;
+  /** 標題列右上角、關閉鈕左邊的圖示按鈕（ActionIcon size="xl"） */
+  headerAction?: ReactNode;
   onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
   /** 底部列的內容（通常是 FooterStatus + 按鈕）；沒給就不顯示底部列 */
   footer?: ReactNode;
@@ -25,7 +27,7 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
   const fullScreen = Boolean(isMobile && fullScreenOnMobile);
   const sections = (
     <>
-      <div className={`sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 pr-20 max-sm:pl-5 max-sm:pr-16 ${fullScreen ? "max-sm:rounded-none" : ""}`}>
+      <div className={`sticky top-0 z-30 flex items-center gap-4 rounded-t-[20px] border-b border-[var(--se-muted)] bg-[var(--se-surface)] px-8 py-6 max-sm:pl-5 ${headerAction ? "pr-32 max-sm:pr-[120px]" : "pr-20 max-sm:pr-16"} ${fullScreen ? "max-sm:rounded-none" : ""}`}>
         <h2 className="m-0 text-2xl font-bold">{title}</h2>
       </div>
       <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
@@ -54,6 +56,7 @@ export default function DialogFrame({ opened, onClose, title, onSubmit, footer, 
       <div className="relative text-[var(--se-text)]">
         <div className="sticky top-0 z-40 h-0">
           <DialogCloseButton onClose={onClose} />
+          {headerAction && <div className="absolute right-[76px] top-6 max-sm:right-[68px] max-sm:top-4">{headerAction}</div>}
         </div>
         {onSubmit ? (
           <form onSubmit={onSubmit} className="flex flex-col">{sections}</form>

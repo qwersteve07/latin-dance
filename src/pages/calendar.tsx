@@ -9,12 +9,13 @@ import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
 import { refreshEventLists } from "@/utils/refreshEvents";
-import { Event, EventWithEventDate } from "@/types/event";
+import { Event } from "@/types/event";
 import EventModal from "@/components/eventModal";
 import Title from "@/components/title";
 import { danceTypes } from "@/const/dance";
 import { useAppStore } from "@/store/appStore";
 import { getEventsFilterByCity } from "@/utils/getEvents";
+import { useEventDialog } from "@/use/use-event-dialog";
 import { useDay } from "@/use/use-day";
 import { NextSeo } from "next-seo";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
@@ -32,10 +33,9 @@ import AddCalendar from "@/components/AddCalendar";
 export default function Calendar() {
   const [currentYear, setCurrentYear] = useState('2026')
   const [currentMonth, setCurrentMonth] = useState('1')
-  const [eventModalOpened, { open: openEventModal, close: closeEventModal }] = useDisclosure(false);
+  const { opened: eventModalOpened, event: selectEvent, error: eventModalError, open: openEventModal, close: closeEventModal } = useEventDialog();
   const [eventEditModalOpened, { open: openEventEditModal, close: closeEventEditModal }] = useDisclosure(false);
   const [deleteEventModalOpened, { open: openDeleteEventModal, close: closeDeleteEventModal }] = useDisclosure(false);
-  const [selectEvent, setSelectEvent] = useState<Partial<EventWithEventDate>>({});
   const { data, error, isLoading, mutate: mutateMonth } = useSWR(`/social-dance/events?year=${currentYear}&month=${currentMonth}`, fetcher);
   const [currentData, setCurrentData] = useState<Array<Event>>([])
   const [selectTypes, setSelectTypes] = useState<string[]>([]);
@@ -89,12 +89,11 @@ export default function Calendar() {
           : ""
           }`}
         onClick={() => {
-          setSelectEvent({
+          openEventModal({
             ...eventInfo.event.extendedProps,
             id: eventInfo.event.id,
             title: eventInfo.event.title,
           });
-          openEventModal();
         }}
       >
         {eventInfo.event.extendedProps.canceled && (
@@ -153,7 +152,7 @@ export default function Calendar() {
     return (
       <>
         <DeleteEventModal opened={deleteEventModalOpened} onClose={closeDeleteEventModal} onDelete={onDeleteEvent} event={selectEvent} />
-        <EventModal opened={eventModalOpened} onClose={closeEventModal} data={selectEvent} onOpenEditModal={handleOpenEventEditModal} onOpenDeleteModal={openDeleteEventModal} />
+        <EventModal opened={eventModalOpened} onClose={closeEventModal} data={selectEvent} error={eventModalError} onOpenEditModal={handleOpenEventEditModal} onOpenDeleteModal={openDeleteEventModal} />
         <EventDialog opened={eventEditModalOpened} onClose={handleCloseEventEditModal} id={eventId} defaultData={defaultData} />
         <div className="flex flex-wrap gap-x-2 gap-y-2 mb-6 text-sm">
           {danceTypes.map(t => {

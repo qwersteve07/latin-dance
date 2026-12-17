@@ -5,26 +5,35 @@ import { getHost } from "@/utils/getHost";
 import { getLocate, getLocateLink } from "@/utils/getLocate";
 import DialogFrame, { DeleteButton, InfoRow, outlineButtonVars } from "@/components/dialog/DialogFrame";
 import { useDay } from "@/use/use-day";
+import ShareEventButton from "./ShareEventButton";
 import DanceTypeBadge from "./danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import { useUser } from "@/use/use-user";
+import { EventDialogError } from "@/use/use-event-dialog";
+import { useAppState } from "@/store/appState";
 
 const EventModal = ({
   opened,
   onClose,
   data,
+  error,
   onOpenEditModal,
   onOpenDeleteModal,
 }: {
   opened: boolean;
   onClose: () => void;
   data: any;
+  /** 從分享連結開啟失敗時，改顯示原因 */
+  error?: EventDialogError;
   onOpenEditModal?: (id: string, data?: any) => void;
   onOpenDeleteModal?: () => void;
 }) => {
   const { t } = useTranslation("common");
   const { isSU, userRole, isLogin } = useUser();
   const dayjs = useDay();
+  // 從分享連結直接開啟時，主辦方和場地清單可能比活動晚載入，載入後要重新顯示名稱
+  useAppState(state => state.organizers);
+  useAppState(state => state.locations);
   const canEdit = Boolean(onOpenEditModal && isLogin && (isSU(userRole) || userRole === data.host));
 
   const day = dayjs(data.eventDate || data.date);
@@ -34,6 +43,14 @@ const EventModal = ({
   const venue = getLocate(data.locate || "", data.locateName);
   const host = getHost(data.host) || data.hostName || data.host;
 
+  if (error) {
+    return (
+      <DialogFrame opened={opened} onClose={onClose} size={480} fullScreenOnMobile={false} title={t(`event_detail.${error}_title`)}>
+        <p className="m-0 text-[15px] leading-relaxed text-[var(--se-text-2)]">{t(`event_detail.${error}`)}</p>
+      </DialogFrame>
+    );
+  }
+
   return (
     <DialogFrame
       opened={opened}
@@ -41,6 +58,7 @@ const EventModal = ({
       size={600}
       fullScreenOnMobile={false}
       title={<span className={data.canceled ? "line-through decoration-2" : ""}>{data.title}</span>}
+      headerAction={data.id && <ShareEventButton id={data.id} title={data.title} />}
       footer={
         canEdit ? (
           <>
@@ -102,7 +120,7 @@ const EventModal = ({
         <InfoRow icon={<Music className="h-4 w-4" />} label={t("event_detail.rate")}>{data.rate}</InfoRow>
       </div>
 
-      {(data.content || data.note || data.eventUrl) && (
+      {(data.content || data.note) && (
         <div className="flex flex-col gap-3 border-t border-[var(--se-muted)] pt-6">
           <div className="text-[13px] font-bold tracking-wider text-[var(--se-text-3)]">{t("event_detail.about")}</div>
           {data.content && <p className="m-0 whitespace-pre-line text-[15px] leading-relaxed text-[var(--se-text-2)]">{data.content}</p>}
@@ -112,22 +130,23 @@ const EventModal = ({
               {data.note}
             </div>
           )}
-          {data.eventUrl && (
-            <Button
-              component="a"
-              href={data.eventUrl}
-              target="_blank"
-              rel="noreferrer"
-              variant="default"
-              vars={outlineButtonVars()}
-              size="md"
-              rightSection={<ExternalLink size={16} />}
-              className="self-start"
-            >
-              {t("event_detail.link")}
-            </Button>
-          )}
         </div>
+      )}
+
+      {data.eventUrl && (
+        <Button
+          component="a"
+          href={data.eventUrl}
+          target="_blank"
+          rel="noreferrer"
+          variant="default"
+          vars={outlineButtonVars()}
+          size="md"
+          rightSection={<ExternalLink size={16} />}
+          className="self-start"
+        >
+          {t("event_detail.link")}
+        </Button>
       )}
     </DialogFrame>
   );

@@ -2,15 +2,15 @@ import useSWR from "swr";
 import { fetcher } from "@/utils/fetcher";
 import { ReactNode, useEffect, useState } from "react";
 import { Button } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
 import { InstagramEmbed } from "react-social-media-embed";
 import { useRouter } from "next/router";
-import { Event, EventWithEventDate } from "@/types/event";
+import { Event } from "@/types/event";
 import { getCurrentWeekEvents, getEventsFilterByCity } from "@/utils/getEvents";
 import EventModal from "@/components/eventModal";
 import Loading from "@/components/loading";
 import { useAppStore } from "@/store/appStore";
 import { useAppState } from "@/store/appState";
+import { useEventDialog } from "@/use/use-event-dialog";
 import { useDay } from "@/use/use-day";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
@@ -30,8 +30,7 @@ type VlogIGItem = {
 
 export default function Home() {
   const today = dayjs();
-  const [opened, { open, close }] = useDisclosure(false);
-  const [selectEvent, setSelectEvent] = useState<Partial<EventWithEventDate>>({});
+  const { opened, event: selectEvent, error: eventError, open, close } = useEventDialog();
   const [currentWeekEvents, setCurrentWeekEvents] = useState<[string, Event[]][]>([]);
   const { data, error, isLoading } = useSWR(`/social-dance/events?year=${today.year()}&month=${today.month() + 1}`, fetcher);
   const router = useRouter();
@@ -96,8 +95,8 @@ export default function Home() {
 
     return (
       <>
-        <MobileEvents events={currentWeekEvents} setSelectEvent={setSelectEvent} open={open} />
-        <DesktopEvents events={currentWeekEvents} setSelectEvent={setSelectEvent} open={open} />
+        <MobileEvents events={currentWeekEvents} open={open} />
+        <DesktopEvents events={currentWeekEvents} open={open} />
         <NextSeo
           title={t('title')}
           description={t('description')}
@@ -125,7 +124,7 @@ export default function Home() {
 
   return (
     <div>
-      <EventModal opened={opened} onClose={close} data={selectEvent} />
+      <EventModal opened={opened} onClose={close} data={selectEvent} error={eventError} />
       {appStore.currentCity === 'taichung' && (
         <Announcement single>
           {t('contact_w_social')}&nbsp;<a className="font-bold underline" target='_blank' href="https://ig.me/m/wsocial_taichung">W Social</a>！
@@ -162,7 +161,7 @@ export default function Home() {
   );
 }
 
-const MobileEvents = ({ events, setSelectEvent, open }: { events: [string, Event[]][], setSelectEvent: (p: any) => void, open: () => void }) => {
+const MobileEvents = ({ events, open }: { events: [string, Event[]][], open: (event: Event) => void }) => {
   const dayjs = useDay()
   const { t } = useTranslation('common')
 
@@ -186,7 +185,7 @@ const MobileEvents = ({ events, setSelectEvent, open }: { events: [string, Event
               <EventsGroupDay weekday={weekday} day={events[0].date} />
               <div className="h-full">
                 {events.map(e => {
-                  return <EventItem key={e.title} event={e} setSelectEvent={setSelectEvent} open={open} />
+                  return <EventItem key={e.title} event={e} open={open} />
                 })}
               </div>
             </li>
@@ -197,7 +196,7 @@ const MobileEvents = ({ events, setSelectEvent, open }: { events: [string, Event
   )
 }
 
-const DesktopEvents = ({ events, setSelectEvent, open }: { events: [string, Event[]][], setSelectEvent: (p: any) => void, open: () => void }) => {
+const DesktopEvents = ({ events, open }: { events: [string, Event[]][], open: (event: Event) => void }) => {
   const { t } = useTranslation('common')
 
   return (
@@ -216,7 +215,7 @@ const DesktopEvents = ({ events, setSelectEvent, open }: { events: [string, Even
               <EventsGroupDay weekday={weekday} day={events[0].date} />
               <div className="h-full">
                 {events.map(e => {
-                  return <EventItem key={e.title} event={e} setSelectEvent={setSelectEvent} open={open} />
+                  return <EventItem key={e.title} event={e} open={open} />
                 })}
               </div>
             </li>
@@ -276,20 +275,14 @@ const EventsGroupDay = ({ weekday, day }: { weekday: string, day: string }) => {
   )
 }
 
-const EventItem = ({ event, setSelectEvent, open }: { event: Event, setSelectEvent: (p: any) => void, open: () => void }) => {
+const EventItem = ({ event, open }: { event: Event, open: (event: Event) => void }) => {
   const dayjs = useDay()
   return (
     <div
       className={`cursor-pointer p-2 rounded-xl bg-background-main mb-2 hover:bg-background-third transition
        ${dayjs(event.date).isBefore(dayjs(), 'day') ? 'opacity-30' : ''}
       `}
-      onClick={() => {
-        setSelectEvent({
-          ...event,
-          title: event.title,
-        });
-        open();
-      }}
+      onClick={() => open(event)}
     >
       <div className="font-semibold" style={{ 'wordBreak': 'break-word' }}>
         <div className="flex gap-1 mb-1">
