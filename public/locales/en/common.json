@@ -103,6 +103,13 @@
     "preparing": "Coming soon"
   },
   "event_detail": {
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "copy_link_failed": "Couldn't copy, try again",
+    "not_found_title": "Event not found",
+    "not_found": "This event may have been deleted, or the link is incomplete.",
+    "failed_title": "Couldn't load the event",
+    "failed": "This event can't be loaded right now. Please try again later.",
     "canceled": "This event has been canceled",
     "date": "Date",
     "time": "Time",
