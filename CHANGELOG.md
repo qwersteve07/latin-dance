@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.4.0](https://github.com/qwersteve07/latin-dance/compare/v3.3.0...v3.4.0) (2026-12-17)
+
+
+### ✨ Features
+
+* add shareable event links ([d0dc759](https://github.com/qwersteve07/latin-dance/commit/d0dc7591713b750e0be6a5269190bcd4d52ba180))
+* share events through the native share sheet ([ad15ecd](https://github.com/qwersteve07/latin-dance/commit/ad15ecdee841fd97af9e4556c3e56d8aeaf79c26))
+
 ## [3.3.0](https://github.com/qwersteve07/latin-dance/compare/v3.2.0...v3.3.0) (2026-12-17)
 
 
