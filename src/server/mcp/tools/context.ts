@@ -29,7 +29,7 @@ export const guard = <A, R>(handler: (args: A) => Promise<R>) => async (args: A)
 export const regionField = z
     .enum(REGION_IDS)
     .optional()
-    .describe("地區：taipei / taichung / south-taiwan（含台南、高雄、屏東），也可以直接給 tainan / kaohsiung / pingtung");
+    .describe("地區：taipei / taoyuan / taichung / south-taiwan（含台南、高雄、屏東），也可以直接給 tainan / kaohsiung / pingtung");
 
 export const confirmField = z
     .string()

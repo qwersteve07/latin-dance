@@ -22,7 +22,7 @@ function makeId(name: string, taken: string[]) {
 export function registerContents({ server, actor }: ToolContext) {
     const venueFields = {
         name: z.string().trim().min(1).describe("場地名稱，例如 Flow Taipei"),
-        city: z.enum(AREA_IDS).describe("場地所在城市，決定活動出現在哪個地區：taipei / taichung / tainan / kaohsiung / pingtung"),
+        city: z.enum(AREA_IDS).describe("場地所在城市，決定活動出現在哪個地區：taipei / taoyuan / taichung / tainan / kaohsiung / pingtung"),
         url: httpUrl.describe("Google Maps 連結。只有地址時可以用 https://www.google.com/maps/search/?api=1&query=<編碼後的名稱和地址>"),
     };
 
