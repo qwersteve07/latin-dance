@@ -105,7 +105,7 @@
   "event_detail": {
     "copy_link": "Copy link",
     "link_copied": "Link copied",
-    "copy_link_failed": "Couldn't copy, try again",
+    "share": "Share",
     "not_found_title": "Event not found",
     "not_found": "This event may have been deleted, or the link is incomplete.",
     "failed_title": "Couldn't load the event",

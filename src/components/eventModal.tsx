@@ -1,17 +1,16 @@
-import { Calendar, Check, CircleAlert, Clock, Copy, DollarSign, Edit, ExternalLink, Link as LinkIcon, MapPin, Music, Trash2, User } from "lucide-react";
+import { Calendar, CircleAlert, Clock, Copy, DollarSign, Edit, ExternalLink, MapPin, Music, Trash2, User } from "lucide-react";
 import { Button } from "@mantine/core";
-import { useClipboard } from "@mantine/hooks";
 import { useTranslation } from "next-i18next";
 import { getHost } from "@/utils/getHost";
 import { getLocate, getLocateLink } from "@/utils/getLocate";
 import DialogFrame, { DeleteButton, InfoRow, outlineButtonVars } from "@/components/dialog/DialogFrame";
 import { useDay } from "@/use/use-day";
+import ShareEventButton from "./ShareEventButton";
 import DanceTypeBadge from "./danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import { useUser } from "@/use/use-user";
 import { EventDialogError } from "@/use/use-event-dialog";
 import { useAppState } from "@/store/appState";
-import { useAppStore } from "@/store/appStore";
 
 const EventModal = ({
   opened,
@@ -44,22 +43,6 @@ const EventModal = ({
   const venue = getLocate(data.locate || "", data.locateName);
   const host = getHost(data.host) || data.hostName || data.host;
 
-  const currentCity = useAppStore(state => state.currentCity);
-  const clipboard = useClipboard({ timeout: 2000 });
-
-  // 不帶語言前綴，讓收到的人看到自己的語言；一律指向月曆，不沿用目前網址上的其他參數
-  const copyLink = () => {
-    const params = new URLSearchParams({ city: currentCity, event: data.id });
-    const url = `${window.location.origin}/calendar?${params}`;
-    // 非 https 或部分 App 內建瀏覽器不支援剪貼簿，改讓使用者自己複製
-    if (!navigator.clipboard) {
-      window.prompt(t("event_detail.copy_link"), url);
-      return;
-    }
-    clipboard.reset(); // 清掉上次的失敗訊息
-    clipboard.copy(url);
-  };
-
   if (error) {
     return (
       <DialogFrame opened={opened} onClose={onClose} size={480} fullScreenOnMobile={false} title={t(`event_detail.${error}_title`)}>
@@ -75,6 +58,7 @@ const EventModal = ({
       size={600}
       fullScreenOnMobile={false}
       title={<span className={data.canceled ? "line-through decoration-2" : ""}>{data.title}</span>}
+      headerAction={data.id && <ShareEventButton id={data.id} title={data.title} />}
       footer={
         canEdit ? (
           <>
@@ -149,35 +133,21 @@ const EventModal = ({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        {data.eventUrl && (
-          <Button
-            component="a"
-            href={data.eventUrl}
-            target="_blank"
-            rel="noreferrer"
-            variant="default"
-            vars={outlineButtonVars()}
-            size="md"
-            rightSection={<ExternalLink size={16} />}
-          >
-            {t("event_detail.link")}
-          </Button>
-        )}
-        {data.id && (
-          <Button
-            variant="default"
-            vars={outlineButtonVars()}
-            size="md"
-            leftSection={clipboard.copied ? <Check size={16} /> : <LinkIcon size={16} />}
-            onClick={copyLink}
-          >
-            <span aria-live="polite">
-              {t(clipboard.error ? "event_detail.copy_link_failed" : clipboard.copied ? "event_detail.link_copied" : "event_detail.copy_link")}
-            </span>
-          </Button>
-        )}
-      </div>
+      {data.eventUrl && (
+        <Button
+          component="a"
+          href={data.eventUrl}
+          target="_blank"
+          rel="noreferrer"
+          variant="default"
+          vars={outlineButtonVars()}
+          size="md"
+          rightSection={<ExternalLink size={16} />}
+          className="self-start"
+        >
+          {t("event_detail.link")}
+        </Button>
+      )}
     </DialogFrame>
   );
 };

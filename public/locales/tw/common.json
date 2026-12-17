@@ -105,7 +105,7 @@
   "event_detail": {
     "copy_link": "複製連結",
     "link_copied": "已複製連結",
-    "copy_link_failed": "複製失敗，請再試一次",
+    "share": "分享",
     "not_found_title": "找不到這個活動",
     "not_found": "活動可能已經被刪除，或是連結不完整。",
     "failed_title": "讀取失敗",
