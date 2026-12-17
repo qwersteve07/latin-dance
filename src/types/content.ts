@@ -12,7 +12,7 @@ export type I18nText = {
  * 內容適用的地區：'all' 代表全部地區都顯示；
  * 其他值對應 src/const/cities.ts 的 areaList（tainan / kaohsiung / pingtung 會出現在「南台灣」）
  */
-export type ContentCity = "all" | "taipei" | "taichung" | "tainan" | "kaohsiung" | "pingtung";
+export type ContentCity = "all" | "taipei" | "taoyuan" | "taichung" | "tainan" | "kaohsiung" | "pingtung";
 
 type ContentBase = {
     id: string;

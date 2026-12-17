@@ -4,7 +4,7 @@ import type { LocationContent } from "@/types/content";
 type Row = Record<string, any>;
 
 const ids = (list: { id: string }[]) => list.map((c) => c.id);
-/** 地區篩選：頁面上的地區（taipei / taichung / south-taiwan）或實際城市 */
+/** 地區篩選：頁面上的地區（taipei / taoyuan / taichung / south-taiwan）或實際城市 */
 export const REGION_IDS = [...new Set([...ids(citiesList), ...ids(areaList)])] as [string, ...string[]];
 /** 場地的實際城市 */
 export const AREA_IDS = ids(areaList) as [string, ...string[]];
