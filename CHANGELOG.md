@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.3.0](https://github.com/qwersteve07/latin-dance/compare/v3.2.0...v3.3.0) (2026-12-17)
+
+
+### ✨ Features
+
+* add Taoyuan region ([27b84af](https://github.com/qwersteve07/latin-dance/commit/27b84af3279d93bbb8cab7d15c2f80c7866ecbaa))
+
 ## [3.2.0](https://github.com/qwersteve07/latin-dance/compare/v3.1.1...v3.2.0) (2026-12-14)
 
 
