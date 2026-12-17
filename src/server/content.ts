@@ -1,8 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { AuthUser, isSuperUser, requireAuth } from "./auth";
+import { contentCityList } from "@/const/cities";
 import { ContentCollection } from "@/types/content";
 
-const CITIES = ["all", "taipei", "taichung", "tainan", "kaohsiung", "pingtung"];
+const CITIES = contentCityList.map((city) => city.id);
 
 /**
  * 內容寫入權限：預設只有 superUser / user。

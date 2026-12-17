@@ -9,7 +9,7 @@ export type PickerOption = { value: string; label: string; region: string };
 
 const DROPDOWN_HEIGHT = 340;
 
-const REGIONS = ["kaohsiung", "tainan", "pingtung", "taichung", "taipei"];
+const REGIONS = ["kaohsiung", "tainan", "pingtung", "taichung", "taoyuan", "taipei"];
 const regionName = (id: string) => areaList.find((a) => a.id === id)?.name || id;
 
 export default function OptionPicker({

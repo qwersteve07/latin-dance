@@ -5,6 +5,11 @@ export const citiesList = [
         nameEn: 'Taipei',
     },
     {
+        id: 'taoyuan',
+        name: '桃園',
+        nameEn: 'Taoyuan',
+    },
+    {
         id: 'taichung',
         name: '台中',
         nameEn: 'Taichung',
@@ -20,6 +25,7 @@ export const citiesList = [
 // 自填地址時要選的是這份比較細的城市清單。
 export const areaList = [
     { id: 'taipei', name: '台北' },
+    { id: 'taoyuan', name: '桃園' },
     { id: 'taichung', name: '台中' },
     { id: 'tainan', name: '台南' },
     { id: 'kaohsiung', name: '高雄' },
