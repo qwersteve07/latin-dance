@@ -1,6 +1,6 @@
 import { WorkshopContent } from "@/types/content";
 import dayjs from "dayjs";
-import { Calendar, Clock, ExternalLink, MapPin, Sparkles } from "lucide-react";
+import { Calendar, Clock, DollarSign, ExternalLink, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@mantine/core";
 import { useTranslation } from "next-i18next";
 import DanceTypeBadge from "./danceTypeBadge";
@@ -9,7 +9,7 @@ import { getLocate, getLocateLink } from "@/utils/getLocate";
 import { useLocalized } from "@/use/use-localized";
 import DialogFrame, { InfoRow, SectionTitle, outlineButtonVars } from "@/components/dialog/DialogFrame";
 
-/** Workshop 詳情：版面同活動詳情（DialogFrame + 資訊列），底部是費用與報名 */
+/** Workshop 詳情：版面同活動詳情（DialogFrame + 資訊列），底部左側是報名按鈕 */
 const WorkshopModal = ({
   data,
   opened,
@@ -40,31 +40,24 @@ const WorkshopModal = ({
       size={600}
       fullScreenOnMobile={false}
       title={tx(data.name)}
+      footerDivider={false}
       footer={
-        <>
-          {price ? (
-            <div className="flex flex-col">
-              <span className="text-xs text-[var(--se-text-3)]">{t("workshop.price")}</span>
-              <span className="text-lg font-bold text-[var(--se-text)]">{price}</span>
-            </div>
-          ) : <span />}
-          {data.url ? (
-            <Button
-              component="a"
-              href={data.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="md"
-              color="var(--se-accent)"
-              leftSection={<Sparkles size={16} />}
-              rightSection={<ExternalLink size={14} />}
-            >
-              {t("workshop.register")}
-            </Button>
-          ) : (
-            <Button size="md" disabled variant="default" vars={outlineButtonVars("var(--se-text-3)")}>{t("workshop.preparing")}</Button>
-          )}
-        </>
+        data.url ? (
+          <Button
+            component="a"
+            href={data.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="md"
+            color="var(--se-accent)"
+            leftSection={<Sparkles size={16} />}
+            rightSection={<ExternalLink size={14} />}
+          >
+            {t("workshop.register")}
+          </Button>
+        ) : (
+          <Button size="md" disabled variant="default" vars={outlineButtonVars("var(--se-text-3)")}>{t("workshop.preparing")}</Button>
+        )
       }
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -87,6 +80,9 @@ const WorkshopModal = ({
               <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
             </a>
           )}
+        </InfoRow>
+        <InfoRow icon={<DollarSign className="h-4 w-4" />} label={t("workshop.price")}>
+          {price && <span className="whitespace-pre-line">{price}</span>}
         </InfoRow>
       </div>
 

@@ -7,7 +7,7 @@ import { FormEvent, ReactNode, useState } from "react";
  * 全站共用的視窗外框（樣式同新增舞會 EventDialog）：置中 Modal、固定的標題列與底部按鈕列。
  * 有 onSubmit 時內容包在 form 裡（編輯視窗）；沒有就是一般內容（詳情、確認視窗）。
  */
-export default function DialogFrame({ opened, onClose, title, headerAction, onSubmit, footer, size = 760, zIndex, fullScreenOnMobile = true, children }: {
+export default function DialogFrame({ opened, onClose, title, headerAction, onSubmit, footer, footerDivider = true, size = 760, zIndex, fullScreenOnMobile = true, children }: {
   opened: boolean;
   onClose: () => void;
   title: ReactNode;
@@ -16,6 +16,8 @@ export default function DialogFrame({ opened, onClose, title, headerAction, onSu
   onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
   /** 底部列的內容（通常是 FooterStatus + 按鈕）；沒給就不顯示底部列 */
   footer?: ReactNode;
+  /** 底部列上方是否有分隔線 */
+  footerDivider?: boolean;
   size?: number;
   /** 疊在其他視窗上時要比較高（例如刪除確認） */
   zIndex?: number;
@@ -32,7 +34,7 @@ export default function DialogFrame({ opened, onClose, title, headerAction, onSu
       </div>
       <div className="flex flex-col gap-7 px-8 py-6 max-sm:px-5">{children}</div>
       {footer && (
-        <div className="sticky bottom-0 z-30 flex items-center justify-between gap-4 rounded-b-[20px] border-t border-[var(--se-muted-2)] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5">
+        <div className={`sticky bottom-0 z-30 flex items-center justify-between gap-4 rounded-b-[20px] bg-[var(--se-surface)] px-8 py-4 max-sm:flex-wrap max-sm:px-5 ${footerDivider ? "border-t border-[var(--se-muted-2)]" : ""}`}>
           {footer}
         </div>
       )}
