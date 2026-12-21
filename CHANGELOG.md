@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.6.0](https://github.com/qwersteve07/latin-dance/compare/v3.5.0...v3.6.0) (2026-12-21)
+
+
+### ✨ Features
+
+* show workshop price as its own row ([6c559a7](https://github.com/qwersteve07/latin-dance/commit/6c559a76ee06b298494e017e2266de17d269aea8))
+
 ## [3.5.0](https://github.com/qwersteve07/latin-dance/compare/v3.4.0...v3.5.0) (2026-12-17)
 
 
