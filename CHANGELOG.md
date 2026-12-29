@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.7.0](https://github.com/qwersteve07/latin-dance/compare/v3.6.0...v3.7.0) (2026-12-29)
+
+
+### ✨ Features
+
+* return event page links after adding events via MCP ([5872f3e](https://github.com/qwersteve07/latin-dance/commit/5872f3eb64a4e604d625706d77a76e33e7743a27))
+
 ## [3.6.0](https://github.com/qwersteve07/latin-dance/compare/v3.5.0...v3.6.0) (2026-12-21)
 
 
