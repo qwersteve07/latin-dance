@@ -2,6 +2,7 @@ import type { GetServerSidePropsContext } from "next";
 import { isCityId } from "@/const/cities";
 import type { EventMeta } from "@/components/EventSeo";
 import * as repo from "./repo";
+import { getOrigin } from "./site-url";
 
 const TAIPEI_OFFSET = 8 * 60 * 60 * 1000;
 
@@ -26,8 +27,7 @@ export async function getEventMeta({ query, req }: GetServerSidePropsContext): P
         const taipei = new Date(repo.toEventDate(event.date).getTime() + TAIPEI_OFFSET);
 
         // og:url 要跟實際網站一致（Facebook 會改抓 og:url 的頁面），所以用目前的網域，preview 也能測
-        const host = req.headers.host ?? "social-dance.tw";
-        const protocol = /^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? "http" : "https";
+        const origin = getOrigin(req);
         const params = new URLSearchParams({ ...(isCityId(query.city) ? { city: query.city } : {}), event: id });
 
         return {
@@ -39,8 +39,8 @@ export async function getEventMeta({ query, req }: GetServerSidePropsContext): P
             time: [event.startAt, event.endAt].filter(Boolean).join(" – "),
             venue: venue?.name || event.locateName || "",
             host: organizers.find((o) => o.id === event.host)?.name || event.hostName || "",
-            origin: `${protocol}://${host}`,
-            url: `${protocol}://${host}/calendar?${params}`,
+            origin,
+            url: `${origin}/calendar?${params}`,
         };
     } catch (error) {
         console.error("[event-meta]", error);

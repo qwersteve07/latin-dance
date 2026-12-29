@@ -6,9 +6,9 @@ import { registerEvents } from "./tools/events";
 import { registerOrganizers } from "./tools/organizers";
 import { registerQueries } from "./tools/queries";
 
-export function createMcpServer(actor: Actor) {
+export function createMcpServer(actor: Actor, origin: string) {
     const server = new McpServer({ name: "latin-dance", version: "1.0.0" }, { instructions: instructions() });
-    const context = { server, actor };
+    const context = { server, actor, origin };
     registerQueries(context);
     registerEvents(context);
     registerContents(context);

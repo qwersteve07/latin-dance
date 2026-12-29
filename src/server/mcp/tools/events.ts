@@ -5,6 +5,7 @@ import { isSuperUser } from "../../auth";
 import { ServiceError } from "../../errors";
 import * as repo from "../../repo";
 import { canEditEvent, createEvents, deleteEvent, restoreDeletedEvent, updateEvent } from "../../services/events";
+import { eventPageUrl } from "../../site-url";
 import { previewOrCommit } from "../confirm";
 import { eventDay, inRegion, isRealDate, Lookup, normalize, regionLabel, summarizeEvent, taipeiToday, TIME_PATTERN, weekday } from "../format";
 import { confirmField, destructive, getLookup, guard, regionField, ToolContext, writes } from "./context";
@@ -61,7 +62,7 @@ type CreateInput = {
 };
 type CreateOptions = { dates: string[]; region?: string; allowDuplicate?: boolean; confirmCode?: string };
 
-async function previewCreate(actor: Actor, input: CreateInput, options: CreateOptions) {
+async function previewCreate({ actor, origin }: ToolContext, input: CreateInput, options: CreateOptions) {
     const days = [...new Set(options.dates)].sort();
     days.forEach(assertDate);
     const lookup = await getLookup();
@@ -119,7 +120,16 @@ async function previewCreate(actor: Actor, input: CreateInput, options: CreateOp
     }
     return previewOrCommit(actor, preview, options.confirmCode, async () => {
         const ids = await createEvents(actor, toCreate);
-        return { region: event.region, created: toCreate.map((e, i) => ({ id: ids[i], date: eventDay(e.date), title: e.title })) };
+        return {
+            region: event.region,
+            created: toCreate.map((e, i) => ({
+                id: ids[i],
+                date: eventDay(e.date),
+                title: e.title,
+                pageUrl: eventPageUrl(origin, ids[i], base.area),
+            })),
+            hint: "把每個活動的 pageUrl 用連結列給使用者",
+        };
     });
 }
 
@@ -139,20 +149,22 @@ function assertUnchanged(previewed: Row, current: Row) {
     if (JSON.stringify(previewed) !== JSON.stringify(current)) throw new ServiceError("活動剛剛被修改過，請重新預覽", 409);
 }
 
-export function registerEvents({ server, actor }: ToolContext) {
+export function registerEvents(context: ToolContext) {
+    const { server, actor } = context;
     server.registerTool("create_event", {
         title: "新增活動",
         description:
             "新增活動，可以一次給多個日期。第一次呼叫只會預覽，不會寫入。活動會出現在場地所在的地區，確認時一定要告訴使用者是哪個地區。" +
-            "同一天同場地已有同名或同開始時間的活動會跳過，並回傳現有內容，可以改用 update_event 補資料。",
+            "同一天同場地已有同名或同開始時間的活動會跳過，並回傳現有內容，可以改用 update_event 補資料。" +
+            "新增成功會回傳每個活動的 pageUrl（網站上的活動網址），要用連結列給使用者。",
         inputSchema: { dates, ...fields, ...optionalFields, region, allowDuplicate, confirmCode: confirmField },
         annotations: writes,
     }, guard(async ({ dates, region, allowDuplicate, confirmCode, ...input }) =>
-        previewCreate(actor, input, { dates, region, allowDuplicate, confirmCode })));
+        previewCreate(context, input, { dates, region, allowDuplicate, confirmCode })));
 
     server.registerTool("create_event_from_template", {
         title: "用模板新增活動",
-        description: "用活動模板在指定日期新增活動，例如一次新增整個月的固定活動。可以用 overrides 改掉部分欄位。第一次呼叫只會預覽。",
+        description: "用活動模板在指定日期新增活動，例如一次新增整個月的固定活動。可以用 overrides 改掉部分欄位。第一次呼叫只會預覽。新增成功會回傳每個活動的 pageUrl，要用連結列給使用者。",
         inputSchema: {
             templateId: z.string().min(1).describe("模板 id（用 list_event_templates 查詢）"),
             dates,
@@ -168,7 +180,7 @@ export function registerEvents({ server, actor }: ToolContext) {
         if (!parsed.success) {
             throw new ServiceError(`模板的欄位不完整或格式不對，請用 overrides 補上：${parsed.error.issues.map((i) => i.path.join(".")).join("、")}`);
         }
-        return previewCreate(actor, parsed.data, options);
+        return previewCreate(context, parsed.data, options);
     }));
 
     server.registerTool("update_event", {

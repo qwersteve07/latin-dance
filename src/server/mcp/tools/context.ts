@@ -6,7 +6,7 @@ import { ServiceError } from "../../errors";
 import * as repo from "../../repo";
 import { fail, REGION_IDS } from "../format";
 
-export type ToolContext = { server: McpServer; actor: Actor };
+export type ToolContext = { server: McpServer; actor: Actor; origin: string };
 
 export const getVenues = () => repo.findContents("locations") as Promise<LocationContent[]>;
 
