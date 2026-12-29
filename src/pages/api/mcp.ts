@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { authenticateApiKey } from "@/server/api-keys";
 import { createMcpServer } from "@/server/mcp/server";
+import { getOrigin } from "@/server/site-url";
 
 const rpcError = (message: string) => ({ jsonrpc: "2.0", error: { code: -32000, message }, id: null });
 
@@ -20,7 +21,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             res.status(401).json(rpcError("金鑰無效或已撤銷，請到網站的「權限管理 › MCP 金鑰」建立"));
             return;
         }
-        const server = createMcpServer(actor);
+        const server = createMcpServer(actor, getOrigin(req));
         const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
         res.on("close", () => {
             transport.close();
