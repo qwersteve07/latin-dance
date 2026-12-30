@@ -1,6 +1,5 @@
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
-import listPlugin from "@fullcalendar/list";
 import interactionPlugin from "@fullcalendar/interaction"
 import { useRouter } from "next/router";
 import { useMedia } from "react-use";
@@ -33,6 +32,7 @@ import DanceTypeCube from "@/components/danceTypeCube";
 import DanceTypeBadge from "@/components/danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import AddCalendar from "@/components/AddCalendar";
+import MobileCalendar from "@/components/MobileCalendar";
 
 export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null }) {
   const router = useRouter()
@@ -61,34 +61,25 @@ export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null })
     if (!data?.result) return;
     if (!appStore.currentCity) return;
 
-    let result;
-    if (selectTypes.length === 0) {
-      result = getFilteredCurrentData([], appStore.currentCity);
-    } else {
-      result = getFilteredCurrentData(selectTypes, appStore.currentCity);
-    }
-
-    setCurrentData(result);
+    setCurrentData(filterEvents(data.result));
   }, [isLoading, selectTypes, appStore.currentCity, data?.result, locations]);
 
-  function getFilteredCurrentData(types: string[], city: string) {
-    if (types.length === 0) {
-      return getEventsFilterByCity(data.result, city);
-    }
+  /** 套用目前選擇的舞種與地區 */
+  function filterEvents(events: Event[]) {
+    const eventsOfTypes = selectTypes.length === 0
+      ? events
+      : events.filter(event => event.types.some(x => selectTypes.includes(x)));
 
-    const dataFilteredByTypes = data.result.filter((event: Event) => {
-      return event.types.some(x => types.includes(x));
-    });
-
-    return getEventsFilterByCity(dataFilteredByTypes, city);
+    return getEventsFilterByCity(eventsOfTypes, appStore.currentCity);
   }
 
-  const isMobile = useMedia("(max-width: 768px)");
+  // 預設 false 與伺服器輸出一致，避免手機上 hydration 不符
+  const isMobile = useMedia("(max-width: 768px)", false);
 
   function render(eventInfo: any) {
     return (
       <div
-        className={`cursor-pointer md:truncate relative ${dayjs(eventInfo.event.extendedProps.eventDate).isBefore(
+        className={`cursor-pointer truncate relative ${dayjs(eventInfo.event.extendedProps.eventDate).isBefore(
           dayjs(),
           "day"
         )
@@ -106,8 +97,8 @@ export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null })
         {eventInfo.event.extendedProps.canceled && (
           <div className="absolute w-full h-0.5 bg-text-main top-1/2" />
         )}
-        <div className="flex gap-1 max-md:gap-1.5 items-center">
-          <div className="ml-1 flex gap-0.5 max-md:flex-col">
+        <div className="flex gap-1 items-center">
+          <div className="ml-1 flex gap-0.5">
             {eventInfo.event.extendedProps.types.map((t: DanceType, i: string) => {
               return <DanceTypeCube type={t} key={i} />;
             })}
@@ -184,7 +175,18 @@ export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null })
             );
           })}
         </div>
-        {isMobile && <MobileCalendar data={currentData} render={render} setCurrentYear={setCurrentYear} setCurrentMonth={setCurrentMonth} />}
+        {isMobile && (
+          <MobileCalendar
+            events={currentData}
+            loading={isLoading}
+            filterEvents={filterEvents}
+            onMonthChange={(year, month) => {
+              setCurrentYear(String(year));
+              setCurrentMonth(String(month));
+            }}
+            onOpenEvent={openEventModal}
+          />
+        )}
         {!isMobile && <DesktopCalendar data={currentData} render={render} setCurrentYear={setCurrentYear} setCurrentMonth={setCurrentMonth} onOpenAddEventModal={onOpenAddEventModal} />}
       </>
     );
@@ -230,43 +232,6 @@ export default function Calendar({ eventMeta }: { eventMeta: EventMeta | null })
       </div>
       {Content()}
     </>
-  );
-}
-
-function MobileCalendar({ data, render, setCurrentYear, setCurrentMonth }: { data: Array<Event>, render: any, setCurrentYear: any, setCurrentMonth: any }) {
-  const dayjs = useDay()
-
-  return (
-    <FullCalendar
-      height="auto"
-      plugins={[listPlugin]}
-      validRange={() => {
-        return {
-          start: dayjs().startOf("day").format("YYYY-MM-DDT00:00:00"),
-        };
-      }}
-      datesSet={data => {
-        const currentDate = dayjs(data.view.currentStart);
-        const year = currentDate.year();
-        const month = currentDate.month() + 1;
-        setCurrentYear(year);
-        setCurrentMonth(month);
-      }}
-      initialView="listMonth"
-      events={data.map(e => ({
-        ...e,
-        start: dayjs(e.date).format(`YYYY-MM-DDT${e.startAt}`),
-        eventDate: e.date,
-      }))}
-      eventContent={render}
-      listDaySideFormat={{
-        weekday: 'short',
-      }}
-      listDayFormat={{
-        month: "2-digit",
-        day: "2-digit"
-      }}
-    />
   );
 }
 

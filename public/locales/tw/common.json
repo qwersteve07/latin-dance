@@ -80,7 +80,14 @@
   "calendar": {
     "title": "活動日曆",
     "page_title": "活動日曆",
-    "description": "囊括所有不同類型的社交舞活動資訊"
+    "description": "囊括所有不同類型的社交舞活動資訊",
+    "prev_day": "前一天",
+    "today": "今天",
+    "next_day": "後一天",
+    "open_picker": "展開月曆",
+    "close_picker": "收起月曆",
+    "no_events_day": "這天沒有活動🥲",
+    "loading": "載入中..."
   },
   "classes": {
     "title": "課程資訊",
