@@ -3,7 +3,7 @@ import { DatePicker } from "@mantine/dates";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useTranslation } from "next-i18next";
 import useSWR from "swr";
-import DanceTypeCube from "@/components/danceTypeCube";
+import DanceTypeBadge from "@/components/danceTypeBadge";
 import { DanceType } from "@/types/danceTypes";
 import { Event, EventWithEventDate } from "@/types/event";
 import { useDay } from "@/use/use-day";
@@ -137,9 +137,10 @@ export default function MobileCalendar({ events, loading, filterEvents, onMonthC
         />
       )}
 
+      {/* 箭頭圖示左右各有約 6px 空白，用負 margin 抵銷外側，整組看起來才會置中 */}
       <div className="grid grid-cols-3 gap-2 mb-4">
         <button type="button" className={navButton} onClick={() => goTo(shiftDate(-1))}>
-          <ChevronLeft size={18} />
+          <ChevronLeft size={18} className="-ml-1.5" />
           {t("calendar.prev_day")}
         </button>
         <button type="button" className={navButton} onClick={() => goTo(dayjs().format(DATE_KEY))}>
@@ -147,7 +148,7 @@ export default function MobileCalendar({ events, loading, filterEvents, onMonthC
         </button>
         <button type="button" className={navButton} onClick={() => goTo(shiftDate(1))}>
           {t("calendar.next_day")}
-          <ChevronRight size={18} />
+          <ChevronRight size={18} className="-mr-1.5" />
         </button>
       </div>
 
@@ -217,11 +218,8 @@ function DayEvents({ date, events, loading, onOpenEvent }: Pick<Props, "events" 
               className="w-full text-left p-4 rounded-xl border border-border-third active:bg-background-third"
               onClick={() => onOpenEvent({ ...event, eventDate: event.date })}
             >
-              <div className="flex items-center justify-between gap-2 text-sm text-gray-500">
-                <span>{[event.startAt, event.endAt].filter(Boolean).join(" – ")}</span>
-                <span className="flex gap-1">
-                  {event.types.map(type => <DanceTypeCube type={type as DanceType} key={type} />)}
-                </span>
+              <div className="text-sm text-gray-500">
+                {[event.startAt, event.endAt].filter(Boolean).join(" – ")}
               </div>
               <div className={`mt-1 font-semibold break-words ${event.canceled ? "line-through decoration-2" : ""}`}>
                 {event.title}
@@ -230,6 +228,11 @@ function DayEvents({ date, events, loading, onOpenEvent }: Pick<Props, "events" 
                 <div className="mt-1 flex items-center gap-1 text-sm text-gray-500">
                   <MapPin size={14} className="shrink-0" />
                   <span className="truncate">{venue}</span>
+                </div>
+              )}
+              {event.types.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {event.types.map(type => <DanceTypeBadge type={type as DanceType} key={type} />)}
                 </div>
               )}
             </button>
@@ -261,7 +264,8 @@ function DayPicker({ value, month, onMonthChange, onSelect, filterEvents }: {
   );
 
   return (
-    <div className="event-dialog-pop field-open flex justify-center mb-3 p-3 rounded-xl border border-border-third">
+    // z-10 與右下角的紅色按鈕同層、但排在後面，所以會蓋過按鈕，又不會蓋到頁首（z-11）
+    <div className="event-dialog-pop field-open relative z-10 bg-[var(--se-surface)] flex justify-center mb-3 p-3 rounded-xl border border-border-third">
       <DatePicker
         size="md"
         firstDayOfWeek={1}
