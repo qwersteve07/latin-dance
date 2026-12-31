@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.8.0](https://github.com/qwersteve07/latin-dance/compare/v3.7.0...v3.8.0) (2026-12-31)
+
+
+### ✨ Features
+
+* show dance type names on mobile calendar cards ([5665e4a](https://github.com/qwersteve07/latin-dance/commit/5665e4abdbac3e3eb298ee264555a34628e1bd7d))
+* show one day at a time on the mobile calendar ([cc1ae5d](https://github.com/qwersteve07/latin-dance/commit/cc1ae5dac37b5d9ae5da4549c31daa6d72f3d561))
+
 ## [3.7.0](https://github.com/qwersteve07/latin-dance/compare/v3.6.0...v3.7.0) (2026-12-29)
 
 
