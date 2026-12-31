@@ -80,7 +80,14 @@
   "calendar": {
     "title": "Calendar",
     "page_title": "Events Calendar",
-    "description": "Includes all kinds of social events informations"
+    "description": "Includes all kinds of social events informations",
+    "prev_day": "Previous",
+    "today": "Today",
+    "next_day": "Next",
+    "open_picker": "Open month calendar",
+    "close_picker": "Close month calendar",
+    "no_events_day": "No events on this day🥲",
+    "loading": "Loading..."
   },
   "classes": {
     "title": "Classes",
